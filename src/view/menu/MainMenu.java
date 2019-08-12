@@ -86,9 +86,9 @@ public class MainMenu {
 		ivMainTitle.setFitHeight(150.0);
 		
 		// Set the items of the menu.
-		MainMenuItem mi1 = new MainMenuItem(ImageUtility.getInstance().getNormalYellowTankRightImage(), "1 PLAYER", FontUtility.getInstance().getPrStartFont());
-		MainMenuItem mi2 = new MainMenuItem(ImageUtility.getInstance().getNormalYellowTankRightImage(), "2 PLAYERS", FontUtility.getInstance().getPrStartFont());
-		MainMenuItem mi3 = new MainMenuItem(ImageUtility.getInstance().getNormalYellowTankRightImage(), "CONTRUCTION", FontUtility.getInstance().getPrStartFont());
+		MainMenuItem mi1 = new MainMenuItem(ImageUtility.getInstance().getTankNormalYellowRightImage(), "1 PLAYER", FontUtility.getInstance().getPrStartFont());
+		MainMenuItem mi2 = new MainMenuItem(ImageUtility.getInstance().getTankNormalYellowRightImage(), "2 PLAYERS", FontUtility.getInstance().getPrStartFont());
+		MainMenuItem mi3 = new MainMenuItem(ImageUtility.getInstance().getTankNormalYellowRightImage(), "CONTRUCTION", FontUtility.getInstance().getPrStartFont());
 		mi1.setActive(true);
 		items.add(mi1);
 		items.add(mi2);

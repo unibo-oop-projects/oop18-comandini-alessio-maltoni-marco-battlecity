@@ -21,7 +21,7 @@ public class FontUtility {
 	private final String fileSeparator = System.getProperty("file.separator");
 	
 	// Fonts.
-	private final Font prStartFont;
+	private final Font prStart;
 	private final Font namco;
 	
 	// Instance of the class.
@@ -43,8 +43,8 @@ public class FontUtility {
     /**
      * Constructor of the class that load the fonts.
      */
-    public FontUtility() {
-    	this.prStartFont = this.loadFont(DIR+fileSeparator+"prstart.ttf", DEFAULT_FONT_SIZE);
+    private FontUtility() {
+    	this.prStart = this.loadFont(DIR+fileSeparator+"prstart.ttf", DEFAULT_FONT_SIZE);
     	this.namco = this.loadFont(DIR+fileSeparator+"namco.ttf", DEFAULT_FONT_SIZE);
     }
     
@@ -75,7 +75,7 @@ public class FontUtility {
      * @return the PrStart Font.
      */
     public Font getPrStartFont() {
-    	return this.prStartFont;
+    	return this.prStart;
     }
     
     /**
