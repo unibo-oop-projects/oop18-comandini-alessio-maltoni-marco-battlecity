@@ -20,8 +20,10 @@ public class ImageUtility {
 	private final String fileSeparator = System.getProperty("file.separator");
 	
 	// Images.
-	private final Image mainTilteImage;
-	private final Image normalYellowTankRightImage;
+	private final Image blockBrick;
+	private final Image blockSteel;
+	private final Image mainTilte;
+	private final Image tankNormalYellowRight;
 	
 	// Instance of the class.
 	private static ImageUtility instance = null;
@@ -42,9 +44,11 @@ public class ImageUtility {
     /**
      * Constructor of the class that load the images.
      */
-    public ImageUtility() {
-    	this.mainTilteImage = this.loadImage(DIR+fileSeparator+"main_title.png");
-    	this.normalYellowTankRightImage = this.loadImage(DIR+fileSeparator+"normal_yellow_tank_right.png");
+    private ImageUtility() {
+    	this.mainTilte = this.loadImage(DIR+fileSeparator+"main_title.png");
+    	this.tankNormalYellowRight = this.loadImage(DIR+fileSeparator+"tank_normal_yellow_right.png");
+    	this.blockBrick = this.loadImage(DIR+fileSeparator+"block_brick.png");
+    	this.blockSteel = this.loadImage(DIR+fileSeparator+"block_steel.png");
     }
     
     /**
@@ -68,21 +72,39 @@ public class ImageUtility {
     }
     
     /**
+     * Method that return the Block Brick image.
+     * 
+     * @return the Block Brick image.
+     */
+    public Image getBlockBrickImage() {
+    	return this.blockBrick;
+    }
+    
+    /**
+     * Method that return the Block Steel image.
+     * 
+     * @return the Block Steel image.
+     */
+    public Image getBlockSteelImage() {
+    	return this.blockSteel;
+    }
+    
+    /**
      * Method that return the Main Tile image.
      * 
      * @return the Main Tile image.
      */
     public Image getMainTitleImage() {
-    	return this.mainTilteImage;
+    	return this.mainTilte;
     }
     
     /**
-     * Method that return the Normal Yellow Tank in Right position.
+     * Method that return the Tank Normal Yellow in Right position.
      * 
-     * @return the Normal Yellow Tank in Right position.
+     * @return the Tank Normal Yellow in Right position.
      */
-    public Image getNormalYellowTankRightImage() {
-    	return this.normalYellowTankRightImage;
+    public Image getTankNormalYellowRightImage() {
+    	return this.tankNormalYellowRight;
     }
 
 }
