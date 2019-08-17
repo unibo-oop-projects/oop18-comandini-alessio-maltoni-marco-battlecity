@@ -18,7 +18,7 @@ public class BattleCity extends Application {
 	 * @param args
 	 */
 	public static void main(final String[] args) {
-		launch(args);
+		launch(args);		
 	}
 
 	@Override
@@ -30,5 +30,7 @@ public class BattleCity extends Application {
 		MainMenu mm = new MainMenu();
 		mw.setScene(mm.getMainMenuScene());
 	}
+	
+	
 
 }

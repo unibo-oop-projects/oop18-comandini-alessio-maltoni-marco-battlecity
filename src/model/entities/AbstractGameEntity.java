@@ -1,12 +1,17 @@
-package model;
+package model.entities;
+
+import model.Movement;
+import model.Position;
 
 public abstract class AbstractGameEntity implements GameEntity {
 	private Position position;
 	private Movement movement;
+	private String imagePath;
 	
 	
 	
 	public AbstractGameEntity(String imagePath, Position position, Movement movement) {
+		this.imagePath = imagePath;
 		this.position = position;
 		this.movement = movement;
 	}
@@ -30,6 +35,11 @@ public abstract class AbstractGameEntity implements GameEntity {
 	@Override
 	public void setMovement(Movement newMovement) {
 		this.movement=newMovement;
+	}
+	
+	@Override
+	public String getImagePath() {
+		return this.imagePath;
 	}
 
 }
