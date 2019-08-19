@@ -34,7 +34,7 @@ public class MainWindow {
 	 */
 	private void setUpStage() {
 		myStage.setTitle("Battle City");
-		myStage.getIcons().add(ImageUtility.getInstance().getTankNormalYellowRightImage()); // Icon.
+		myStage.getIcons().add(ImageUtility.getInstance().getPlayerTankImage()); // Icon.
 		myStage.setWidth(STAGE_WIDTH);
 		myStage.setHeight(STAGE_HEIGHT);
 		myStage.setResizable(false); // No resizable.
