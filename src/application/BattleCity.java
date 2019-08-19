@@ -2,8 +2,8 @@ package application;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.menu.MainMenu;
-import view.window.MainWindow;
+import view.menu.MainMenuScene;
+import view.window.MainWindowStage;
 
 /**
  * Main Class of the application.
@@ -16,19 +16,21 @@ public class BattleCity extends Application {
 	/**
 	 * Main method.
 	 * @param args
+	 * 		the arguments passed at the main.
 	 */
 	public static void main(final String[] args) {
 		launch(args);		
 	}
 
 	@Override
-	public void start(final Stage primaryStage) throws Exception {
-		// Set the Main Window.
-		MainWindow mw = new MainWindow(primaryStage);
-		mw.show();
-		// Set the Main Menu.
-		MainMenu mm = new MainMenu();
-		mw.setScene(mm.getMainMenuScene());
+	public void start(Stage primaryStage) throws Exception {
+		
+		// Set the Main Window Stage.
+		primaryStage = new MainWindowStage();
+		primaryStage.show();
+		
+		// Set the Main Menu Scene.
+		primaryStage.setScene(new MainMenuScene());
 	}
 	
 	
