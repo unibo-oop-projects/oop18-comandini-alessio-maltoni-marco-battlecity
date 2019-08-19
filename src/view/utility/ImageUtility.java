@@ -20,8 +20,15 @@ public class ImageUtility {
 	private final String fileSeparator = System.getProperty("file.separator");
 	
 	// Images.
+<<<<<<< HEAD
 	private final Image mainTilte;
 	private final Image playerTank;
+=======
+	private final Image blockBrick;
+	private final Image blockSteel;
+	private final Image mainTilte;
+	private final Image tankNormalYellowRight;
+>>>>>>> f45e06095993d8251c466db056db19eed4cfd47d
 	
 	// Instance of the class.
 	private static ImageUtility instance = null;
@@ -44,7 +51,13 @@ public class ImageUtility {
      */
     private ImageUtility() {
     	this.mainTilte = this.loadImage(DIR+fileSeparator+"main_title.png");
+<<<<<<< HEAD
     	this.playerTank = this.loadImage(DIR+fileSeparator+"player_tank.png");
+=======
+    	this.tankNormalYellowRight = this.loadImage(DIR+fileSeparator+"tank_normal_yellow_right.png");
+    	this.blockBrick = this.loadImage(DIR+fileSeparator+"block_brick.png");
+    	this.blockSteel = this.loadImage(DIR+fileSeparator+"block_steel.png");
+>>>>>>> f45e06095993d8251c466db056db19eed4cfd47d
     }
     
     /**
@@ -68,6 +81,24 @@ public class ImageUtility {
     }
     
     /**
+     * Method that return the Block Brick image.
+     * 
+     * @return the Block Brick image.
+     */
+    public Image getBlockBrickImage() {
+    	return this.blockBrick;
+    }
+    
+    /**
+     * Method that return the Block Steel image.
+     * 
+     * @return the Block Steel image.
+     */
+    public Image getBlockSteelImage() {
+    	return this.blockSteel;
+    }
+    
+    /**
      * Method that return the Main Tile image.
      * 
      * @return the Main Tile image.
@@ -81,8 +112,13 @@ public class ImageUtility {
      * 
      * @return the Tank Normal Yellow in Right position.
      */
+<<<<<<< HEAD
     public Image getPlayerTankImage() {
     	return this.playerTank;
+=======
+    public Image getTankNormalYellowRightImage() {
+    	return this.tankNormalYellowRight;
+>>>>>>> f45e06095993d8251c466db056db19eed4cfd47d
     }
 
 }
