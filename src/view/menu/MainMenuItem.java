@@ -33,7 +33,7 @@ public class MainMenuItem extends HBox {
         setAlignment(Pos.CENTER_LEFT);
         
         // Set the image.
-        iv = new ImageView(ImageUtility.getInstance().getPlayerTankImage());
+        iv = new ImageView(ImageUtility.getInstance().getImage("player_tank.png"));
         iv.setRotate(90.0);
         iv.setFitWidth(MainWindowStage.STAGE_DIMESNION/23);
 		iv.setFitHeight(MainWindowStage.STAGE_DIMESNION/24);
@@ -41,7 +41,7 @@ public class MainMenuItem extends HBox {
         
         // Set the text.
         text = new Text(string);
-        text.setFont(FontUtility.getInstance().getPrStartFont());
+        text.setFont(FontUtility.getInstance().getFont("prstart.ttf"));
 		text.setFill(Color.WHITE);
 		text.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(MainWindowStage.STAGE_DIMESNION/30.0) + ";");
 

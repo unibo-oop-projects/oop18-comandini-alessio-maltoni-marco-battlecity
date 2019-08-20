@@ -20,15 +20,15 @@ public class MainWindowStage extends Stage {
 	 * Constructor of the window.
 	 */
 	public MainWindowStage() {
-		initStage();
+		init();
 	}
 	
 	/**
 	 * Set up the stage.
 	 */
-	private void initStage() {
+	private void init() {
 		setTitle("Battle City");
-		getIcons().add(ImageUtility.getInstance().getPlayerTankImage()); // Icon.
+		getIcons().add(ImageUtility.getInstance().getImage("player_tank.png")); // Icon.
 		setWidth(STAGE_DIMESNION);
 		setHeight(STAGE_DIMESNION);
 		setResizable(false); // No resizable.

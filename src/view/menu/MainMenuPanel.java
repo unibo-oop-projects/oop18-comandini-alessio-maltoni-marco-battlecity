@@ -54,7 +54,7 @@ public class MainMenuPanel extends BorderPane {
 		// Set the text.
 		Text score = new Text("I-     00 " + " HI- 20000");
 		score.setFill(Color.WHITE);
-		score.setFont(FontUtility.getInstance().getPrStartFont());
+		score.setFont(FontUtility.getInstance().getFont("prstart.ttf"));
 		score.setStyle("-fx-font-size: " + Double.toString(DIMENSION/30.0));
 		
 		vBox.getChildren().addAll(score);
@@ -73,7 +73,7 @@ public class MainMenuPanel extends BorderPane {
 		vBoxMenuItem.setPadding(new Insets(DIMENSION/20.0, 0.0, 0.0, DIMENSION/3.75));
 		
 		// Set the main image.
-		ImageView ivMainTitle = new ImageView(ImageUtility.getInstance().getMainTitleImage());
+		ImageView ivMainTitle = new ImageView(ImageUtility.getInstance().getImage("main_title.png"));
 		ivMainTitle.setFitWidth(DIMENSION/1.3);
 		ivMainTitle.setFitHeight(DIMENSION/4);
 		
@@ -102,20 +102,20 @@ public class MainMenuPanel extends BorderPane {
 		
 		// Set the company text.
 		Text company = new Text("namcot");
-		company.setFont(FontUtility.getInstance().getNamcoFont());
+		company.setFont(FontUtility.getInstance().getFont("namco.ttf"));
 		company.setFill(Color.RED);
 		company.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(DIMENSION/24.0) + ";");
 		
 		// Set the copyright text.
 		Text copyright = new Text("© 1980 1985 NAMCO LTD.");
 		copyright.setFill(Color.WHITE);
-		copyright.setFont(FontUtility.getInstance().getPrStartFont());
+		copyright.setFont(FontUtility.getInstance().getFont("prstart.ttf"));
 		copyright.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(DIMENSION/30.0) + ";");
 		
 		// Set the rights text.
 		Text rights = new Text("ALL RIGHTS RESERVED");
 		rights.setFill(Color.WHITE);
-		rights.setFont(FontUtility.getInstance().getPrStartFont());
+		rights.setFont(FontUtility.getInstance().getFont("prstart.ttf"));
 		rights.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(DIMENSION/30.0) + ";");
 		
 		vBox.getChildren().addAll(company, copyright, rights);

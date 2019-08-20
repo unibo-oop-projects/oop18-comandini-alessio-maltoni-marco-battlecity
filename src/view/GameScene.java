@@ -1,8 +1,7 @@
 package view;
 
-public enum GameScene {
+public interface GameScene {
 	
-	MainMenu,
-	GameView;
+	public void init();
 
 }

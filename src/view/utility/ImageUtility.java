@@ -19,10 +19,6 @@ public class ImageUtility {
 	private static final String DIR = "images";
 	private final String fileSeparator = System.getProperty("file.separator");
 	
-	// Images.
-	private final Image mainTilte;
-	private final Image playerTank;
-	
 	// Instance of the class.
 	private static ImageUtility instance = null;
 	
@@ -43,22 +39,14 @@ public class ImageUtility {
      * Constructor of the class that load the images.
      */
     private ImageUtility() {
-    	this.mainTilte = this.loadImage(DIR+fileSeparator+"main_title.png");
-    	this.playerTank = this.loadImage(DIR+fileSeparator+"player_tank.png");
     }
     
-    /**
-     * Method that load an image from a file.
-     * 
-     * @param imageUrl
-     * 
-     * @return the image.
-     */
-    private Image loadImage(final String imageUrl) {
+    public Image getImage(final String imageName) {
     	Image image = null;
+    	String path = createPath(imageName);
     	// Try to load the image from file.
     	try {
-    		File imageFile = new File(imageUrl);
+    		File imageFile = new File(path);
     		image = new Image(new FileInputStream(imageFile));
     	} catch(FileNotFoundException e) {
     		e.printStackTrace();
@@ -67,22 +55,9 @@ public class ImageUtility {
         return image;
     }
     
-    /**
-     * Method that return the Main Tile image.
-     * 
-     * @return the Main Tile image.
-     */
-    public Image getMainTitleImage() {
-    	return this.mainTilte;
-    }
-    
-    /**
-     * Method that return the Tank Normal Yellow in Right position.
-     * 
-     * @return the Tank Normal Yellow in Right position.
-     */
-    public Image getPlayerTankImage() {
-    	return this.playerTank;
+    private String createPath(final String imageName) {
+    	String path = DIR + fileSeparator + imageName;
+    	return path;
     }
 
 }

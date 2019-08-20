@@ -6,7 +6,7 @@ import javafx.scene.input.KeyCode;
 import view.window.MainWindowStage;
 
 /**
- * Class for the main menu.
+ * Class for the Main Menu.
  * Implemented in JavaFX.
  * 
  * @author Marco Maltoni
