@@ -1,9 +1,10 @@
-package view.utility;
+package utilities;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
+import enums.Images;
 import javafx.scene.image.Image;
 
 /**
@@ -16,9 +17,6 @@ import javafx.scene.image.Image;
  */
 public class ImageUtility {
 	
-	private static final String DIR = "images";
-	private final String fileSeparator = System.getProperty("file.separator");
-	
 	// Instance of the class.
 	private static ImageUtility instance = null;
 	
@@ -26,7 +24,8 @@ public class ImageUtility {
 	 * Method that implements the Singleton Pattern. It returns only one
 	 * instance of the class, created only one time.
 	 * 
-	 * @return the instance of the class.
+	 * @return
+	 * 		the instance of the class.
 	 */
     public static ImageUtility getInstance() {
         if (instance == null) {
@@ -36,14 +35,24 @@ public class ImageUtility {
     }
     
     /**
-     * Constructor of the class that load the images.
+     * Empty constructor of the class that load the images.
      */
     private ImageUtility() {
     }
     
-    public Image getImage(final String imageName) {
+    /**
+     * Method that return the requested image.
+     * Given a Image Enum, it open the specified file
+     * and return it back.
+     * 
+     * @param imageEnum
+     * 		the enumeration of the requested image.
+     * @return
+     * 		the requested image.
+     */
+    public Image getImage(final Images imageEnum) {
     	Image image = null;
-    	String path = createPath(imageName);
+    	String path = imageEnum.getPath();
     	// Try to load the image from file.
     	try {
     		File imageFile = new File(path);
@@ -53,11 +62,6 @@ public class ImageUtility {
     	}
         if(image == null) {System.out.println("IMAGE NOT FOUND");}
         return image;
-    }
-    
-    private String createPath(final String imageName) {
-    	String path = DIR + fileSeparator + imageName;
-    	return path;
     }
 
 }

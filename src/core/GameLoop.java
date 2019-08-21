@@ -1,8 +1,6 @@
 package core;
 
-
 public interface GameLoop {
-	
 	
 	public void setup();
 	

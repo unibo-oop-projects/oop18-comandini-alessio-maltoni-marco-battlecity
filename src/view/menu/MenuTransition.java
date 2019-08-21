@@ -1,5 +1,6 @@
 package view.menu;
 
+import enums.Fonts;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
@@ -8,8 +9,8 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import view.utility.FontUtility;
-import view.window.MainWindowStage;
+import utilities.FontUtility;
+import view.mainwindow.MainWindowStage;
 
 /**
  * This class create a Pane that display the message of Menu
@@ -42,14 +43,14 @@ public class MenuTransition extends VBox {
 	private void init() {
 		setPrefSize(MainWindowStage.STAGE_DIMESNION, MainWindowStage.STAGE_DIMESNION);
 		setAlignment(Pos.CENTER);
-		setBackground();
+		createBackground();
 		setText();
 	}
 	
 	/**
 	 * Method that set the background of the Menu Transition.
 	 */
-	private void setBackground() {
+	private void createBackground() {
         BackgroundFill background_fill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
         Background background = new Background(background_fill); 
         setBackground(background);
@@ -63,7 +64,7 @@ public class MenuTransition extends VBox {
 		for(final String s : text) {
 			Text text = new Text(s);
 			text.setFill(Color.BLACK);
-			text.setFont(FontUtility.getInstance().getFont("prstart.ttf"));
+			text.setFont(FontUtility.getInstance().getFont(Fonts.PRESS_START));
 			text.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(MainWindowStage.STAGE_DIMESNION/30.0) + ";");
 			getChildren().add(text);
 		}

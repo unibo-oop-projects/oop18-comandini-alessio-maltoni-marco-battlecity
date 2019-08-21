@@ -2,8 +2,8 @@ package application;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import view.mainwindow.MainWindowStage;
 import view.menu.MainMenuScene;
-import view.window.MainWindowStage;
 
 /**
  * Main Class of the application.

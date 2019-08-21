@@ -1,7 +1,8 @@
-package view.window;
+package view.mainwindow;
 
+import enums.Images;
 import javafx.stage.Stage;
-import view.utility.ImageUtility;
+import utilities.ImageUtility;
 
 /**
  * Class for the main window implemented in JavaFX.
@@ -28,7 +29,7 @@ public class MainWindowStage extends Stage {
 	 */
 	private void init() {
 		setTitle("Battle City");
-		getIcons().add(ImageUtility.getInstance().getImage("player_tank.png")); // Icon.
+		getIcons().add(ImageUtility.getInstance().getImage(Images.PLAYER_TANK_YELLOW)); // Icon.
 		setWidth(STAGE_DIMESNION);
 		setHeight(STAGE_DIMESNION);
 		setResizable(false); // No resizable.

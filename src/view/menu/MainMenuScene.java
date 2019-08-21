@@ -3,19 +3,23 @@ package view.menu;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
-import view.window.MainWindowStage;
+import view.mainwindow.MainWindowStage;
 
 /**
  * Class for the Main Menu.
  * Implemented in JavaFX.
+ * The class extends the JavaFX's class Scene.
  * 
  * @author Marco Maltoni
  *
  */
 public class MainMenuScene extends Scene {
 	
+	// Field that store the current item selected in the menu.
 	private int currentItem = 0;
+	// Field that store if the menu is in transition or not.
 	private boolean onTransition = false;
+	// Field that store the root of the menu scene.
 	private Parent root;
 	
 	/**
@@ -30,8 +34,6 @@ public class MainMenuScene extends Scene {
 	
 	/**
 	 * Set the behavior of the menu when a key is pressed.
-	 * 
-	 * @param scene
 	 */
 	private void setSceneKeyPressed() {
 		setOnKeyPressed(event -> {
@@ -52,9 +54,11 @@ public class MainMenuScene extends Scene {
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
             	if(onTransition) {
+            		// Return from a transition.
             		setRoot(root);
             		onTransition = false;
             	} else {
+            		// Pass in a transition.
                 	if(currentItem == 0) {
                 		setRoot(new MenuTransition("STAGE 1"));
                 		onTransition = true;
