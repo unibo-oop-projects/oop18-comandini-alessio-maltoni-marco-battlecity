@@ -2,8 +2,10 @@ package model;
 
 import java.util.Queue;
 
+import model.command.Command;
 import model.entities.Tank;
 import model.entities.TankImpl;
+import model.entities.tankComponents.InputComponent;
 
 public class PlayerImpl implements Player {
 	
@@ -14,7 +16,7 @@ public class PlayerImpl implements Player {
 	
 	public PlayerImpl(int life, Queue<Command> playerCommand, Position position, Movement movement) {
 		this.playerTank= new TankImpl(Sprite.FIRST_PLAYER, position, movement);
-		this.playerTank.attach(new PlayerInputComponent(playerCommand,playerTank));
+		this.playerTank.attach(new InputComponent(playerCommand,playerTank));
 		this.points=0;
 		this.life=life;
 	}
