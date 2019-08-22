@@ -14,13 +14,30 @@ public enum Images {
 	 */
 	BLOCK_BRICK("block_brick.png"),
 	/**
+	 * The image of a single Ice Block.
+	 */
+	BLOCK_ICE("block_ice.png"),
+	/**
 	 * The image of a single Steel Block.
 	 */
 	BLOCK_STEEL("block_steel.png"),
 	/**
+	 * The image of a single Tree Block.
+	 */
+	BLOCK_TREE("block_tree.png"),
+	/**
+	 * The image of a single Water Block.
+	 */
+	BLOCK_WATER("block_water.png"),
+	/**
 	 * The image of the Main Title: "BATTLE CITY".
 	 */
 	MAIN_TITLE("main_title.png"),
+	/**
+	 * The image of the main player tank.
+	 * It is green and UP-directed.
+	 */
+	PLAYER_TANK_GREEN("player_tank_green.png"),
 	/**
 	 * The image of the main player tank.
 	 * It is yellow and UP-directed.
