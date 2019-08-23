@@ -4,7 +4,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
-import enums.Images;
+import enums.Sprite;
 import javafx.scene.image.Image;
 
 /**
@@ -50,7 +50,7 @@ public class ImageUtility {
      * @return
      * 		the requested image.
      */
-    public Image getImage(final Images imageEnum) {
+    public Image getImage(final Sprite imageEnum) {
     	Image image = null;
     	String path = imageEnum.getPath();
     	// Try to load the image from file.

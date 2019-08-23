@@ -6,6 +6,4 @@ public class MoveRightCommand extends AbstractMovementCommand implements Command
 		super(Direction.RIGHT);
 	}
 
-	
-
 }

@@ -2,7 +2,7 @@ package model.entities;
 
 import model.Movement;
 import model.Position;
-import model.Sprite;
+import enums.Sprite;
 
 public interface GameEntity {
 

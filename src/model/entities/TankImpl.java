@@ -1,19 +1,21 @@
 package model.entities;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import model.Movement;
 import model.Position;
-import model.Sprite;
+import enums.Sprite;
 import model.entities.tankComponents.TankComponent;
 
 public class TankImpl extends AbstractGameEntity implements Tank {
 
 	List<TankComponent> componentList;
-	
+
 	public TankImpl(Sprite Sprite, Position position, Movement movement) {
 		super(Sprite, position, movement);
-		
+		componentList = new ArrayList<>();
+
 	}
 
 	@Override
@@ -26,7 +28,7 @@ public class TankImpl extends AbstractGameEntity implements Tank {
 	public List<TankComponent> getComponents() {
 		return this.componentList;
 	}
-	
+
 	@Override
 	public void updateState() {
 		this.componentList.stream().forEach(TankComponent::useComponent);
@@ -35,8 +37,7 @@ public class TankImpl extends AbstractGameEntity implements Tank {
 
 	@Override
 	public void attach(TankComponent component) {
-		this.componentList.add(component)
-;		
+		this.componentList.add(component);
 	}
 
 }

@@ -4,6 +4,16 @@ public class PositionImpl implements Position {
 
 	private double xPosition;
 	private double yPosition;
+	
+	public PositionImpl() {
+		xPosition= 0;
+		yPosition= 0;		
+	}
+
+	public PositionImpl(double x, double y) {
+		xPosition= x;
+		yPosition= y;		
+	}
 
 	@Override
 	public double getX() {
@@ -24,6 +34,34 @@ public class PositionImpl implements Position {
 		this.xPosition= this.xPosition+xMovement;
 		this.yPosition= this.yPosition+yMovement;
 		
+	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		long temp;
+		temp = Double.doubleToLongBits(xPosition);
+		result = prime * result + (int) (temp ^ (temp >>> 32));
+		temp = Double.doubleToLongBits(yPosition);
+		result = prime * result + (int) (temp ^ (temp >>> 32));
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		PositionImpl other = (PositionImpl) obj;
+		if (Double.doubleToLongBits(xPosition) != Double.doubleToLongBits(other.xPosition))
+			return false;
+		if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition))
+			return false;
+		return true;
 	}
 	
 	

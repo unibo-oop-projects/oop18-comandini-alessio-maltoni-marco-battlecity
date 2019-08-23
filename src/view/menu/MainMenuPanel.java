@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import enums.Fonts;
-import enums.Images;
+import enums.Sprite;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
@@ -93,7 +93,7 @@ public class MainMenuPanel extends BorderPane {
 		vBoxMenuItem.setPadding(new Insets(DIMENSION/20.0, 0.0, 0.0, DIMENSION/3.75));
 		
 		// Set the main image.
-		ImageView ivMainTitle = new ImageView(ImageUtility.getInstance().getImage(Images.MAIN_TITLE));
+		ImageView ivMainTitle = new ImageView(ImageUtility.getInstance().getImage(Sprite.MAIN_TITLE));
 		ivMainTitle.setFitWidth(DIMENSION/1.3);
 		ivMainTitle.setFitHeight(DIMENSION/4);
 		

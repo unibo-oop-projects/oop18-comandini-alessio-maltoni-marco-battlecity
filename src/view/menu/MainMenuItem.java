@@ -1,7 +1,7 @@
 package view.menu;
 
 import enums.Fonts;
-import enums.Images;
+import enums.Sprite;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -37,7 +37,7 @@ public class MainMenuItem extends HBox {
         setAlignment(Pos.CENTER_LEFT);
         
         // Set the image.
-        iv = new ImageView(ImageUtility.getInstance().getImage(Images.PLAYER_TANK_YELLOW));
+        iv = new ImageView(ImageUtility.getInstance().getImage(Sprite.PLAYER_TANK_YELLOW));
         iv.setRotate(90.0);
         iv.setFitWidth(MainWindowStage.STAGE_DIMESNION/23);
 		iv.setFitHeight(MainWindowStage.STAGE_DIMESNION/24);

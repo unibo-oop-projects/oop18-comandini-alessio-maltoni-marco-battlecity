@@ -2,6 +2,7 @@ package model;
 
 import java.util.Queue;
 
+import enums.Sprite;
 import model.command.Command;
 import model.entities.Tank;
 import model.entities.TankImpl;
@@ -14,8 +15,8 @@ public class PlayerImpl implements Player {
 	Tank playerTank;
 
 	
-	public PlayerImpl(int life, Queue<Command> playerCommand, Position position, Movement movement) {
-		this.playerTank= new TankImpl(Sprite.FIRST_PLAYER, position, movement);
+	public PlayerImpl(int life, Queue<Command> playerCommand, Position position, Movement movement, Sprite sprite) {
+		this.playerTank= new TankImpl(sprite, position, movement);
 		this.playerTank.attach(new InputComponent(playerCommand,playerTank));
 		this.points=0;
 		this.life=life;

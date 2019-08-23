@@ -2,7 +2,7 @@ package model.entities;
 
 import model.Movement;
 import model.Position;
-import model.Sprite;
+import enums.Sprite;
 
 public abstract class AbstractGameEntity implements GameEntity {
 	private Position position;

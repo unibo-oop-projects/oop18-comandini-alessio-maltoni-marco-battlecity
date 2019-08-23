@@ -7,7 +7,7 @@ package enums;
  * @author Marco Maltoni
  *
  */
-public enum Images {
+public enum Sprite {
 	
 	/**
 	 * The image of a single Brick Block.
@@ -59,7 +59,7 @@ public enum Images {
 	 * @param imageName
 	 * 		the name which the image is stored on the disk with extension.
 	 */
-	private Images(final String imageName) {
+	private Sprite(final String imageName) {
 		this.imageName = imageName;
 		path = DIR + fileSeparator + this.imageName;
 	}
