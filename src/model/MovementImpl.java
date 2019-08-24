@@ -1,16 +1,25 @@
 package model;
 
 public class MovementImpl implements Movement {
-	
+
+	private static final double DEFAULT_POSITION = 0;
 	private double xMovement;
 	private double yMovement;
-	
-	
-	
+
+	public MovementImpl(double xMovement, double yMovement) {
+		super();
+		this.xMovement = xMovement;
+		this.yMovement = yMovement;
+	}
+
+	public MovementImpl() {
+		this(DEFAULT_POSITION, DEFAULT_POSITION);
+	}
+
 	@Override
-	public void setMovement(double xMovement,double yMovement) {
-		this.xMovement=xMovement;
-		this.yMovement=yMovement;
+	public void setMovement(double xMovement, double yMovement) {
+		this.xMovement = xMovement;
+		this.yMovement = yMovement;
 
 	}
 
@@ -22,6 +31,12 @@ public class MovementImpl implements Movement {
 	@Override
 	public double getYMovement() {
 		return this.yMovement;
+	}
+
+	@Override
+	public void mul(double speed) {
+		this.xMovement = this.xMovement * speed;
+		this.yMovement = this.yMovement * speed;
 	}
 
 }

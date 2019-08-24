@@ -50,6 +50,10 @@ public class GameSession {
 		return !levels.isEmpty();
 	}
 	
+	/**
+	 * 
+	 * @return list of game entities now in game for rendering pourpose
+	 */
 	public List<GameEntity> getGameEntities(){
 		return world.getWorldEntity();
 	}
