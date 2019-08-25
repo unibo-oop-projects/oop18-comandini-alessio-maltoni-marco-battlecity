@@ -7,8 +7,8 @@ import model.entities.Tank;
 
 public interface Level {
 
-	List<Block> getMap();
+    List<Block> getMap();
 
-	List<Tank> getEnemy();
+    List<Tank> getEnemy();
 
 }

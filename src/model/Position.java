@@ -1,10 +1,11 @@
 package model;
 
 public interface Position {
-	
-	public double getX();
-	public double gety();
-	public void update(Movement movement);
-	
+
+    double getX();
+
+    double gety();
+
+    void update(Movement movement);
 
 }

@@ -2,68 +2,66 @@ package model;
 
 public class PositionImpl implements Position {
 
-	private double xPosition;
-	private double yPosition;
-	
-	public PositionImpl() {
-		xPosition= 0;
-		yPosition= 0;		
-	}
+    private double xPosition;
+    private double yPosition;
 
-	public PositionImpl(double x, double y) {
-		xPosition= x;
-		yPosition= y;		
-	}
+    public PositionImpl() {
+        xPosition = 0;
+        yPosition = 0;
+    }
 
-	@Override
-	public double getX() {
-		return this.xPosition;
-	}
+    public PositionImpl(final double x, final double y) {
+        xPosition = x;
+        yPosition = y;
+    }
 
-	@Override
-	public double gety() {
-		return this.yPosition;
-	}
+    @Override
+    public double getX() {
+        return this.xPosition;
+    }
 
-	@Override
-	public void update(Movement movement) {
-		this.sum(movement.getXMovement(),movement.getYMovement());
-	}
+    @Override
+    public double gety() {
+        return this.yPosition;
+    }
 
-	private void sum(double xMovement, double yMovement) {
-		this.xPosition= this.xPosition+xMovement;
-		this.yPosition= this.yPosition+yMovement;
-		
-	}
+    @Override
+    public void update(final Movement movement) {
+        this.sum(movement.getXMovement(), movement.getYMovement());
+    }
 
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		long temp;
-		temp = Double.doubleToLongBits(xPosition);
-		result = prime * result + (int) (temp ^ (temp >>> 32));
-		temp = Double.doubleToLongBits(yPosition);
-		result = prime * result + (int) (temp ^ (temp >>> 32));
-		return result;
-	}
+    private void sum(final double xMovement, final double yMovement) {
+        this.xPosition = this.xPosition + xMovement;
+        this.yPosition = this.yPosition + yMovement;
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		PositionImpl other = (PositionImpl) obj;
-		if (Double.doubleToLongBits(xPosition) != Double.doubleToLongBits(other.xPosition))
-			return false;
-		if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition))
-			return false;
-		return true;
-	}
-	
-	
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(xPosition);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(yPosition);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        PositionImpl other = (PositionImpl) obj;
+        if (Double.doubleToLongBits(xPosition) != Double.doubleToLongBits(other.xPosition))
+            return false;
+        if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition))
+            return false;
+        return true;
+    }
 
 }

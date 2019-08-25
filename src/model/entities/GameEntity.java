@@ -6,9 +6,13 @@ import enums.Sprite;
 
 public interface GameEntity {
 
-	public Position getActualPosition();
-	public Movement getActualMovement();
-	public 	void setMovement(Movement newMovement);
-	public void updateState();
-	public Sprite getSprite();
+    Position getActualPosition();
+
+    Movement getActualMovement();
+
+    void setMovement(Movement newMovement);
+
+    void updateState();
+
+    Sprite getSprite();
 }

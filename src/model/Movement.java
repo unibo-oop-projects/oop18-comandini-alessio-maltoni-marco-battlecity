@@ -1,11 +1,12 @@
 package model;
 
 public interface Movement {
-	void setMovement(double xMovement, double yMovement);
-	public double getXMovement();
-	public double getYMovement();
-	void mul(double speed);
-	
+    void setMovement(double xMovement, double yMovement);
 
-	
+    double getXMovement();
+
+    double getYMovement();
+
+    void mul(double speed);
+
 }

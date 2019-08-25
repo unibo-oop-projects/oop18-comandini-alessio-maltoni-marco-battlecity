@@ -2,10 +2,12 @@ package model.entities;
 
 import java.util.List;
 
-import model.entities.tankComponents.TankComponent;
+import model.entities.tankcomponents.TankComponent;
 
 public interface Tank extends GameEntity {
-	public void shoot();
-	public List<TankComponent> getComponents();
-	public void attach(TankComponent component);
+    void shoot();
+
+    List<TankComponent> getComponents();
+
+    void attach(TankComponent component);
 }
