@@ -9,5 +9,5 @@ public interface Tank extends GameEntity {
 
     List<TankComponent> getComponents();
 
-    void attach(TankComponent component);
+    Tank attach(TankComponent component);
 }

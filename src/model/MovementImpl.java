@@ -39,4 +39,32 @@ public class MovementImpl implements Movement {
         this.yMovement = this.yMovement * speed;
     }
 
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(xMovement);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(yMovement);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        MovementImpl other = (MovementImpl) obj;
+        if (Double.doubleToLongBits(xMovement) != Double.doubleToLongBits(other.xMovement))
+            return false;
+        if (Double.doubleToLongBits(yMovement) != Double.doubleToLongBits(other.yMovement))
+            return false;
+        return true;
+    }
+
 }

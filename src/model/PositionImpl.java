@@ -56,7 +56,7 @@ public class PositionImpl implements Position {
             return false;
         if (getClass() != obj.getClass())
             return false;
-        PositionImpl other = (PositionImpl) obj;
+       final  PositionImpl other = (PositionImpl) obj;
         if (Double.doubleToLongBits(xPosition) != Double.doubleToLongBits(other.xPosition))
             return false;
         if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition))
