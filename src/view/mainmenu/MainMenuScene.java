@@ -1,6 +1,7 @@
 package view.mainmenu;
 
 import controller.Controller;
+import enums.GameMode;
 import enums.GameScene;
 import javafx.animation.TranslateTransition;
 import javafx.scene.Scene;
@@ -86,10 +87,13 @@ public final class MainMenuScene extends Scene {
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
                 if (currentItem == 0) {
+                    controller.setGameMode(GameMode.ONE_PLAYER);
                     controller.setGameScene(GameScene.TRANSITION_STAGE_1P);
                 } else if (currentItem == 1) {
+                    controller.setGameMode(GameMode.TWO_PLAYER);
                     controller.setGameScene(GameScene.TRANSITION_STAGE_2P);
                 } else if (currentItem == 2) {
+                    controller.setGameMode(GameMode.CONSTRUCTION);
                     controller.setGameScene(GameScene.TRANSITION_CONSTRUCTION);
                 }
             }

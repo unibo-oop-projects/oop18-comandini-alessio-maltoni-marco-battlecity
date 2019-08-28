@@ -1,6 +1,7 @@
 package view.transitions;
 
 import controller.Controller;
+import enums.GameMode;
 import enums.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -36,6 +37,7 @@ public class Transition2PScene extends Scene {
         setOnKeyPressed(event -> {
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
+                controller.setGameMode(GameMode.INDEFINITE);
                 controller.setGameScene(GameScene.MAIN_MENU_OLD2);
             }
         });
