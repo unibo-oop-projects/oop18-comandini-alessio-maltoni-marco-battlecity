@@ -1,7 +1,7 @@
 package enums;
 
 /**
- * This Enum identifies an image stored on the disk and its path.
+ * This Enumeration identifies an image stored on the disk and its path.
  */
 public enum Sprite {
 

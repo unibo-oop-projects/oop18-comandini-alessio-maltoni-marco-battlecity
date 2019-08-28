@@ -15,6 +15,8 @@ import view.mainwindow.MainWindowStage;
 public class MainMenuScene extends Scene {
 
     // Scene Magic Numbers.
+    private static final double SCENE_WIDTH = MainWindowStage.STAGE_DIMESNION;
+    private static final double SCENE_HEIGHT = MainWindowStage.STAGE_DIMESNION;
     private static final double ANIMATION_DURATION_SECONDS = 5.0;
 
     // Field that store the current item selected in the menu.
@@ -28,7 +30,7 @@ public class MainMenuScene extends Scene {
      * Constructor of the class.
      */
     public MainMenuScene() {
-        super(new MainMenuPanel(), MainWindowStage.STAGE_DIMESNION, MainWindowStage.STAGE_DIMESNION);
+        super(new MainMenuPanel(), SCENE_WIDTH, SCENE_HEIGHT);
         root = getRoot();
         root.setLayoutY(MainWindowStage.STAGE_DIMESNION);
         setFill(Color.BLACK);

@@ -123,7 +123,7 @@ public class MainMenuPanel extends BorderPane {
         // Set the items of the menu.
         MainMenuItem mi1 = new MainMenuItem("1 PLAYER");
         MainMenuItem mi2 = new MainMenuItem("2 PLAYERS");
-        MainMenuItem mi3 = new MainMenuItem("CONTRUCTION");
+        MainMenuItem mi3 = new MainMenuItem("CONSTRUCTION");
         items.add(mi1);
         items.add(mi2);
         items.add(mi3);

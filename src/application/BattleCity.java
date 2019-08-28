@@ -24,8 +24,6 @@ public final class BattleCity extends Application {
     @Override
     public void start(final Stage primaryStage) throws Exception {
 
-        myStage = primaryStage;
-
         // Set the Main Window Stage.
         myStage = new MainWindowStage();
         myStage.show();

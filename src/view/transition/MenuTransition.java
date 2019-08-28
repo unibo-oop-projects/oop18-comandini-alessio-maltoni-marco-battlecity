@@ -1,4 +1,4 @@
-package view.mainmenu;
+package view.transition;
 
 import enums.Fonts;
 import javafx.geometry.Insets;
