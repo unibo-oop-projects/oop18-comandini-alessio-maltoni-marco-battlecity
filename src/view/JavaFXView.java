@@ -5,6 +5,7 @@ import enums.GameScene;
 import enums.Sprite;
 import javafx.stage.Stage;
 import utilities.ImageUtility;
+import view.gameover.GameOverScene;
 import view.mainmenu.MainMenuScene;
 import view.transitions.Transition1PScene;
 import view.transitions.Transition2PScene;
@@ -47,7 +48,7 @@ public final class JavaFXView implements View {
         myStage.getIcons().add(ImageUtility.getInstance().getImage(Sprite.PLAYER_TANK_YELLOW)); // Icon.
         myStage.setWidth(STAGE_DIMESNION);
         myStage.setHeight(STAGE_DIMESNION);
-        myStage.setResizable(false); // No resizable.
+        myStage.setResizable(false); // No resize.
     }
 
     @Override
@@ -74,6 +75,9 @@ public final class JavaFXView implements View {
             break;
         case TRANSITION_CONSTRUCTION:
             myStage.setScene(new TransitionConstructionScene(controller));
+            break;
+        case GAME_OVER:
+            myStage.setScene(new GameOverScene(controller));
             break;
         default:
             break;

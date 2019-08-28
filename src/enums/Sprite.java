@@ -26,6 +26,10 @@ public enum Sprite {
      */
     BLOCK_WATER("block_water.png"),
     /**
+     * The image of the text: "GAME OVER".
+     */
+    GAME_OVER("game_over.png"),
+    /**
      * The image of the Main Title: "BATTLE CITY".
      */
     MAIN_TITLE("main_title.png"),

@@ -38,7 +38,7 @@ public class Transition1PScene extends Scene {
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
                 controller.setGameMode(GameMode.INDEFINITE);
-                controller.setGameScene(GameScene.MAIN_MENU_OLD1);
+                controller.setGameScene(GameScene.GAME_OVER);
             }
         });
     }
