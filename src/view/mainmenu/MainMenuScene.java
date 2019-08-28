@@ -1,18 +1,21 @@
-package view.menu;
+package view.mainmenu;
 
+import javafx.animation.TranslateTransition;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
 import view.mainwindow.MainWindowStage;
 
 /**
  * Class for the Main Menu. Implemented in JavaFX. The class extends the
  * JavaFX's class Scene.
- * 
- * @author Marco Maltoni
- *
  */
 public class MainMenuScene extends Scene {
+
+    // Scene Magic Numbers.
+    private static final double ANIMATION_DURATION_SECONDS = 5.0;
 
     // Field that store the current item selected in the menu.
     private int currentItem = 0;
@@ -26,8 +29,20 @@ public class MainMenuScene extends Scene {
      */
     public MainMenuScene() {
         super(new MainMenuPanel(), MainWindowStage.STAGE_DIMESNION, MainWindowStage.STAGE_DIMESNION);
-        setSceneKeyPressed();
         root = getRoot();
+        root.setLayoutY(MainWindowStage.STAGE_DIMESNION);
+        setFill(Color.BLACK);
+        animateRoot();
+    }
+
+    private void animateRoot() {
+        TranslateTransition translate = new TranslateTransition(Duration.seconds(ANIMATION_DURATION_SECONDS), root);
+        translate.setToY(-MainWindowStage.STAGE_DIMESNION);
+        translate.play();
+        translate.setOnFinished(event -> {
+            ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
+            setSceneKeyPressed();
+        });
     }
 
     /**
@@ -40,6 +55,10 @@ public class MainMenuScene extends Scene {
                 if (currentItem > 0 && root == getRoot()) {
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
                     ((MainMenuPanel) getRoot()).getMenuItems().get(--currentItem).setActive(true);
+                } else if (currentItem == 0 && root == getRoot()) {
+                    ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
+                    currentItem = ((MainMenuPanel) getRoot()).getMenuItems().size() - 1;
+                    ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
                 }
             }
             // Down Arrow Key.
@@ -47,6 +66,10 @@ public class MainMenuScene extends Scene {
                 if (currentItem < ((MainMenuPanel) getRoot()).getMenuItems().size() - 1) {
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
                     ((MainMenuPanel) getRoot()).getMenuItems().get(++currentItem).setActive(true);
+                } else if (currentItem == ((MainMenuPanel) getRoot()).getMenuItems().size() - 1 && root == getRoot()) {
+                    ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
+                    currentItem = 0;
+                    ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
                 }
             }
             // Enter Key.

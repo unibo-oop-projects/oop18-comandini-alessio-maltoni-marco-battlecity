@@ -2,16 +2,15 @@ package application;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import view.mainmenu.MainMenuScene;
 import view.mainwindow.MainWindowStage;
-import view.menu.MainMenuScene;
 
 /**
  * Main Class of the application.
- * 
- * @author Marco Maltoni
- *
  */
-public class BattleCity extends Application {
+public final class BattleCity extends Application {
+
+    private Stage myStage;
 
     /**
      * Main method.
@@ -23,14 +22,16 @@ public class BattleCity extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(final Stage primaryStage) throws Exception {
+
+        myStage = primaryStage;
 
         // Set the Main Window Stage.
-        primaryStage = new MainWindowStage();
-        primaryStage.show();
+        myStage = new MainWindowStage();
+        myStage.show();
 
         // Set the Main Menu Scene.
-        primaryStage.setScene(new MainMenuScene());
+        myStage.setScene(new MainMenuScene());
     }
 
 }

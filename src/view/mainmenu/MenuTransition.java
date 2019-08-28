@@ -1,4 +1,4 @@
-package view.menu;
+package view.mainmenu;
 
 import enums.Fonts;
 import javafx.geometry.Insets;
@@ -15,11 +15,11 @@ import view.mainwindow.MainWindowStage;
 /**
  * This class create a Pane that display the message of Menu Transition between
  * the Main Menu and another Scene. The class extends the JavaFX's class VBox.
- * 
- * @author Marco Maltoni
- *
  */
 public class MenuTransition extends VBox {
+
+    // Magic Numbers.
+    private static final double TRANSITION_TEXT_FONT_SCALE = 25.0;
 
     // Contains the text to display.
     private String[] text;
@@ -49,8 +49,8 @@ public class MenuTransition extends VBox {
      * Method that set the background of the Menu Transition.
      */
     private void createBackground() {
-        BackgroundFill background_fill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(background_fill);
+        BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
+        Background background = new Background(backgroundFill);
         setBackground(background);
     }
 
@@ -64,7 +64,7 @@ public class MenuTransition extends VBox {
             text.setFill(Color.BLACK);
             text.setFont(FontUtility.getInstance().getFont(Fonts.PRESS_START));
             text.setStyle("-fx-font-weight: bold; -fx-font-size: "
-                    + Double.toString(MainWindowStage.STAGE_DIMESNION / 30.0) + ";");
+                    + Double.toString(MainWindowStage.STAGE_DIMESNION / TRANSITION_TEXT_FONT_SCALE) + ";");
             getChildren().add(text);
         }
     }

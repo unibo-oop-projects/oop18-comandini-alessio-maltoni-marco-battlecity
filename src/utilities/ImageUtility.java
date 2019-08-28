@@ -10,14 +10,11 @@ import javafx.scene.image.Image;
 /**
  * Class utility for load the fonts. The class uses the Singleton Pattern.
  * Implemented in JavaFx.
- * 
- * @author Marco Maltoni
- *
  */
-public class ImageUtility {
+public final class ImageUtility {
 
     // Instance of the class.
-    private static ImageUtility instance = null;
+    private static final ImageUtility SINGLETON = new ImageUtility();
 
     /**
      * Method that implements the Singleton Pattern. It returns only one instance of
@@ -26,10 +23,7 @@ public class ImageUtility {
      * @return the instance of the class.
      */
     public static ImageUtility getInstance() {
-        if (instance == null) {
-            return new ImageUtility();
-        }
-        return instance;
+        return SINGLETON;
     }
 
     /**

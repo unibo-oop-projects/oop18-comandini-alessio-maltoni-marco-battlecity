@@ -1,5 +1,8 @@
 package core;
 
+/**
+ * The Game Loop class. The game run here.
+ */
 public class GameLoopImpl implements GameLoop {
 
     private GameSession session;
@@ -23,7 +26,7 @@ public class GameLoopImpl implements GameLoop {
     }
 
     @Override
-    public void updateGame(int elapsed) {
+    public void updateGame(final int elapsed) {
         // TODO Auto-generated method stub
 
     }

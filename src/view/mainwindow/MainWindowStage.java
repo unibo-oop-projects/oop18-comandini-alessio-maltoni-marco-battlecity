@@ -6,15 +6,14 @@ import utilities.ImageUtility;
 
 /**
  * Class for the main window implemented in JavaFX. The class extends Stage.
- * 
- * @author Marco Maltoni
- *
  */
 public class MainWindowStage extends Stage {
 
-    // Window dimensions. WIDTH = HEIGHT.
-    // All the game dimensions depends on this value.
-    public static final double STAGE_DIMESNION = 1000.0;
+    /**
+     * Window dimensions. WIDTH = HEIGHT.
+     * All the game dimensions depends on this value.
+     */
+    public static final double STAGE_DIMESNION = 500.0;
 
     /**
      * Constructor of the window.

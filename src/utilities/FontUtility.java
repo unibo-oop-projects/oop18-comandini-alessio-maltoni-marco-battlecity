@@ -10,17 +10,14 @@ import javafx.scene.text.Font;
 /**
  * Class utility for load the fonts. The class uses the Singleton Pattern.
  * Implemented in JavaFx.
- * 
- * @author Marco Maltoni
- *
  */
-public class FontUtility {
+public final class FontUtility {
 
     // Default size of the Font.
     private static final double DEFAULT_FONT_SIZE = 10.0;
 
     // Instance of the class.
-    private static FontUtility instance = null;
+    private static final FontUtility SINGLETON = new FontUtility();
 
     /**
      * Method that implements the Singleton Pattern. It returns only one instance of
@@ -29,10 +26,7 @@ public class FontUtility {
      * @return the instance of the class.
      */
     public static FontUtility getInstance() {
-        if (instance == null) {
-            return new FontUtility();
-        }
-        return instance;
+        return SINGLETON;
     }
 
     /**

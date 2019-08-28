@@ -2,9 +2,6 @@ package enums;
 
 /**
  * This Enum identifies an image stored on the disk and its path.
- * 
- * @author Marco Maltoni
- *
  */
 public enum Sprite {
 
@@ -45,8 +42,10 @@ public enum Sprite {
     private String imageName;
     // The path of the image on disk.
     private String path;
-    // The directory which the image is stored.
-    private static final String DIR = "images";
+    // The first directory which the image is stored.
+    private static final String DIR1 = "res";
+    // The second directory which the image is stored.
+    private static final String DIR2 = "images";
     // The file separator according the OS.
     private final String fileSeparator = System.getProperty("file.separator");
 
@@ -58,7 +57,7 @@ public enum Sprite {
      */
     Sprite(final String imageName) {
         this.imageName = imageName;
-        path = DIR + fileSeparator + this.imageName;
+        path = DIR1 + fileSeparator + DIR2 + fileSeparator + this.imageName;
     }
 
     /**
