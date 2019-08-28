@@ -1,4 +1,4 @@
-package model.command;
+package test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -9,6 +9,11 @@ import org.junit.jupiter.api.Test;
 
 import model.MovementImpl;
 import model.PositionImpl;
+import model.command.Command;
+import model.command.MoveDownCommand;
+import model.command.MoveLeftCommand;
+import model.command.MoveRightCommand;
+import model.command.MoveUpCommand;
 import enums.Sprite;
 import model.entities.Tank;
 import model.entities.TankImpl;
