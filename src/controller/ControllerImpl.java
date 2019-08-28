@@ -1,0 +1,69 @@
+package controller;
+
+import enums.GameMode;
+import enums.GameScene;
+import javafx.stage.Stage;
+import view.JavaFXView;
+import view.View;
+
+/**
+ * Implementation of the game's controller. This class can
+ * set the level, the game mode, change scenes and start levels.
+ */
+public final class ControllerImpl implements Controller {
+
+    private int level;
+    private GameMode mode;
+    private Stage myStage;
+    private View view;
+
+    /**
+     * Constructor method for the Controller.
+     * 
+     * @param myStage the stage of the game.
+     * 
+     */
+    public ControllerImpl(final Stage myStage) {
+        this.myStage = myStage;
+    }
+
+    @Override
+    public GameMode getGameMode() {
+        return mode;
+    }
+
+    @Override
+    public int getLevel() {
+        return level;
+    }
+
+    @Override
+    public void init() {
+        view = new JavaFXView(myStage, this);
+        mode = GameMode.INDEFINITE;
+        level = 1;
+        view.initWindow();
+        this.setGameScene(GameScene.MAIN_MENU_NEW);
+        view.showWindow();
+    }
+
+    @Override
+    public void setGameMode(final GameMode mode) {
+        this.mode = mode;
+    }
+
+    @Override
+    public void setGameScene(final GameScene scene) {
+        view.loadScene(scene);
+    }
+
+    @Override
+    public void setLevel(final int level) {
+        this.level = level;
+    }
+
+    @Override
+    public void startGame() {
+    }
+
+}

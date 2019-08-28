@@ -1,0 +1,44 @@
+package view.transitions;
+
+import controller.Controller;
+import enums.GameScene;
+import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import view.JavaFXView;
+
+/**
+ * 
+ */
+public class TransitionConstructionScene extends Scene {
+
+    // Scene Magic Numbers.
+    private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
+    private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
+
+    // The controller of the game
+    private Controller controller;
+
+    /**
+     * Constructor method.
+     * 
+     * @param controller the controller of the game.
+     */
+    public TransitionConstructionScene(final Controller controller) {
+        super(new TransitionPanel("CONSTRUCTION MODE", "NOT IMPLEMENTED"), SCENE_WIDTH, SCENE_HEIGHT);
+        this.controller = controller;
+        setSceneKeyPressed();
+    }
+
+    /**
+     * Set the behavior of the menu when a key is pressed.
+     */
+    private void setSceneKeyPressed() {
+        setOnKeyPressed(event -> {
+            // Enter Key.
+            if (event.getCode() == KeyCode.ENTER) {
+                controller.setGameScene(GameScene.MAIN_MENU_OLD3);
+            }
+        });
+    }
+
+}

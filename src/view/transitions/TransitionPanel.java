@@ -1,4 +1,4 @@
-package view.transition;
+package view.transitions;
 
 import enums.Fonts;
 import javafx.geometry.Insets;
@@ -10,16 +10,18 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import utilities.FontUtility;
-import view.mainwindow.MainWindowStage;
+import view.JavaFXView;
 
 /**
- * This class create a Pane that display the message of Menu Transition between
- * the Main Menu and another Scene. The class extends the JavaFX's class VBox.
+ * This class create a Panel that display the message of the Transition between
+ * two scenes. The class extends the JavaFX's class VBox.
  */
-public class MenuTransition extends VBox {
+public class TransitionPanel extends VBox {
 
     // Magic Numbers.
-    private static final double TRANSITION_TEXT_FONT_SCALE = 25.0;
+    private static final double TRANSITION_TEXT_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 25.0;
+    private static final double TRANSITION_PREF_WIDTH = JavaFXView.STAGE_DIMESNION;
+    private static final double TRANSITION_PREF_HEIGHT = JavaFXView.STAGE_DIMESNION;
 
     // Contains the text to display.
     private String[] text;
@@ -29,7 +31,7 @@ public class MenuTransition extends VBox {
      * 
      * @param strings the text to display at the center of the Scene.
      */
-    public MenuTransition(final String... strings) {
+    public TransitionPanel(final String... strings) {
         text = strings;
         init();
     }
@@ -39,7 +41,7 @@ public class MenuTransition extends VBox {
      * color and the text shown.
      */
     private void init() {
-        setPrefSize(MainWindowStage.STAGE_DIMESNION, MainWindowStage.STAGE_DIMESNION);
+        setPrefSize(TRANSITION_PREF_WIDTH, TRANSITION_PREF_HEIGHT);
         setAlignment(Pos.CENTER);
         createBackground();
         setText();
@@ -64,7 +66,7 @@ public class MenuTransition extends VBox {
             text.setFill(Color.BLACK);
             text.setFont(FontUtility.getInstance().getFont(Fonts.PRESS_START));
             text.setStyle("-fx-font-weight: bold; -fx-font-size: "
-                    + Double.toString(MainWindowStage.STAGE_DIMESNION / TRANSITION_TEXT_FONT_SCALE) + ";");
+                    + Double.toString(TRANSITION_TEXT_FONT_SIZE) + ";");
             getChildren().add(text);
         }
     }

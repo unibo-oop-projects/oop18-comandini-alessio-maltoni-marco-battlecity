@@ -14,16 +14,39 @@ public enum GameScene {
      */
     GAME_OVER,
     /**
-     * The main menu scene.
+     * The first main menu scene.
      */
-    MAIN_MENU,
+    MAIN_MENU_NEW,
+    /**
+     * The main menu with no animation, created only
+     * because 1P mode is not implemented yet.
+     */
+    MAIN_MENU_OLD1,
+    /**
+     * The main menu with no animation, created only
+     * because 2P mode is not implemented yet.
+     */
+    MAIN_MENU_OLD2,
+    /**
+     * The main menu with no animation, created only
+     * because Construction mode is not implemented yet.
+     */
+    MAIN_MENU_OLD3,
     /**
      * The scene that recapitulate the total points.
      */
     POINTS_RECAP,
     /**
-     * The transition between two scenes.
+     * The transition between main menu and construction mode.
      */
-    TRANSITION;
+    TRANSITION_CONSTRUCTION,
+    /**
+     * The transition between games with 1 player.
+     */
+    TRANSITION_STAGE_1P,
+    /**
+     * The transition between games with 2 player.
+     */
+    TRANSITION_STAGE_2P;
 
 }

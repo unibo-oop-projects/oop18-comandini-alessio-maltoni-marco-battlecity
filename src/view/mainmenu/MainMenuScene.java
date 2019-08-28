@@ -1,45 +1,54 @@
 package view.mainmenu;
 
+import controller.Controller;
+import enums.GameScene;
 import javafx.animation.TranslateTransition;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
-import view.mainwindow.MainWindowStage;
+import view.JavaFXView;
 
 /**
  * Class for the Main Menu. Implemented in JavaFX. The class extends the
  * JavaFX's class Scene.
  */
-public class MainMenuScene extends Scene {
+public final class MainMenuScene extends Scene {
 
     // Scene Magic Numbers.
-    private static final double SCENE_WIDTH = MainWindowStage.STAGE_DIMESNION;
-    private static final double SCENE_HEIGHT = MainWindowStage.STAGE_DIMESNION;
+    private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
+    private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
     private static final double ANIMATION_DURATION_SECONDS = 5.0;
 
     // Field that store the current item selected in the menu.
-    private int currentItem = 0;
-    // Field that store if the menu is in transition or not.
-    private boolean onTransition = false;
-    // Field that store the root of the menu scene.
-    private Parent root;
+    private int currentItem;
+    // The controller of the game
+    private Controller controller;
 
     /**
      * Constructor of the class.
+     * 
+     * @param controller the controller of the game.
+     * @param animation parameter for do or not the animation
+     * @param currentItem the current item selected in the menu
      */
-    public MainMenuScene() {
+    public MainMenuScene(final Controller controller, final boolean animation, final int currentItem) {
         super(new MainMenuPanel(), SCENE_WIDTH, SCENE_HEIGHT);
-        root = getRoot();
-        root.setLayoutY(MainWindowStage.STAGE_DIMESNION);
+        this.controller = controller;
+        this.currentItem = currentItem;
+        if (animation) {
+            getRoot().setLayoutY(SCENE_HEIGHT);
+            animateRoot();
+        } else {
+            ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
+            setSceneKeyPressed();
+        }
         setFill(Color.BLACK);
-        animateRoot();
     }
 
     private void animateRoot() {
-        TranslateTransition translate = new TranslateTransition(Duration.seconds(ANIMATION_DURATION_SECONDS), root);
-        translate.setToY(-MainWindowStage.STAGE_DIMESNION);
+        TranslateTransition translate = new TranslateTransition(Duration.seconds(ANIMATION_DURATION_SECONDS), getRoot());
+        translate.setToY(-SCENE_HEIGHT);
         translate.play();
         translate.setOnFinished(event -> {
             ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
@@ -54,21 +63,21 @@ public class MainMenuScene extends Scene {
         setOnKeyPressed(event -> {
             // Up Arrow Key.
             if (event.getCode() == KeyCode.UP) {
-                if (currentItem > 0 && root == getRoot()) {
+                if (currentItem > 0) {
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
                     ((MainMenuPanel) getRoot()).getMenuItems().get(--currentItem).setActive(true);
-                } else if (currentItem == 0 && root == getRoot()) {
+                } else if (currentItem == 0) {
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
                     currentItem = ((MainMenuPanel) getRoot()).getMenuItems().size() - 1;
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
                 }
             }
             // Down Arrow Key.
-            if (event.getCode() == KeyCode.DOWN && root == getRoot()) {
+            if (event.getCode() == KeyCode.DOWN) {
                 if (currentItem < ((MainMenuPanel) getRoot()).getMenuItems().size() - 1) {
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
                     ((MainMenuPanel) getRoot()).getMenuItems().get(++currentItem).setActive(true);
-                } else if (currentItem == ((MainMenuPanel) getRoot()).getMenuItems().size() - 1 && root == getRoot()) {
+                } else if (currentItem == ((MainMenuPanel) getRoot()).getMenuItems().size() - 1) {
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(false);
                     currentItem = 0;
                     ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
@@ -76,22 +85,12 @@ public class MainMenuScene extends Scene {
             }
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
-                if (onTransition) {
-                    // Return from a transition.
-                    setRoot(root);
-                    onTransition = false;
-                } else {
-                    // Pass in a transition.
-                    if (currentItem == 0) {
-                        setRoot(new MenuTransition("STAGE 1"));
-                        onTransition = true;
-                    } else if (currentItem == 1) {
-                        setRoot(new MenuTransition(" 2 PLAYERS MODE ", "NOT IMPLEMENTED"));
-                        onTransition = true;
-                    } else if (currentItem == 2) {
-                        setRoot(new MenuTransition("CONSTRUCTION MODE", "NOT IMPLEMENTED"));
-                        onTransition = true;
-                    }
+                if (currentItem == 0) {
+                    controller.setGameScene(GameScene.TRANSITION_STAGE_1P);
+                } else if (currentItem == 1) {
+                    controller.setGameScene(GameScene.TRANSITION_STAGE_2P);
+                } else if (currentItem == 2) {
+                    controller.setGameScene(GameScene.TRANSITION_CONSTRUCTION);
                 }
             }
         });

@@ -9,21 +9,21 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import utilities.FontUtility;
 import utilities.ImageUtility;
-import view.mainwindow.MainWindowStage;
+import view.JavaFXView;
 
 /**
  * Class that create a new Main Menu Item whit a Tank image and a text.
  * Implemented in JavaFx. The class extends a JavaFX's class HBox.
  */
-public class MainMenuItem extends HBox {
+public final class MainMenuItem extends HBox {
 
 
     // Item Magic Numbers.
-    private static final double ITEM_SPACING = MainWindowStage.STAGE_DIMESNION / 40.0;
+    private static final double ITEM_SPACING = JavaFXView.STAGE_DIMESNION / 40.0;
     private static final double ITEM_IMAGE_ROTATE = 90.0;
-    private static final double ITEM_IMAGE_WIDTH = MainWindowStage.STAGE_DIMESNION / 23.0;
-    private static final double ITEM_IMAGE_HEIGHT = MainWindowStage.STAGE_DIMESNION / 23.0;
-    private static final double ITEM_TEXT_FONT_SIZE = MainWindowStage.STAGE_DIMESNION / 30.0;
+    private static final double ITEM_IMAGE_WIDTH = JavaFXView.STAGE_DIMESNION / 23.0;
+    private static final double ITEM_IMAGE_HEIGHT = JavaFXView.STAGE_DIMESNION / 23.0;
+    private static final double ITEM_TEXT_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
 
     // The ImageView for the tank image.
     private ImageView iv;

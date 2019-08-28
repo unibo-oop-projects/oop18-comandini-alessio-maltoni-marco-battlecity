@@ -1,16 +1,16 @@
 package application;
 
+import controller.Controller;
+import controller.ControllerImpl;
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.mainmenu.MainMenuScene;
-import view.mainwindow.MainWindowStage;
 
 /**
  * Main Class of the application.
  */
 public final class BattleCity extends Application {
 
-    private Stage myStage;
+    private Controller controller;
 
     /**
      * Main method.
@@ -23,13 +23,9 @@ public final class BattleCity extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
-
-        // Set the Main Window Stage.
-        myStage = new MainWindowStage();
-        myStage.show();
-
-        // Set the Main Menu Scene.
-        myStage.setScene(new MainMenuScene());
+        // Initialize the controller
+        controller = new ControllerImpl(primaryStage);
+        controller.init();
     }
 
 }

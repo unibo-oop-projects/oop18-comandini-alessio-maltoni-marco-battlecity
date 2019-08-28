@@ -17,42 +17,42 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import utilities.FontUtility;
 import utilities.ImageUtility;
-import view.mainwindow.MainWindowStage;
+import view.JavaFXView;
 
 /**
  * Class for the Main Menu Panel. Implemented in JavaFX. The class extends the
  * JavaFX's class BordePane.
  */
-public class MainMenuPanel extends BorderPane {
+public final class MainMenuPanel extends BorderPane {
 
     // Panel Magic Numbers.
-    private static final double PANEL_PREF_WIDTH = MainWindowStage.STAGE_DIMESNION;
-    private static final double PANEL_PREF_HEIGHT = MainWindowStage.STAGE_DIMESNION;
+    private static final double PANEL_PREF_WIDTH = JavaFXView.STAGE_DIMESNION;
+    private static final double PANEL_PREF_HEIGHT = JavaFXView.STAGE_DIMESNION;
     // Top Magic Numbers.
-    private static final double TOP_SPACING = MainWindowStage.STAGE_DIMESNION / 60.0;
-    private static final double TOP_INSET_TOP = MainWindowStage.STAGE_DIMESNION / 20.0;
+    private static final double TOP_SPACING = JavaFXView.STAGE_DIMESNION / 60.0;
+    private static final double TOP_INSET_TOP = JavaFXView.STAGE_DIMESNION / 20.0;
     private static final double TOP_INSET_RIGHT = 0.0;
-    private static final double TOP_INSET_BOTTOM = MainWindowStage.STAGE_DIMESNION / 13.0;
-    private static final double TOP_INSET_LEFT = MainWindowStage.STAGE_DIMESNION / 20.0;
-    private static final double TOP_FONT_SIZE = MainWindowStage.STAGE_DIMESNION / 30.0;
+    private static final double TOP_INSET_BOTTOM = JavaFXView.STAGE_DIMESNION / 13.0;
+    private static final double TOP_INSET_LEFT = JavaFXView.STAGE_DIMESNION / 20.0;
+    private static final double TOP_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
     // Center Magic Numbers.
-    private static final double CENTER_SPACING = MainWindowStage.STAGE_DIMESNION / 60.0;
-    private static final double CENTER_INSET_TOP = MainWindowStage.STAGE_DIMESNION / 20.0;
+    private static final double CENTER_SPACING = JavaFXView.STAGE_DIMESNION / 60.0;
+    private static final double CENTER_INSET_TOP = JavaFXView.STAGE_DIMESNION / 20.0;
     private static final double CENTER_INSET_RIGHT = 0.0;
     private static final double CENTER_INSET_BOTTOM = 0.0;
-    private static final double CENTER_INSET_LEFT = MainWindowStage.STAGE_DIMESNION / 3.75;
-    private static final double MAIN_IMAGE_WIDTH = MainWindowStage.STAGE_DIMESNION / 1.3;
-    private static final double MAIN_IMAGE_HEIGHT = MainWindowStage.STAGE_DIMESNION / 4.0;
+    private static final double CENTER_INSET_LEFT = JavaFXView.STAGE_DIMESNION / 3.75;
+    private static final double MAIN_IMAGE_WIDTH = JavaFXView.STAGE_DIMESNION / 1.3;
+    private static final double MAIN_IMAGE_HEIGHT = JavaFXView.STAGE_DIMESNION / 4.0;
     private static final double MENU_ITEM_SPACING = 10.0;
     // Bottom Magic Numbers.
-    private static final double BOTTOM_SPACING = MainWindowStage.STAGE_DIMESNION / 30.0;
-    private static final double BOTTOM_INSET_TOP = MainWindowStage.STAGE_DIMESNION / 10.0;
+    private static final double BOTTOM_SPACING = JavaFXView.STAGE_DIMESNION / 30.0;
+    private static final double BOTTOM_INSET_TOP = JavaFXView.STAGE_DIMESNION / 10.0;
     private static final double BOTTOM_INSET_RIGHT = 0.0;
-    private static final double BOTTOM_INSET_BOTTOM = MainWindowStage.STAGE_DIMESNION / 20.0;
+    private static final double BOTTOM_INSET_BOTTOM = JavaFXView.STAGE_DIMESNION / 20.0;
     private static final double BOTTOM_INSET_LEFT = 0.0;
-    private static final double TEXT_COMPANY_FONT_SIZE = MainWindowStage.STAGE_DIMESNION / 24.0;
-    private static final double TEXT_COPYRIGHT_FONT_SIZE = MainWindowStage.STAGE_DIMESNION / 30.0;
-    private static final double TEXT_RIGHTS_FONT_SIZE = MainWindowStage.STAGE_DIMESNION / 30.0;
+    private static final double TEXT_COMPANY_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 24.0;
+    private static final double TEXT_COPYRIGHT_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
+    private static final double TEXT_RIGHTS_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
 
     // List of the menu items.
     private List<MainMenuItem> items;
