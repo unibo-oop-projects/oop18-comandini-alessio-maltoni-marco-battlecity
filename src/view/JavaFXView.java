@@ -1,10 +1,11 @@
 package view;
 
 import controller.Controller;
+import controller.file.FileController;
+import controller.file.FileControllerImpl;
 import enums.GameScene;
 import enums.Sprite;
 import javafx.stage.Stage;
-import utilities.ImageUtility;
 import view.gameover.GameOverScene;
 import view.mainmenu.MainMenuScene;
 import view.transitions.Transition1PScene;
@@ -31,6 +32,9 @@ public final class JavaFXView implements View {
     // The controller of the game.
     private Controller controller;
 
+    // The file controller.
+    private FileController fc;
+
     /**
      * The constructor method of the view.
      * 
@@ -40,12 +44,13 @@ public final class JavaFXView implements View {
     public JavaFXView(final Stage myStage, final Controller controller) {
         this.myStage = myStage;
         this.controller = controller;
+        fc = new FileControllerImpl();
     }
 
     @Override
     public void initWindow() {
         myStage.setTitle(TITLE);
-        myStage.getIcons().add(ImageUtility.getInstance().getImage(Sprite.PLAYER_TANK_YELLOW)); // Icon.
+        myStage.getIcons().add(fc.getImage(Sprite.PLAYER_TANK_YELLOW)); // Icon.
         myStage.setWidth(STAGE_DIMESNION);
         myStage.setHeight(STAGE_DIMESNION);
         myStage.setResizable(false); // No resize.

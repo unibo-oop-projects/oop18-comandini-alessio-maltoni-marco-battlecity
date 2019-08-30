@@ -1,5 +1,7 @@
 package view.mainmenu;
 
+import controller.file.FileController;
+import controller.file.FileControllerImpl;
 import enums.Fonts;
 import enums.Sprite;
 import javafx.geometry.Pos;
@@ -7,8 +9,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import utilities.FontUtility;
-import utilities.ImageUtility;
 import view.JavaFXView;
 
 /**
@@ -27,8 +27,12 @@ public final class MainMenuItem extends HBox {
 
     // The ImageView for the tank image.
     private ImageView iv;
+    // The string of the text to be displayed.
+    private String string;
     // The text of the menu item.
     private Text text;
+    // The file controller.
+    private FileController fc;
 
     /**
      * Constructor of the Main Menu Item.
@@ -37,10 +41,18 @@ public final class MainMenuItem extends HBox {
      */
     public MainMenuItem(final String string) {
         super(ITEM_SPACING);
-        setAlignment(Pos.CENTER_LEFT);
+        this.string = string;
+        fc = new FileControllerImpl();
+        init();
+    }
 
+    /**
+     * Method that initialize the menu item.
+     */
+    public void init() {
+        setAlignment(Pos.CENTER_LEFT);
         // Set the image.
-        iv = new ImageView(ImageUtility.getInstance().getImage(Sprite.PLAYER_TANK_YELLOW));
+        iv = new ImageView(fc.getImage(Sprite.PLAYER_TANK_YELLOW));
         iv.setRotate(ITEM_IMAGE_ROTATE);
         iv.setFitWidth(ITEM_IMAGE_WIDTH);
         iv.setFitHeight(ITEM_IMAGE_HEIGHT);
@@ -48,7 +60,7 @@ public final class MainMenuItem extends HBox {
 
         // Set the text.
         text = new Text(string);
-        text.setFont(FontUtility.getInstance().getFont(Fonts.PRESS_START));
+        text.setFont(fc.getFont(Fonts.PRESS_START));
         text.setFill(Color.WHITE);
         text.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(ITEM_TEXT_FONT_SIZE) + ";");
 

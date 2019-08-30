@@ -1,5 +1,7 @@
 package view.transitions;
 
+import controller.file.FileController;
+import controller.file.FileControllerImpl;
 import enums.Fonts;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -9,14 +11,13 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import utilities.FontUtility;
 import view.JavaFXView;
 
 /**
  * This class create a Panel that display the message of the Transition between
  * two scenes. The class extends the JavaFX's class VBox.
  */
-public class TransitionPanel extends VBox {
+public final class TransitionPanel extends VBox {
 
     // Magic Numbers.
     private static final double TRANSITION_TEXT_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 25.0;
@@ -25,6 +26,8 @@ public class TransitionPanel extends VBox {
 
     // Contains the text to display.
     private String[] text;
+    // The file controller.
+    private FileController fc;
 
     /**
      * Constructor method.
@@ -33,6 +36,7 @@ public class TransitionPanel extends VBox {
      */
     public TransitionPanel(final String... strings) {
         text = strings;
+        fc = new FileControllerImpl();
         init();
     }
 
@@ -64,7 +68,7 @@ public class TransitionPanel extends VBox {
         for (final String s : text) {
             Text text = new Text(s);
             text.setFill(Color.BLACK);
-            text.setFont(FontUtility.getInstance().getFont(Fonts.PRESS_START));
+            text.setFont(fc.getFont(Fonts.PRESS_START));
             text.setStyle("-fx-font-weight: bold; -fx-font-size: "
                     + Double.toString(TRANSITION_TEXT_FONT_SIZE) + ";");
             getChildren().add(text);

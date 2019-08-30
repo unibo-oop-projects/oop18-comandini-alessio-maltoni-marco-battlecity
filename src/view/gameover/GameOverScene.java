@@ -27,13 +27,20 @@ public final class GameOverScene extends Scene {
     public GameOverScene(final Controller controller) {
         super(new GameOverPanel(), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
-        setSceneKeyPressed();
+        init();
+    }
+
+    /**
+     * Method that initialize the transition scene.
+     */
+    private void init() {
+        setKeyPressed();
     }
 
     /**
      * Set the behavior of the menu when a key is pressed.
      */
-    private void setSceneKeyPressed() {
+    private void setKeyPressed() {
         setOnKeyPressed(event -> {
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {

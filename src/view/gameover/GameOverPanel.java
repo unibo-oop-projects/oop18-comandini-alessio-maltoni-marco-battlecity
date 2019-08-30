@@ -1,5 +1,7 @@
 package view.gameover;
 
+import controller.file.FileController;
+import controller.file.FileControllerImpl;
 import enums.Sprite;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -9,14 +11,13 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import utilities.ImageUtility;
 import view.JavaFXView;
 
 /**
  * This class create a Panel that display the message of the Game Over.
  * The class extends the JavaFX's class VBox.
  */
-public class GameOverPanel extends VBox {
+public final class GameOverPanel extends VBox {
 
     // Magic Numbers.
     private static final double PANEL_PREF_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -26,11 +27,14 @@ public class GameOverPanel extends VBox {
 
     // The ImageView for the "Game Over" image.
     private ImageView iv;
+    // The file controller.
+    private FileController fc;
 
     /**
      * Constructor method.
      */
     public GameOverPanel() {
+        fc = new FileControllerImpl();
         init();
     }
 
@@ -55,7 +59,7 @@ public class GameOverPanel extends VBox {
     }
 
     private void setImage() {
-        iv = new ImageView(ImageUtility.getInstance().getImage(Sprite.GAME_OVER));
+        iv = new ImageView(fc.getImage(Sprite.GAME_OVER));
         iv.setFitWidth(GAME_OVER_IMAGE_WIDTH);
         iv.setFitHeight(GAME_OVER_IMAGE_HEIGHT);
         // Add image and text.

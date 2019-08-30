@@ -23,8 +23,10 @@ public final class MainMenuScene extends Scene {
 
     // Field that store the current item selected in the menu.
     private int currentItem;
-    // The controller of the game
+    // The controller of the game.
     private Controller controller;
+    // The boolean for the animation.
+    private boolean animation;
 
     /**
      * Constructor of the class.
@@ -36,13 +38,21 @@ public final class MainMenuScene extends Scene {
     public MainMenuScene(final Controller controller, final boolean animation, final int currentItem) {
         super(new MainMenuPanel(), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
+        this.animation = animation;
         this.currentItem = currentItem;
+        init();
+    }
+
+    /**
+     * Method that initialize the scene.
+     */
+    private void init() {
         if (animation) {
             getRoot().setLayoutY(SCENE_HEIGHT);
             animateRoot();
         } else {
             ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
-            setSceneKeyPressed();
+            setKeyPressed();
         }
         setFill(Color.BLACK);
     }
@@ -53,14 +63,14 @@ public final class MainMenuScene extends Scene {
         translate.play();
         translate.setOnFinished(event -> {
             ((MainMenuPanel) getRoot()).getMenuItems().get(currentItem).setActive(true);
-            setSceneKeyPressed();
+            setKeyPressed();
         });
     }
 
     /**
      * Set the behavior of the menu when a key is pressed.
      */
-    private void setSceneKeyPressed() {
+    private void setKeyPressed() {
         setOnKeyPressed(event -> {
             // Up Arrow Key.
             if (event.getCode() == KeyCode.UP) {
