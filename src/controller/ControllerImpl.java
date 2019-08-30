@@ -1,5 +1,7 @@
 package controller;
 
+import core.GameLoop;
+import core.GameLoopImpl;
 import enums.GameMode;
 import enums.GameScene;
 import javafx.stage.Stage;
@@ -64,6 +66,9 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void startGame() {
+        GameLoop engine = new GameLoopImpl(this);
+        engine.setup();
+        engine.mainLoop();
     }
 
 
