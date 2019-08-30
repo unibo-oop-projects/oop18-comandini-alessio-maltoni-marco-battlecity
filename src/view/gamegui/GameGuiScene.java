@@ -22,6 +22,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
 
     // The controller of the game.
     private Controller controller;
+    private VBox root;
 
     /**
      * The constructor of the scene.
@@ -31,6 +32,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     public GameGuiScene(final Controller controller) {
         super(new VBox(), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
+        this.root = (VBox) getRoot();
         init();
     }
 
@@ -44,6 +46,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
 
     @Override
     public void render() {
+        root.getChildren().add(new Label("Ciao"));
     }
 
     /**
