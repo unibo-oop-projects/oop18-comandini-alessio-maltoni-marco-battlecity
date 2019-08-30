@@ -5,7 +5,11 @@ import controller.file.FileController;
 import controller.file.FileControllerImpl;
 import enums.GameScene;
 import enums.Sprite;
+import javafx.event.EventHandler;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
+import view.gamegui.GameGuiScene;
 import view.gameover.GameOverScene;
 import view.mainmenu.MainMenuScene;
 import view.transitions.Transition1PScene;
@@ -28,6 +32,9 @@ public final class JavaFXView implements View {
 
     // The main stage.
     private Stage myStage;
+
+    // The current scene.
+    private GameSceneInterface currentScene;
 
     // The controller of the game.
     private Controller controller;
@@ -54,45 +61,60 @@ public final class JavaFXView implements View {
         myStage.setWidth(STAGE_DIMESNION);
         myStage.setHeight(STAGE_DIMESNION);
         myStage.setResizable(false); // No resize.
+        myStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+            @Override
+            public void handle(final WindowEvent event) {
+                controller.stopGame();
+            }
+        });
     }
 
     @Override
     public void loadScene(final GameScene scene) {
 
         switch (scene) {
+        case GAME_GUI:
+            currentScene = new GameGuiScene(controller);
+            break;
         case MAIN_MENU_NEW:
-            myStage.setScene(new MainMenuScene(controller, true, 0));
+            currentScene = new MainMenuScene(controller, true, 0);
             break;
         case MAIN_MENU_OLD1:
-            myStage.setScene(new MainMenuScene(controller, false, 0));
+            currentScene = new MainMenuScene(controller, false, 0);
             break;
         case MAIN_MENU_OLD2:
-            myStage.setScene(new MainMenuScene(controller, false, 1));
+            currentScene = new MainMenuScene(controller, false, 1);
             break;
         case MAIN_MENU_OLD3:
-            myStage.setScene(new MainMenuScene(controller, false, 2));
+            currentScene = new MainMenuScene(controller, false, 2);
             break;
         case TRANSITION_STAGE_1P:
-            myStage.setScene(new Transition1PScene(controller));
+            currentScene = new Transition1PScene(controller);
             break;
         case TRANSITION_STAGE_2P:
-            myStage.setScene(new Transition2PScene(controller));
+            currentScene = new Transition2PScene(controller);
             break;
         case TRANSITION_CONSTRUCTION:
-            myStage.setScene(new TransitionConstructionScene(controller));
+            currentScene = new TransitionConstructionScene(controller);
             break;
         case GAME_OVER:
-            myStage.setScene(new GameOverScene(controller));
+            currentScene = new GameOverScene(controller);
             break;
         default:
             break;
         }
+        myStage.setScene((Scene) currentScene);
 
     }
 
     @Override
     public void showWindow() {
         myStage.show();
+    }
+
+    @Override
+    public void renderCurrentScene() {
+        currentScene.render();
     }
 
 }
