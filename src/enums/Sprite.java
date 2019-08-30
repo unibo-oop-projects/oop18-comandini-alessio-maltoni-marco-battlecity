@@ -6,6 +6,14 @@ package enums;
 public enum Sprite {
 
     /**
+     * The image of the player base destroyed.
+     */
+    BASE_DESTROYED("base_destroyed.png"),
+    /**
+     * The image of the player base to be defended.
+     */
+    BASE("base.png"),
+    /**
      * The image of a single Brick Block.
      */
     BLOCK_BRICK("block_brick.png"),
@@ -26,9 +34,25 @@ public enum Sprite {
      */
     BLOCK_WATER("block_water.png"),
     /**
+     * The image of the bullet fired by player and enemies.
+     */
+    BULLET("bullet.png"),
+    /**
+     * The image of the enemy icon to be defeated.
+     */
+    ENEMY_ICON("enemy_icon.png"),
+    /**
+     * The image of the flag that indicates the current stage.
+     */
+    FLAG_STAGE("flag_stage.png"),
+    /**
      * The image of the text: "GAME OVER".
      */
     GAME_OVER("game_over.png"),
+    /**
+     * The image the lives left.
+     */
+    LIVES_ICON("lives_icon.png"),
     /**
      * The image of the Main Title: "BATTLE CITY".
      */
@@ -54,7 +78,7 @@ public enum Sprite {
     private final String fileSeparator = System.getProperty("file.separator");
 
     /**
-     * Constructor of the Enum.
+     * Constructor of the enumeration.
      * 
      * @param imageName the name which the image is stored on the disk with
      *                  extension.
