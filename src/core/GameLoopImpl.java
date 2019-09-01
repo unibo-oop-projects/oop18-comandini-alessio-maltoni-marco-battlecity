@@ -1,21 +1,39 @@
 package core;
 
+import java.util.List;
+import java.util.Queue;
+
+import model.World;
+import model.command.Command;;
+
 /**
  * The Game Loop class. The game run here.
  */
 public class GameLoopImpl implements GameLoop {
 
     private GameSession session;
+    private World world;
+    private Queue<Level> levels;
+    private List<Queue<Command>> playersCommands;
 
     @Override
-    public void setup() {
-        // TODO Auto-generated method stub
-
+    public final void setup() {
+        this.world = new World();
+        this.session = new GameSession(world, levels, playersCommands);
+        if (this.session.hasOtherLevel()) {
+            this.session.nextLevelSetup();
+        }
     }
 
     @Override
     public void mainLoop() {
-        // TODO Auto-generated method stub
+        if (this.session.isLevelFinished()) {
+            // TODO notifica del livello cambiato
+            if (this.session.hasOtherLevel()) {
+                this.session.nextLevelSetup();
+            }
+        }
+        updateGame(0); // TODO implements 60 fps gameloop
 
     }
 
@@ -27,14 +45,14 @@ public class GameLoopImpl implements GameLoop {
 
     @Override
     public void updateGame(final int elapsed) {
-        // TODO Auto-generated method stub
+        this.world.updateState();
+        this.session.populateOfEnemy();
 
     }
 
     @Override
     public void render() {
         // TODO Auto-generated method stub
-
     }
 
 }

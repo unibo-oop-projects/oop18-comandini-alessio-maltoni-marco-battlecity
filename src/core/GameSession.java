@@ -1,44 +1,48 @@
 package core;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
+import java.util.stream.Collectors;
 
-import enums.Sprite;
-import model.MovementImpl;
+import model.Enemy;
 import model.Player;
-import model.PlayerImpl;
-import model.PositionImpl;
 import model.World;
 import model.command.Command;
-import model.entities.GameEntity;
+import model.entities.Tank;
+import model.entities.TankImpl;
 
+/**
+ * Game session manage current session of game, his player, levels.
+ */
 public class GameSession {
 
-    final private World world;
-    final private Queue<Level> levels;
+    private static final int DEFAUL_SIMULTANEOUS_TANK = 3;
+    private final World world;
+    private final Queue<Level> levels;
+    private final List<Player> players;
+    private Level currentLevel;
 
     /**
-     * Setup a new game session used by game loop
      * 
-     * @param levels of the game taken from levelFile
-     * @param player a list of player setted from the menu
+     * @param world           Game world where game entity interact
+     * @param levels          queue of game level
+     * @param playersCommands A list of command queue, inputs from players
      */
-    public GameSession(final Queue<Level> levels, final List<Queue<Command>> playerCommands) {
+
+    public GameSession(final World world, final Queue<Level> levels, final List<Queue<Command>> playersCommands) {
+        this.world = world;
         this.levels = levels;
-        final List<Player> player = new ArrayList<>();
-        playerCommands.stream().forEach(commands -> player
-                .add(new PlayerImpl(2, commands, new PositionImpl(), new MovementImpl(), Sprite.PLAYER_TANK_YELLOW)));
-        this.world = new World(player);
+        this.players = PlayerFactory.generate(playersCommands);
     }
 
     /**
-     * Setup current level
+     * Setup next level setting up players in start position.
      */
     public void nextLevelSetup() {
-        if (this.hasOtherLevel()) {
-            final Level current = levels.poll();
-            this.world.setup(current.getMap(), current.getEnemy());
+        if (hasOtherLevel()) {
+            currentLevel = levels.poll();
+            this.players.stream().forEach(p -> p.initializeTankPosition()); // Initialize tank Player position
+            this.world.setup(players.stream().map(Player::getTank).collect(Collectors.toList()), currentLevel.getMap());
         }
     }
 
@@ -51,11 +55,22 @@ public class GameSession {
     }
 
     /**
+     * A method to know if current level has finish.
      * 
-     * @return list of game entities now in game for rendering pourpose
+     * @return true if the level is finished
      */
-    public List<GameEntity> getGameEntities() {
-        return world.getWorldEntity();
+    public final boolean isLevelFinished() {
+        return this.currentLevel.getEnemy().isEmpty() || this.world.getEnemy().isEmpty();
+//                && world.getWorldEntity().stream().filter(e -> e instanceof TankImpl).count() <= this.players.stream()
+//                        .filter(p -> p.getLife() < 0).count(); // Se il mondo contiene altri tank oltre a quelli dei player
+
     }
 
+    public final void populateOfEnemy() {
+        if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK || !this.currentLevel.getEnemy().isEmpty()) {
+            this.world.addEnemy(EnemyFactory.getEnemy(currentLevel.getEnemy().poll()));
+        }
+    }
+
+ 
 }
