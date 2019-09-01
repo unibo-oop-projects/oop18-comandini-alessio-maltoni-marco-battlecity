@@ -10,4 +10,6 @@ public interface Player {
 
     int getLife();
 
+    void initializeTankPosition();
+
 }

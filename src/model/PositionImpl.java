@@ -15,13 +15,17 @@ public class PositionImpl implements Position {
         yPosition = y;
     }
 
+    public PositionImpl(Position position) {
+        this(position.getX(),position.getY());
+    }
+
     @Override
     public double getX() {
         return this.xPosition;
     }
 
     @Override
-    public double gety() {
+    public double getY() {
         return this.yPosition;
     }
 

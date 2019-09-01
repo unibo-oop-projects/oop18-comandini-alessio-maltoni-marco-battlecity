@@ -6,17 +6,17 @@ import model.Position;
 
 public class BlockImpl extends AbstractGameEntity implements Block {
 
-        private final Type type;
-	public BlockImpl(Sprite sprite, Position position, Movement movement, Type type) {
-	    super(sprite, position, movement);
-	    this.type= type;
-	    
-	}
+    private final Type type;
 
-	@Override
-	public Type getType() {
-		return this.type;
-	}
+    public BlockImpl(Sprite sprite, Position position, Movement movement, Type type) {
+        super(sprite, position, movement);
+        this.type = type;
 
+    }
+
+    @Override
+    public Type getType() {
+        return this.type;
+    }
 
 }

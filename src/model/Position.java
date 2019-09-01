@@ -4,7 +4,7 @@ public interface Position {
 
     double getX();
 
-    double gety();
+    double getY();
 
     void update(Movement movement);
 

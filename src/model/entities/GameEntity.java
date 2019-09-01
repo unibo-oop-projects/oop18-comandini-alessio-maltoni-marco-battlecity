@@ -12,7 +12,11 @@ public interface GameEntity {
 
     void setMovement(Movement newMovement);
 
+    void setPosition(Position initialPosition);
+
     void updateState();
 
     Sprite getSprite();
+
+    void setSprite(Sprite sprite);
 }

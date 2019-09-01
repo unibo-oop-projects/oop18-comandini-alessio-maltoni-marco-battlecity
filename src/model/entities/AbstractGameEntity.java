@@ -5,9 +5,9 @@ import model.Position;
 import enums.Sprite;
 
 public abstract class AbstractGameEntity implements GameEntity {
-    final private Position position;
+    private Position position;
     private Movement movement;
-    final private Sprite sprite;
+    private Sprite sprite;
 
     public AbstractGameEntity(final Sprite sprite, final Position position, final Movement movement) {
         this.sprite = sprite;
@@ -36,8 +36,17 @@ public abstract class AbstractGameEntity implements GameEntity {
     }
 
     @Override
+    public void setPosition(final Position newPosition) {
+        this.position = newPosition;
+    }
+
+    @Override
     public Sprite getSprite() {
         return this.sprite;
     }
 
+    @Override
+    public void setSprite(final Sprite sprite) {
+        this.sprite = sprite;
+    }
 }
