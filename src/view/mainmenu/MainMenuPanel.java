@@ -30,10 +30,10 @@ public final class MainMenuPanel extends BorderPane {
     private static final double PANEL_PREF_HEIGHT = JavaFXView.STAGE_DIMESNION;
     // Top Magic Numbers.
     private static final double TOP_SPACING = JavaFXView.STAGE_DIMESNION / 60.0;
-    private static final double TOP_INSET_TOP = JavaFXView.STAGE_DIMESNION / 20.0;
+    private static final double TOP_INSET_TOP = JavaFXView.STAGE_DIMESNION / 15.0;
     private static final double TOP_INSET_RIGHT = 0.0;
-    private static final double TOP_INSET_BOTTOM = JavaFXView.STAGE_DIMESNION / 13.0;
-    private static final double TOP_INSET_LEFT = JavaFXView.STAGE_DIMESNION / 20.0;
+    private static final double TOP_INSET_BOTTOM = JavaFXView.STAGE_DIMESNION / 17.0;
+    private static final double TOP_INSET_LEFT = JavaFXView.STAGE_DIMESNION / 10.0;
     private static final double TOP_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
     // Center Magic Numbers.
     private static final double CENTER_SPACING = JavaFXView.STAGE_DIMESNION / 60.0;

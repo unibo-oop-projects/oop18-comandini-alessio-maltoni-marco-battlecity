@@ -3,10 +3,14 @@ package view.gamegui;
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
+import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import view.GameSceneInterface;
 import view.JavaFXView;
@@ -19,10 +23,15 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
+    private static final double LAYOUT_X_SUB_SCENE = JavaFXView.STAGE_DIMESNION / 12.8;
+    private static final double LAYOUT_Y_SUB_SCENE = JavaFXView.STAGE_DIMESNION / 12.8;
 
     // The controller of the game.
     private Controller controller;
-    private VBox root;
+    // The root of the scene.
+    private AnchorPane root;
+    // The sub-scene of the game.
+    private GameSubScene gameSubScene;
 
     /**
      * The constructor of the scene.
@@ -30,9 +39,10 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
      * @param controller the controller of the game.
      */
     public GameGuiScene(final Controller controller) {
-        super(new VBox(), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new AnchorPane(), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
-        this.root = (VBox) getRoot();
+        this.gameSubScene = new GameSubScene(this.controller);
+        this.root = (AnchorPane) getRoot();
         init();
     }
 
@@ -40,13 +50,26 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
      * Method that initialize the scene.
      */
     private void init() {
-        setFill(Color.GREY);
+        gameSubScene.setLayoutX(LAYOUT_X_SUB_SCENE);
+        gameSubScene.setLayoutY(LAYOUT_Y_SUB_SCENE);
+        root.getChildren().add(gameSubScene);
         setKeyPressed();
+    }
+
+    /**
+     * This method set the root background.
+     */
+    private void setRootBackground() {
+        BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
+        Background background = new Background(backgroundFill);
+        root.setBackground(background);
     }
 
     @Override
     public void render() {
-        root.getChildren().add(new Label("Ciao"));
+        setFill(Color.GREY);
+        setRootBackground();
+        Platform.runLater(() -> gameSubScene.render());
     }
 
     /**

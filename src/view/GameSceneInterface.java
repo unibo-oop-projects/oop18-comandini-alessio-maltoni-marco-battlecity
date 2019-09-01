@@ -6,8 +6,8 @@ package view;
 public interface GameSceneInterface {
 
     /**
-     * Render on the screen the current scene;
+     * Render on the screen the current scene.
      */
     void render();
-    
+
 }

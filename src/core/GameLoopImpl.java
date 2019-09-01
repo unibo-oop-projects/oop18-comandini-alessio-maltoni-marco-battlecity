@@ -5,7 +5,6 @@ import java.util.logging.Logger;
 
 import controller.Controller;
 import enums.GameScene;
-import javafx.application.Platform;
 
 /**
  * The Game Loop class. The game run here.
@@ -79,7 +78,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     @Override
     public void render() {
-        Platform.runLater(() -> controller.renderScene());
+        controller.renderScene();
     }
 
 }

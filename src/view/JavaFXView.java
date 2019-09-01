@@ -5,6 +5,7 @@ import controller.file.FileController;
 import controller.file.FileControllerImpl;
 import enums.GameScene;
 import enums.Sprite;
+import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -25,7 +26,11 @@ public final class JavaFXView implements View {
      * Window dimensions. WIDTH = HEIGHT.
      * All the game dimensions depends on this value.
      */
-    public static final double STAGE_DIMESNION = 500.0;
+    public static final double STAGE_DIMESNION = 600.0;
+
+    // Stage Magic Numbers
+    private static final double STAGE_WIDTH = STAGE_DIMESNION * 1.07;
+    private static final double STAGE_HEIGHT = STAGE_DIMESNION;
 
     // Title of the window.
     private static final String TITLE = "Battle City";
@@ -58,8 +63,8 @@ public final class JavaFXView implements View {
     public void initWindow() {
         myStage.setTitle(TITLE);
         myStage.getIcons().add(fc.getImage(Sprite.PLAYER_TANK_YELLOW)); // Icon.
-        myStage.setWidth(STAGE_DIMESNION);
-        myStage.setHeight(STAGE_DIMESNION);
+        myStage.setWidth(STAGE_WIDTH);
+        myStage.setHeight(STAGE_HEIGHT);
         myStage.setResizable(false); // No resize.
         myStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
             @Override
@@ -114,7 +119,7 @@ public final class JavaFXView implements View {
 
     @Override
     public void renderCurrentScene() {
-        currentScene.render();
+        Platform.runLater(() -> currentScene.render());
     }
 
 }
