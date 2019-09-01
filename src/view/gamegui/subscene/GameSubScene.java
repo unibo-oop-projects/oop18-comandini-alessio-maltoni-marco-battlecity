@@ -1,4 +1,4 @@
-package view.gamegui;
+package view.gamegui.subscene;
 
 import controller.Controller;
 import javafx.geometry.Insets;
@@ -15,15 +15,15 @@ import view.JavaFXView;
  * The class extends the JavaFX's class SubScene.
  *
  */
-public class GameSubScene extends SubScene {
+public final class GameSubScene extends SubScene {
 
     // Scene Magic Numbers.
-    private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION / 1.25;
-    private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION / 1.25;
+    private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION / 1.27;
+    private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION / 1.27;
 
     // The controller of the game.
     private Controller controller;
- // The root of the scene.
+    // The root of the scene.
     private AnchorPane root;
 
     /**
