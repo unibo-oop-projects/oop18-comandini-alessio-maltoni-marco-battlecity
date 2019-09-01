@@ -1,14 +1,15 @@
 package core;
 
 import java.util.List;
+import java.util.Queue;
 
+import model.Enemy;
 import model.entities.Block;
-import model.entities.Tank;
 
 public interface Level {
 
     List<Block> getMap();
 
-    List<Tank> getEnemy();
+    Queue<Enemy> getEnemy();
 
 }
