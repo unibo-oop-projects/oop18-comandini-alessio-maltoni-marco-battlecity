@@ -38,9 +38,25 @@ public enum Sprite {
      */
     BULLET("bullet.png"),
     /**
+     * The image of the enemy armor tank.
+     */
+    ENEMY_ARMOR_TANK("enemy_armor_tank"),
+    /**
+     * The image of the enemy fast tank.
+     */
+    ENEMY_FAST_TANK("enemy_fast_tank"),
+    /**
      * The image of the enemy icon to be defeated.
      */
     ENEMY_ICON("enemy_icon.png"),
+    /**
+     * The image of the enemy normal tank.
+     */
+    ENEMY_NORMAL_TANK("enemy_normal_tank"),
+    /**
+     * The image of the enemy power tank.
+     */
+    ENEMY_POWER_TANK("enemy_power_tank"),
     /**
      * The image of the flag that indicates the current stage.
      */
