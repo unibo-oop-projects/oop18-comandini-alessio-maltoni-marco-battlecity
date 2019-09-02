@@ -1,6 +1,7 @@
 package controller.file;
 
-import enums.Fonts;
+import enums.GameFont;
+import enums.SceneImage;
 import enums.Sprite;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
@@ -11,16 +12,23 @@ import javafx.scene.text.Font;
 public interface FileController {
 
     /**
-     * Method that return the image passed as enumeration parameter.
-     * @param image the image to be returned.
-     * @return the image chosen.
+     * Method that return the sprite passed as enumeration parameter.
+     * @param sprite the sprite to be returned.
+     * @return the sprite chosen.
      */
-    Image getImage(Sprite image);
+    Image getSprite(Sprite sprite);
 
     /**
      * Method that return the font passed as enumeration parameter.
      * @param font the font to be returned.
      * @return the font chosen.
      */
-    Font getFont(Fonts font);
+    Font getFont(GameFont font);
+
+    /**
+     * Method that return the scene image passed as enumeration parameter.
+     * @param sceneImage scene image font to be returned.
+     * @return the scene image chosen.
+     */
+    Image getSceneImage(SceneImage sceneImage);
 }

@@ -1,7 +1,7 @@
 package enums;
 
 /**
- * This Enumeration identifies an image stored on the disk and its path.
+ * This Enumeration identifies a sprite stored on the disk and its path.
  */
 public enum Sprite {
 
@@ -40,39 +40,19 @@ public enum Sprite {
     /**
      * The image of the enemy armor tank.
      */
-    ENEMY_ARMOR_TANK("enemy_armor_tank"),
+    ENEMY_ARMOR_TANK("enemy_armor_tank.png"),
     /**
      * The image of the enemy fast tank.
      */
-    ENEMY_FAST_TANK("enemy_fast_tank"),
-    /**
-     * The image of the enemy icon to be defeated.
-     */
-    ENEMY_ICON("enemy_icon.png"),
+    ENEMY_FAST_TANK("enemy_fast_tank.png"),
     /**
      * The image of the enemy normal tank.
      */
-    ENEMY_NORMAL_TANK("enemy_normal_tank"),
+    ENEMY_NORMAL_TANK("enemy_normal_tank.png"),
     /**
      * The image of the enemy power tank.
      */
-    ENEMY_POWER_TANK("enemy_power_tank"),
-    /**
-     * The image of the flag that indicates the current stage.
-     */
-    FLAG_STAGE("flag_stage.png"),
-    /**
-     * The image of the text: "GAME OVER".
-     */
-    GAME_OVER("game_over.png"),
-    /**
-     * The image the lives left.
-     */
-    LIVES_ICON("lives_icon.png"),
-    /**
-     * The image of the Main Title: "BATTLE CITY".
-     */
-    MAIN_TITLE("main_title.png"),
+    ENEMY_POWER_TANK("enemy_power_tank.png"),
     /**
      * The image of the main player tank. It is green and UP-directed.
      */
@@ -89,18 +69,18 @@ public enum Sprite {
     // The first directory which the image is stored.
     private static final String DIR1 = "res";
     // The second directory which the image is stored.
-    private static final String DIR2 = "images";
+    private static final String DIR2 = "sprites";
     // The file separator according the OS.
     private final String fileSeparator = System.getProperty("file.separator");
 
     /**
      * Constructor of the enumeration.
      * 
-     * @param imageName the name which the image is stored on the disk with
+     * @param spriteName the name which the image is stored on the disk with
      *                  extension.
      */
-    Sprite(final String imageName) {
-        this.imageName = imageName;
+    Sprite(final String spriteName) {
+        this.imageName = spriteName;
         path = DIR1 + fileSeparator + DIR2 + fileSeparator + this.imageName;
     }
 

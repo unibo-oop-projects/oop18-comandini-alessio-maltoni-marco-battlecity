@@ -4,7 +4,7 @@ import controller.Controller;
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
 import enums.GameScene;
-import enums.Sprite;
+import enums.SceneImage;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -62,7 +62,7 @@ public final class JavaFXView implements View {
     @Override
     public void initWindow() {
         myStage.setTitle(TITLE);
-        myStage.getIcons().add(fc.getImage(Sprite.PLAYER_TANK_YELLOW)); // Icon.
+        myStage.getIcons().add(fc.getSceneImage(SceneImage.PLAYER_ICON)); // Icon.
         myStage.setWidth(STAGE_WIDTH);
         myStage.setHeight(STAGE_HEIGHT);
         myStage.setResizable(false); // No resize.

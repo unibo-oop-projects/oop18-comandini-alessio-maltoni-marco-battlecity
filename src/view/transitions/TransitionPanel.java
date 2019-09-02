@@ -2,7 +2,7 @@ package view.transitions;
 
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.Fonts;
+import enums.GameFont;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
@@ -68,7 +68,7 @@ public final class TransitionPanel extends VBox {
         for (final String s : text) {
             Text text = new Text(s);
             text.setFill(Color.BLACK);
-            text.setFont(fc.getFont(Fonts.PRESS_START));
+            text.setFont(fc.getFont(GameFont.PRESS_START));
             text.setStyle("-fx-font-weight: bold; -fx-font-size: "
                     + Double.toString(TRANSITION_TEXT_FONT_SIZE) + ";");
             getChildren().add(text);

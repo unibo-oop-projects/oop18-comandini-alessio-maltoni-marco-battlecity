@@ -2,7 +2,7 @@ package view.gamegui;
 
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.Sprite;
+import enums.SceneImage;
 import javafx.geometry.Insets;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
@@ -66,7 +66,7 @@ public final class EnemyIconsPanel extends GridPane {
         for (int i = 0; i < raws; i++) {
             for (int j = 0; j < columns; j++) {
                 if (missingElements > 0) {
-                    ImageView iv = new ImageView(fc.getImage(Sprite.ENEMY_ICON));
+                    ImageView iv = new ImageView(fc.getSceneImage(SceneImage.ENEMY_ICON));
                     iv.setFitWidth(IMAGE_WIDTH);
                     iv.setFitHeight(IMAGE_HEIGHT);
                     add(iv, j, i);

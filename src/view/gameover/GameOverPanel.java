@@ -2,7 +2,7 @@ package view.gameover;
 
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.Sprite;
+import enums.SceneImage;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
@@ -59,7 +59,7 @@ public final class GameOverPanel extends VBox {
     }
 
     private void setImage() {
-        iv = new ImageView(fc.getImage(Sprite.GAME_OVER));
+        iv = new ImageView(fc.getSceneImage(SceneImage.GAME_OVER));
         iv.setFitWidth(GAME_OVER_IMAGE_WIDTH);
         iv.setFitHeight(GAME_OVER_IMAGE_HEIGHT);
         // Add image and text.

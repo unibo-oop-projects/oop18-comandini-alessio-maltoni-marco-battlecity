@@ -2,8 +2,8 @@ package view.gamegui;
 
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.Fonts;
-import enums.Sprite;
+import enums.GameFont;
+import enums.SceneImage;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
@@ -75,13 +75,13 @@ public final class LifePanel extends GridPane {
             playerNumberText.setText("II");
         }
         playerNumberText.setFill(Color.BLACK);
-        playerNumberText.setFont(fc.getFont(Fonts.PRESS_START));
+        playerNumberText.setFont(fc.getFont(GameFont.PRESS_START));
         playerNumberText.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));
         add(playerNumberText, 0, 0);
 
         Text p = new Text("P");
         p.setFill(Color.BLACK);
-        p.setFont(fc.getFont(Fonts.PRESS_START));
+        p.setFont(fc.getFont(GameFont.PRESS_START));
         p.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));
         add(p, 1, 0);
     }
@@ -90,7 +90,7 @@ public final class LifePanel extends GridPane {
      * Method that set the image of the lives icon.
      */
     private void setLifeIconImage() {
-        ImageView iv = new ImageView(fc.getImage(Sprite.LIVES_ICON));
+        ImageView iv = new ImageView(fc.getSceneImage(SceneImage.LIVES_ICON));
         iv.setFitWidth(IMAGE_WIDTH);
         iv.setFitHeight(IMAGE_HEIGHT);
         add(iv, 0, 1);
@@ -103,7 +103,7 @@ public final class LifePanel extends GridPane {
     private void setNLives() {
         Text nLives = new Text(Integer.toString(REMAINING_LIVES));
         nLives.setFill(Color.BLACK);
-        nLives.setFont(fc.getFont(Fonts.PRESS_START));
+        nLives.setFont(fc.getFont(GameFont.PRESS_START));
         nLives.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));
         add(nLives, 1, 1);
     }

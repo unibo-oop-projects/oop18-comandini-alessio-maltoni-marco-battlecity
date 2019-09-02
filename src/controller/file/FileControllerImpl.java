@@ -1,8 +1,10 @@
 package controller.file;
 
 import controller.file.utilities.FontUtility;
-import controller.file.utilities.ImageUtility;
-import enums.Fonts;
+import controller.file.utilities.SceneImageUtility;
+import controller.file.utilities.SpriteUtility;
+import enums.GameFont;
+import enums.SceneImage;
 import enums.Sprite;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
@@ -15,13 +17,18 @@ import javafx.scene.text.Font;
 public final class FileControllerImpl implements FileController {
 
     @Override
-    public Image getImage(final Sprite image) {
-        return ImageUtility.getInstance().getImage(image);
+    public Image getSprite(final Sprite sprite) {
+        return SpriteUtility.getInstance().getSprite(sprite);
     }
 
     @Override
-    public Font getFont(final Fonts font) {
+    public Font getFont(final GameFont font) {
         return FontUtility.getInstance().getFont(font);
+    }
+
+    @Override
+    public Image getSceneImage(final SceneImage sceneImage) {
+        return SceneImageUtility.getInstance().getSceneImage(sceneImage);
     }
 
 }

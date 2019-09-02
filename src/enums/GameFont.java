@@ -3,7 +3,7 @@ package enums;
 /**
  * This Enumeration identifies a font stored on the disk and its path.
  */
-public enum Fonts {
+public enum GameFont {
 
     /**
      * The NAMCO Font.
@@ -30,7 +30,7 @@ public enum Fonts {
      * 
      * @param fontName the name which the font is stored on the disk with extension.
      */
-    Fonts(final String fontName) {
+    GameFont(final String fontName) {
         this.fontName = fontName;
         path = DIR1 + fileSeparator + DIR2 + fileSeparator + this.fontName;
     }

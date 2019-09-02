@@ -5,8 +5,8 @@ import java.util.List;
 
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.Fonts;
-import enums.Sprite;
+import enums.GameFont;
+import enums.SceneImage;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
@@ -100,7 +100,7 @@ public final class MainMenuPanel extends BorderPane {
         // Set the text.
         Text score = new Text("I-     00 " + " HI- 20000");
         score.setFill(Color.WHITE);
-        score.setFont(fc.getFont(Fonts.PRESS_START));
+        score.setFont(fc.getFont(GameFont.PRESS_START));
         score.setStyle("-fx-font-size: " + Double.toString(TOP_FONT_SIZE));
 
         vBox.getChildren().addAll(score);
@@ -119,7 +119,7 @@ public final class MainMenuPanel extends BorderPane {
         vBoxMenuItem.setPadding(new Insets(CENTER_INSET_TOP, CENTER_INSET_RIGHT, CENTER_INSET_BOTTOM, CENTER_INSET_LEFT));
 
         // Set the main image.
-        ImageView ivMainTitle = new ImageView(fc.getImage(Sprite.MAIN_TITLE));
+        ImageView ivMainTitle = new ImageView(fc.getSceneImage(SceneImage.MAIN_TITLE));
         ivMainTitle.setFitWidth(MAIN_IMAGE_WIDTH);
         ivMainTitle.setFitHeight(MAIN_IMAGE_HEIGHT);
 
@@ -147,20 +147,20 @@ public final class MainMenuPanel extends BorderPane {
 
         // Set the company text.
         Text company = new Text("namcot");
-        company.setFont(fc.getFont(Fonts.NAMCO));
+        company.setFont(fc.getFont(GameFont.NAMCO));
         company.setFill(Color.RED);
         company.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(TEXT_COMPANY_FONT_SIZE) + ";");
 
         // Set the copyright text.
         Text copyright = new Text("© 1980 1985 NAMCO LTD.");
         copyright.setFill(Color.WHITE);
-        copyright.setFont(fc.getFont(Fonts.PRESS_START));
+        copyright.setFont(fc.getFont(GameFont.PRESS_START));
         copyright.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(TEXT_COPYRIGHT_FONT_SIZE) + ";");
 
         // Set the rights text.
         Text rights = new Text("ALL RIGHTS RESERVED");
         rights.setFill(Color.WHITE);
-        rights.setFont(fc.getFont(Fonts.PRESS_START));
+        rights.setFont(fc.getFont(GameFont.PRESS_START));
         rights.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(TEXT_RIGHTS_FONT_SIZE) + ";");
 
         vBox.getChildren().addAll(company, copyright, rights);

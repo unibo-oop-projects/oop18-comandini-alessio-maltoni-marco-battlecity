@@ -2,8 +2,8 @@ package view.gamegui;
 
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.Fonts;
-import enums.Sprite;
+import enums.GameFont;
+import enums.SceneImage;
 import javafx.geometry.Insets;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
@@ -68,7 +68,7 @@ public final class StagePanel extends AnchorPane {
      * Method that create the flag icon in the panel.
      */
     private void createFlagIcon() {
-        ImageView iv = new ImageView(fc.getImage(Sprite.FLAG_STAGE));
+        ImageView iv = new ImageView(fc.getSceneImage(SceneImage.FLAG_STAGE));
         iv.setFitWidth(FLAG_WIDTH);
         iv.setFitHeight(FLAG_HEIGHT);
         iv.setLayoutX(FLAG_LAYOUT_X);
@@ -82,7 +82,7 @@ public final class StagePanel extends AnchorPane {
     private void createNumberOfStage() {
         Text nStage = new Text(Integer.toString(stageNumber));
         nStage.setFill(Color.BLACK);
-        nStage.setFont(fc.getFont(Fonts.PRESS_START));
+        nStage.setFont(fc.getFont(GameFont.PRESS_START));
         nStage.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));
         nStage.setLayoutX(STAGE_NUMBER_LAYOUT_X);
         nStage.setLayoutY(STAGE_NUMBER_LAYOUT_Y);

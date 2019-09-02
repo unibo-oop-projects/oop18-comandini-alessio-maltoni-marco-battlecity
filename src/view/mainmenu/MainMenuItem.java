@@ -2,8 +2,8 @@ package view.mainmenu;
 
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.Fonts;
-import enums.Sprite;
+import enums.GameFont;
+import enums.SceneImage;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -52,7 +52,7 @@ public final class MainMenuItem extends HBox {
     public void init() {
         setAlignment(Pos.CENTER_LEFT);
         // Set the image.
-        iv = new ImageView(fc.getImage(Sprite.PLAYER_TANK_YELLOW));
+        iv = new ImageView(fc.getSceneImage(SceneImage.PLAYER_ICON));
         iv.setRotate(ITEM_IMAGE_ROTATE);
         iv.setFitWidth(ITEM_IMAGE_WIDTH);
         iv.setFitHeight(ITEM_IMAGE_HEIGHT);
@@ -60,7 +60,7 @@ public final class MainMenuItem extends HBox {
 
         // Set the text.
         text = new Text(string);
-        text.setFont(fc.getFont(Fonts.PRESS_START));
+        text.setFont(fc.getFont(GameFont.PRESS_START));
         text.setFill(Color.WHITE);
         text.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(ITEM_TEXT_FONT_SIZE) + ";");
 

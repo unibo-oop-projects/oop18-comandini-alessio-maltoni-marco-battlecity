@@ -4,17 +4,17 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
-import enums.Sprite;
+import enums.SceneImage;
 import javafx.scene.image.Image;
 
 /**
  * Class utility for load the fonts. The class uses the Singleton Pattern.
  * Implemented in JavaFx.
  */
-public final class ImageUtility {
+public final class SceneImageUtility {
 
     // Instance of the class.
-    private static final ImageUtility SINGLETON = new ImageUtility();
+    private static final SceneImageUtility SINGLETON = new SceneImageUtility();
 
     /**
      * Method that implements the Singleton Pattern. It returns only one instance of
@@ -22,34 +22,34 @@ public final class ImageUtility {
      * 
      * @return the instance of the class.
      */
-    public static ImageUtility getInstance() {
+    public static SceneImageUtility getInstance() {
         return SINGLETON;
     }
 
     /**
      * Empty constructor of the class that load the images.
      */
-    private ImageUtility() {
+    private SceneImageUtility() {
     }
 
     /**
      * Method that return the requested image. Given a Image Enum, it open the
      * specified file and return it back.
      * 
-     * @param imageEnum the enumeration of the requested image.
+     * @param sceneImageEnum the enumeration of the requested image.
      * @return the requested image.
      */
-    public Image getImage(final Sprite imageEnum) {
-        Image image = null;
-        String path = imageEnum.getPath();
+    public Image getSceneImage(final SceneImage sceneImageEnum) {
+        Image sceneImage = null;
+        String path = sceneImageEnum.getPath();
         // Try to load the image from file.
         try {
-            File imageFile = new File(path);
-            image = new Image(new FileInputStream(imageFile));
+            File sceneImageFile = new File(path);
+            sceneImage = new Image(new FileInputStream(sceneImageFile));
         } catch (final FileNotFoundException e) {
-            System.out.println("IMAGE " + imageEnum + " NOT FOUND");
+            System.out.println("SPRITE " + sceneImage + " NOT FOUND");
         }
-        return image;
+        return sceneImage;
     }
 
 }
