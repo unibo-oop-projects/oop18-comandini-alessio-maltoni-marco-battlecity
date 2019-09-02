@@ -8,13 +8,14 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
+import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
  * Class for the Main Menu. Implemented in JavaFX. The class extends the
  * JavaFX's class Scene.
  */
-public final class MainMenuScene extends Scene {
+public final class MainMenuScene extends Scene implements GameSceneInterface {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -108,6 +109,10 @@ public final class MainMenuScene extends Scene {
                 }
             }
         });
+    }
+
+    @Override
+    public void render() {
     }
 
 }

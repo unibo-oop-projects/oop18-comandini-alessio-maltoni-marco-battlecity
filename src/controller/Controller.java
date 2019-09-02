@@ -53,4 +53,20 @@ public interface Controller {
      */
     void startGame();
 
+    /**
+     * Method that stop the game.
+     */
+    void stopGame();
+
+    /**
+     * Render the current scene.
+     */
+    void renderScene();
+
+    /**
+     * Return true if the game is running, false otherwise.
+     * 
+     * @return true if the game is running, false otherwise.
+     */
+    boolean isGameRunning();
 }

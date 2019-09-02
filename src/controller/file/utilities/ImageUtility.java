@@ -46,11 +46,8 @@ public final class ImageUtility {
         try {
             File imageFile = new File(path);
             image = new Image(new FileInputStream(imageFile));
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
-        if (image == null) {
-            System.out.println("IMAGE NOT FOUND");
+        } catch (final FileNotFoundException e) {
+            System.out.println("IMAGE " + imageEnum + " NOT FOUND");
         }
         return image;
     }

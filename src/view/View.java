@@ -23,4 +23,10 @@ public interface View {
      * Method that show the main window.
      */
     void showWindow();
+
+    /**
+     * Method that render the current scene.
+     */
+    void renderCurrentScene();
+
 }

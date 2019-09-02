@@ -49,11 +49,8 @@ public final class FontUtility {
         try {
             File fontFile = new File(path);
             font = Font.loadFont(new FileInputStream(fontFile), DEFAULT_FONT_SIZE);
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
-        if (font == null) {
-            System.out.println("FONT NOT FOUND");
+        } catch (final FileNotFoundException e) {
+            System.out.println("FONT " + fontEnum + " NOT FOUND");
         }
         return font;
     }
