@@ -59,7 +59,7 @@ public final class GameSubScene extends SubScene {
      * Render the sub-scene.
      */
     public void render() {
-        
+
     }
 
 }

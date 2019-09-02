@@ -27,11 +27,13 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     private static final double SUB_SCENE_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 12.8;
     private static final double SUB_SCENE_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 12.8;
     private static final double ENEMY_ICONS_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
-    private static final double ENEMY_ICONS_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 9;
+    private static final double ENEMY_ICONS_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 11.0;
     private static final double LIFE_PANEL_P1_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
-    private static final double LIFE_PANEL_P1_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.75;
+    private static final double LIFE_PANEL_P1_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.85;
     private static final double LIFE_PANEL_P2_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
-    private static final double LIFE_PANEL_P2_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.50;
+    private static final double LIFE_PANEL_P2_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.57;
+    private static final double STAGE_PANEL_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
+    private static final double STAGE_PANEL_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.30;
     private static final int N_ENEMY_ICONS = 20;
     private static final int P1_LIVES = 2;
     private static final int P2_LIVES = 2;
@@ -44,10 +46,12 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     private GameSubScene gameSubScene;
     // The icons of the enemy to be spawned.
     private EnemyIconsPanel enemyIcons;
-    // the Life Panel for player 1.
+    // The Life Panel for player 1.
     private LifePanel lifePanel1;
-    // the Life Panel for player 2.
+    // The Life Panel for player 2.
     private LifePanel lifePanel2;
+    // The Stage Panel.
+    private StagePanel stagePanel;
 
     /**
      * The constructor of the scene.
@@ -61,6 +65,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         this.enemyIcons = new EnemyIconsPanel();
         this.lifePanel1 = new LifePanel(1);
         this.lifePanel2 = new LifePanel(2);
+        this.stagePanel = new StagePanel(this.controller.getLevel());
         this.root = (AnchorPane) getRoot();
         init();
     }
@@ -91,6 +96,11 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         lifePanel2.setLayoutX(LIFE_PANEL_P2_LAYOUT_X);
         lifePanel2.setLayoutY(LIFE_PANEL_P2_LAYOUT_Y);
         root.getChildren().add(lifePanel2);
+
+        /* The stage panel with the number of the level */
+        stagePanel.setLayoutX(STAGE_PANEL_LAYOUT_X);
+        stagePanel.setLayoutY(STAGE_PANEL_LAYOUT_Y);
+        root.getChildren().add(stagePanel);
 
         setKeyPressed();
     }
