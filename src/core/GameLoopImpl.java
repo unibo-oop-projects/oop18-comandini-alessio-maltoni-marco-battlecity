@@ -13,8 +13,8 @@ public class GameLoopImpl implements GameLoop {
 
     private GameSession session;
     private World world;
-    private Queue<Level> levels;
-    private List<Queue<Command>> playersCommands;
+    private Queue<Level> levels; // TODO initialize this field from the files readed in the level folder
+    private List<Queue<Command>> playersCommands; // TODO attach the input of the player from the controller
 
     @Override
     public final void setup() {
@@ -28,7 +28,7 @@ public class GameLoopImpl implements GameLoop {
     @Override
     public void mainLoop() {
         if (this.session.isLevelFinished()) {
-            // TODO notifica del livello cambiato
+            // TODO notifica alla view del livello cambiato
             if (this.session.hasOtherLevel()) {
                 this.session.nextLevelSetup();
             }
@@ -52,7 +52,7 @@ public class GameLoopImpl implements GameLoop {
 
     @Override
     public void render() {
-        // TODO Auto-generated method stub
+        // TODO Attach the view to render the model
     }
 
 }

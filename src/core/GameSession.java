@@ -3,13 +3,9 @@ package core;
 import java.util.List;
 import java.util.Queue;
 import java.util.stream.Collectors;
-
-import model.Enemy;
 import model.Player;
 import model.World;
 import model.command.Command;
-import model.entities.Tank;
-import model.entities.TankImpl;
 
 /**
  * Game session manage current session of game, his player, levels.
@@ -61,16 +57,17 @@ public class GameSession {
      */
     public final boolean isLevelFinished() {
         return this.currentLevel.getEnemy().isEmpty() || this.world.getEnemy().isEmpty();
-//                && world.getWorldEntity().stream().filter(e -> e instanceof TankImpl).count() <= this.players.stream()
-//                        .filter(p -> p.getLife() < 0).count(); // Se il mondo contiene altri tank oltre a quelli dei player
 
     }
 
+    /**
+     * Method that populate the world of enemy if the current level have other enemy
+     * and tank in the world arent so mutch.
+     */
     public final void populateOfEnemy() {
         if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK || !this.currentLevel.getEnemy().isEmpty()) {
             this.world.addEnemy(EnemyFactory.getEnemy(currentLevel.getEnemy().poll()));
         }
     }
 
- 
 }

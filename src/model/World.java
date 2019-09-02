@@ -5,14 +5,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import enums.Sprite;
 import model.entities.Block;
 import model.entities.Bullet;
 import model.entities.GameEntity;
 import model.entities.Tank;
-import model.entities.TankImpl;
-import model.entities.tankcomponents.ArmorComponent;
 
+/**
+ * The world of the game. It contains all entities, boundaries and phisics
+ * mechanism.
+ *
+ */
 public class World {
 
     private static final double HEIGHT_BORDER = 130;
@@ -20,11 +22,11 @@ public class World {
 
     private List<Tank> playersTank;
     private List<Block> blocks;
-    private List<Tank> enemyTank;
-    private List<Bullet> bullets;
+    private final List<Tank> enemyTank;
+    private final List<Bullet> bullets;
 
     /**
-     * 
+     * Default constuctor.
      */
     public World() {
         this.playersTank = new ArrayList<>();
@@ -59,11 +61,20 @@ public class World {
         this.getWorldEntity().stream().forEach(GameEntity::updateState);
     }
 
+    /**
+     * 
+     * @return the enemy now in the world
+     */
     public List<Tank> getEnemy() {
         return this.enemyTank;
     }
 
-    public void addEnemy(Tank enemyTank) {
+    /**
+     * As a new enemy in the world.
+     * 
+     * @param enemyTank is a new enemy to add in the world.
+     */
+    public void addEnemy(final Tank enemyTank) {
         this.enemyTank.add(enemyTank);
     }
 
