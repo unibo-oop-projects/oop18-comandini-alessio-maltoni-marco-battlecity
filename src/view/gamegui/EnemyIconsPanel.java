@@ -14,6 +14,7 @@ import view.JavaFXView;
 
 /**
  * Class that drawn the icons of the enemies to be spawned.
+ * Extends the JavaFX's class GridPane.
  */
 public final class EnemyIconsPanel extends GridPane {
 

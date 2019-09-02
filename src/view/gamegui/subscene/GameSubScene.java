@@ -35,6 +35,15 @@ public final class GameSubScene extends SubScene {
         super(new AnchorPane(), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
         this.root = (AnchorPane) getRoot();
+        init();
+    }
+
+    /**
+     * Initialize the sub-scene.
+     */
+    private void init() {
+        setFill(Color.BLACK);
+        setRootBackground();
     }
 
     /**
@@ -50,8 +59,7 @@ public final class GameSubScene extends SubScene {
      * Render the sub-scene.
      */
     public void render() {
-        setFill(Color.BLACK);
-        setRootBackground();
+        
     }
 
 }

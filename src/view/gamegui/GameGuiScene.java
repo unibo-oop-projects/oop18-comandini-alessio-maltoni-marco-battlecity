@@ -24,11 +24,17 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
-    private static final double LAYOUT_X_SUB_SCENE = JavaFXView.STAGE_DIMESNION / 12.8;
-    private static final double LAYOUT_Y_SUB_SCENE = JavaFXView.STAGE_DIMESNION / 12.8;
-    private static final double LAYOUT_X_ENEMY_ICONS = JavaFXView.STAGE_DIMESNION / 1.09;
-    private static final double LAYOUT_Y_ENEMY_ICONS = JavaFXView.STAGE_DIMESNION / 9;
+    private static final double SUB_SCENE_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 12.8;
+    private static final double SUB_SCENE_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 12.8;
+    private static final double ENEMY_ICONS_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
+    private static final double ENEMY_ICONS_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 9;
+    private static final double LIFE_PANEL_P1_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
+    private static final double LIFE_PANEL_P1_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.75;
+    private static final double LIFE_PANEL_P2_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
+    private static final double LIFE_PANEL_P2_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.50;
     private static final int N_ENEMY_ICONS = 20;
+    private static final int P1_LIVES = 2;
+    private static final int P2_LIVES = 2;
 
     // The controller of the game.
     private Controller controller;
@@ -38,6 +44,10 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     private GameSubScene gameSubScene;
     // The icons of the enemy to be spawned.
     private EnemyIconsPanel enemyIcons;
+    // the Life Panel for player 1.
+    private LifePanel lifePanel1;
+    // the Life Panel for player 2.
+    private LifePanel lifePanel2;
 
     /**
      * The constructor of the scene.
@@ -49,6 +59,8 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         this.controller = controller;
         this.gameSubScene = new GameSubScene(this.controller);
         this.enemyIcons = new EnemyIconsPanel();
+        this.lifePanel1 = new LifePanel(1);
+        this.lifePanel2 = new LifePanel(2);
         this.root = (AnchorPane) getRoot();
         init();
     }
@@ -57,12 +69,29 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
      * Method that initialize the scene.
      */
     private void init() {
-        gameSubScene.setLayoutX(LAYOUT_X_SUB_SCENE);
-        gameSubScene.setLayoutY(LAYOUT_Y_SUB_SCENE);
+        setFill(Color.GREY);
+        setRootBackground();
+
+        /* The sub-scene of the game */
+        gameSubScene.setLayoutX(SUB_SCENE_LAYOUT_X);
+        gameSubScene.setLayoutY(SUB_SCENE_LAYOUT_Y);
         root.getChildren().add(gameSubScene);
-        enemyIcons.setLayoutX(LAYOUT_X_ENEMY_ICONS);
-        enemyIcons.setLayoutY(LAYOUT_Y_ENEMY_ICONS);
+
+        /* The enemy-icons panel */
+        enemyIcons.setLayoutX(ENEMY_ICONS_LAYOUT_X);
+        enemyIcons.setLayoutY(ENEMY_ICONS_LAYOUT_Y);
         root.getChildren().add(enemyIcons);
+
+        /* The life panel for the player 1 */
+        lifePanel1.setLayoutX(LIFE_PANEL_P1_LAYOUT_X);
+        lifePanel1.setLayoutY(LIFE_PANEL_P1_LAYOUT_Y);
+        root.getChildren().add(lifePanel1);
+
+        /* The life panel for the player 2 */
+        lifePanel2.setLayoutX(LIFE_PANEL_P2_LAYOUT_X);
+        lifePanel2.setLayoutY(LIFE_PANEL_P2_LAYOUT_Y);
+        root.getChildren().add(lifePanel2);
+
         setKeyPressed();
     }
 
@@ -77,9 +106,9 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
 
     @Override
     public void render() {
-        setFill(Color.GREY);
-        setRootBackground();
         enemyIcons.drawIcons(N_ENEMY_ICONS);
+        lifePanel1.drawNLives(P1_LIVES);
+        lifePanel2.drawNLives(P2_LIVES);
         Platform.runLater(() -> gameSubScene.render());
     }
 
