@@ -68,12 +68,12 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     @Override
     public void processInput() {
-        logger.log(Level.INFO, "..process input..");
+        //logger.log(Level.INFO, "..process input..");
     }
 
     @Override
     public void updateGame(final int elapsed) {
-        logger.log(Level.INFO, "..update game: elapsed " + elapsed);
+        //logger.log(Level.INFO, "..update game: elapsed " + elapsed);
     }
 
     @Override

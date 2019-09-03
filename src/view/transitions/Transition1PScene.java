@@ -1,6 +1,7 @@
 package view.transitions;
 
 import controller.Controller;
+import enums.GameMode;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import view.GameSceneInterface;
@@ -43,9 +44,8 @@ public final class Transition1PScene extends Scene implements GameSceneInterface
         setOnKeyPressed(event -> {
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
+                controller.setGameMode(GameMode.ONE_PLAYER);
                 controller.startGame();
-                //controller.setGameMode(GameMode.INDEFINITE);
-                //controller.setGameScene(GameScene.GAME_OVER);
             }
         });
     }

@@ -6,6 +6,10 @@ package enums;
 public enum SceneImage {
 
     /**
+     * The image of a white arrow with up direction.
+     */
+    ARROW("arrow.png"),
+    /**
      * The image of the enemy icon to be defeated.
      */
     ENEMY_ICON("enemy_icon.png"),

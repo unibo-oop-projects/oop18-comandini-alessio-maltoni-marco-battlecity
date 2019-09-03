@@ -64,7 +64,9 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         this.gameSubScene = new GameSubScene(this.controller);
         this.enemyIcons = new EnemyIconsPanel();
         this.lifePanel1 = new LifePanel(1);
-        this.lifePanel2 = new LifePanel(2);
+        if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            this.lifePanel2 = new LifePanel(2);
+        }
         this.stagePanel = new StagePanel(this.controller.getLevel());
         this.root = (AnchorPane) getRoot();
         init();
@@ -92,10 +94,12 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         lifePanel1.setLayoutY(LIFE_PANEL_P1_LAYOUT_Y);
         root.getChildren().add(lifePanel1);
 
-        /* The life panel for the player 2 */
-        lifePanel2.setLayoutX(LIFE_PANEL_P2_LAYOUT_X);
-        lifePanel2.setLayoutY(LIFE_PANEL_P2_LAYOUT_Y);
-        root.getChildren().add(lifePanel2);
+        if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            /* The life panel for the player 2 */
+            lifePanel2.setLayoutX(LIFE_PANEL_P2_LAYOUT_X);
+            lifePanel2.setLayoutY(LIFE_PANEL_P2_LAYOUT_Y);
+            root.getChildren().add(lifePanel2);
+        }
 
         /* The stage panel with the number of the level */
         stagePanel.setLayoutX(STAGE_PANEL_LAYOUT_X);
@@ -118,7 +122,9 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     public void render() {
         enemyIcons.drawIcons(N_ENEMY_ICONS);
         lifePanel1.drawNLives(P1_LIVES);
-        lifePanel2.drawNLives(P2_LIVES);
+        if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            lifePanel2.drawNLives(P2_LIVES);
+        }
         Platform.runLater(() -> gameSubScene.render());
     }
 
