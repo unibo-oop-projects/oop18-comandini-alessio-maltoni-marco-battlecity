@@ -66,12 +66,8 @@ public enum Sprite {
     private String imageName;
     // The path of the image on disk.
     private String path;
-    // The first directory which the image is stored.
-    private static final String DIR1 = "res";
-    // The second directory which the image is stored.
-    private static final String DIR2 = "sprites";
-    // The file separator according the OS.
-    private final String fileSeparator = System.getProperty("file.separator");
+    // The directory which the image is stored.
+    private static final String DIR = "sprites";
 
     /**
      * Constructor of the enumeration.
@@ -81,7 +77,7 @@ public enum Sprite {
      */
     Sprite(final String spriteName) {
         this.imageName = spriteName;
-        path = DIR1 + fileSeparator + DIR2 + fileSeparator + this.imageName;
+        path = "/" + DIR + "/" + this.imageName;
     }
 
     /**

@@ -1,9 +1,5 @@
 package controller.file.utilities;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-
 import enums.SceneImage;
 import javafx.scene.image.Image;
 
@@ -44,9 +40,8 @@ public final class SceneImageUtility {
         String path = sceneImageEnum.getPath();
         // Try to load the image from file.
         try {
-            File sceneImageFile = new File(path);
-            sceneImage = new Image(new FileInputStream(sceneImageFile));
-        } catch (final FileNotFoundException e) {
+            sceneImage = new Image(getClass().getResourceAsStream(path));
+        } catch (final Exception e) {
             System.out.println("SPRITE " + sceneImage + " NOT FOUND");
         }
         return sceneImage;

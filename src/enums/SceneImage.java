@@ -38,12 +38,8 @@ public enum SceneImage {
     private String sceneImageName;
     // The path of the image on disk.
     private String path;
-    // The first directory which the image is stored.
-    private static final String DIR1 = "res";
-    // The second directory which the image is stored.
-    private static final String DIR2 = "scene_images";
-    // The file separator according the OS.
-    private final String fileSeparator = System.getProperty("file.separator");
+    // The directory which the image is stored.
+    private static final String DIR = "scene_images";
 
     /**
      * Constructor of the enumeration.
@@ -53,7 +49,7 @@ public enum SceneImage {
      */
     SceneImage(final String sceneImageName) {
         this.sceneImageName = sceneImageName;
-        path = DIR1 + fileSeparator + DIR2 + fileSeparator + this.sceneImageName;
+        path = "/" + DIR + "/" + this.sceneImageName;
     }
 
     /**

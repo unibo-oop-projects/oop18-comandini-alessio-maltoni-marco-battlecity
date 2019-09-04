@@ -18,21 +18,17 @@ public enum GameFont {
     private String fontName;
     // The path of the font on disk.
     private String path;
-    // The first directory which the font is stored.
-    private static final String DIR1 = "res";
-    // The second directory which the font is stored.
-    private static final String DIR2 = "fonts";
-    // The file separator according the OS.
-    private final String fileSeparator = System.getProperty("file.separator");
+    // The directory which the font is stored.
+    private static final String DIR = "fonts";
 
     /**
-     * Constructor of the Enum.
+     * Constructor of the enumeration.
      * 
      * @param fontName the name which the font is stored on the disk with extension.
      */
     GameFont(final String fontName) {
         this.fontName = fontName;
-        path = DIR1 + fileSeparator + DIR2 + fileSeparator + this.fontName;
+        path = "/" + DIR + "/" + this.fontName;
     }
 
     /**

@@ -1,9 +1,5 @@
 package controller.file.utilities;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-
 import enums.GameFont;
 import javafx.scene.text.Font;
 
@@ -47,9 +43,8 @@ public final class FontUtility {
         String path = fontEnum.getPath();
         // Try to load the font from file.
         try {
-            File fontFile = new File(path);
-            font = Font.loadFont(new FileInputStream(fontFile), DEFAULT_FONT_SIZE);
-        } catch (final FileNotFoundException e) {
+            font = Font.loadFont(getClass().getResourceAsStream(path), DEFAULT_FONT_SIZE);
+        } catch (final Exception e) {
             System.out.println("FONT " + fontEnum + " NOT FOUND");
         }
         return font;
