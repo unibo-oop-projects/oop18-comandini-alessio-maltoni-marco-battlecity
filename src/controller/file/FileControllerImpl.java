@@ -1,13 +1,18 @@
 package controller.file;
 
+import java.util.List;
+
+import controller.file.utilities.BlockUtility;
 import controller.file.utilities.FontUtility;
 import controller.file.utilities.SceneImageUtility;
 import controller.file.utilities.SpriteUtility;
 import enums.GameFont;
 import enums.SceneImage;
 import enums.Sprite;
+import enums.StageMap;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
+import model.entities.Block;
 
 /**
  * The implementation of the File Controller.
@@ -29,6 +34,11 @@ public final class FileControllerImpl implements FileController {
     @Override
     public Image getSceneImage(final SceneImage sceneImage) {
         return SceneImageUtility.getInstance().getSceneImage(sceneImage);
+    }
+
+    @Override
+    public List<Block> getBlockMap(final StageMap stageMap) {
+        return BlockUtility.getInstance().getBlockList(stageMap);
     }
 
 }

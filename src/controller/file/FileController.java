@@ -1,10 +1,14 @@
 package controller.file;
 
+import java.util.List;
+
 import enums.GameFont;
 import enums.SceneImage;
 import enums.Sprite;
+import enums.StageMap;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
+import model.entities.Block;
 
 /**
  * The interface for the file controller.
@@ -31,4 +35,11 @@ public interface FileController {
      * @return the scene image chosen.
      */
     Image getSceneImage(SceneImage sceneImage);
+
+    /**
+     * Method that return the map with all blocks of the given stage.
+     * @param stageMap the stage map to be returned
+     * @return the stage map with its block.
+     */
+    List<Block> getBlockMap(StageMap stageMap);
 }
