@@ -3,8 +3,8 @@ package controller.file.utilities;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedList;
+import java.util.Queue;
 
 import enums.StageEnemies;
 import model.Enemy;
@@ -40,8 +40,8 @@ public final class EnemyUtility {
      * @param stageEnemiesEnum the enumeration of the requested enemy list.
      * @return the requested list of enemies.
      */
-    public List<Enemy> getEnemyList(final StageEnemies stageEnemiesEnum) {
-        List<Enemy> enemyList = new ArrayList<Enemy>();
+    public Queue<Enemy> getEnemyList(final StageEnemies stageEnemiesEnum) {
+        Queue<Enemy> enemyList = new LinkedList<Enemy>();
         String path = stageEnemiesEnum.getPath();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(path)))) {
             String line = null;

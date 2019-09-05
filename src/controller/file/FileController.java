@@ -1,6 +1,7 @@
 package controller.file;
 
 import java.util.List;
+import java.util.Queue;
 
 import enums.GameFont;
 import enums.SceneImage;
@@ -50,5 +51,5 @@ public interface FileController {
      * @param stageEnemies the stage enemies to be returned
      * @return the stage enemies.
      */
-    List<Enemy> getStageEnemies(StageEnemies stageEnemies);
+    Queue<Enemy> getStageEnemies(StageEnemies stageEnemies);
 }

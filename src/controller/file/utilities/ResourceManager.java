@@ -3,6 +3,7 @@ package controller.file.utilities;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 
 import enums.GameFont;
 import enums.SceneImage;
@@ -26,7 +27,7 @@ public final class ResourceManager {
     private final Map<GameFont, Font> fonts = new HashMap<GameFont, Font>();
     private final Map<SceneImage, Image> sceneImages = new HashMap<SceneImage, Image>();
     private final Map<Sprite, Image> sprites = new HashMap<Sprite, Image>();
-    private final Map<StageEnemies, List<Enemy>> stageEnemies = new HashMap<StageEnemies, List<Enemy>>();
+    private final Map<StageEnemies, Queue<Enemy>> stageEnemies = new HashMap<StageEnemies, Queue<Enemy>>();
     private final Map<StageMap, List<Block>> stageMaps = new HashMap<StageMap, List<Block>>();
 
     /**
@@ -62,7 +63,7 @@ public final class ResourceManager {
             sprites.put(spriteEnum, spriteValue);
         }
         for (final StageEnemies stageEnemiesEnum : StageEnemies.values()) {
-            List<Enemy> stageEnemiesValue = EnemyUtility.getInstance().getEnemyList(stageEnemiesEnum);
+            Queue<Enemy> stageEnemiesValue = EnemyUtility.getInstance().getEnemyList(stageEnemiesEnum);
             stageEnemies.put(stageEnemiesEnum, stageEnemiesValue);
         }
         for (final StageMap stageMapEnum : StageMap.values()) {
@@ -103,7 +104,7 @@ public final class ResourceManager {
      * @param stageEnemies the enemy lists to be returned.
      * @return the enemy list requested.
      */
-    public List<Enemy> getStageEnemies(final StageEnemies stageEnemies) {
+    public Queue<Enemy> getStageEnemies(final StageEnemies stageEnemies) {
         return this.stageEnemies.get(stageEnemies);
     }
 

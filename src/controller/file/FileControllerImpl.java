@@ -1,6 +1,7 @@
 package controller.file;
 
 import java.util.List;
+import java.util.Queue;
 
 import controller.file.utilities.ResourceManager;
 import enums.GameFont;
@@ -41,7 +42,7 @@ public final class FileControllerImpl implements FileController {
     }
 
     @Override
-    public List<Enemy> getStageEnemies(final StageEnemies stageEnemies) {
+    public Queue<Enemy> getStageEnemies(final StageEnemies stageEnemies) {
         return ResourceManager.getInstance().getStageEnemies(stageEnemies);
     }
 

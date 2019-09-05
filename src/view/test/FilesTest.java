@@ -3,6 +3,7 @@ package view.test;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.List;
+import java.util.Queue;
 
 import org.junit.jupiter.api.Test;
 
@@ -71,7 +72,7 @@ class FilesTest {
     @Test
     void openAllStageEnemies() {
         for (final StageEnemies stageEnemies : StageEnemies.values()) {
-            List<Enemy> se = EnemyUtility.getInstance().getEnemyList(stageEnemies);
+            Queue<Enemy> se = EnemyUtility.getInstance().getEnemyList(stageEnemies);
             if (se == null || se.size() != ENEMIES_FOR_EACH_LIST) {
                 fail();
             }
