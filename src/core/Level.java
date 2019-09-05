@@ -3,7 +3,7 @@ package core;
 import java.util.List;
 import java.util.Queue;
 
-import model.Enemy;
+import model.enemy.Enemy;
 import model.entities.Block;
 
 public interface Level {

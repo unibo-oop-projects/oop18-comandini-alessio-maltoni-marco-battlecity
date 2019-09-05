@@ -1,26 +1,16 @@
-package core;
-
-import java.util.Iterator;
-import java.util.stream.Stream;
+package model.enemy;
 
 import enums.Sprite;
-import model.Enemy;
-import model.Position;
-import model.PositionImpl;
 import model.entities.Tank;
 import model.entities.TankImpl;
 import model.entities.tankcomponents.ArmorComponent;
 import model.entities.tankcomponents.FastBulletComponent;
 import model.entities.tankcomponents.SpeedComponent;
-
+/**
+ * A factory that create new enemy tank by a given type. 
+ *
+ */
 public final class EnemyFactory {
-
-    private static final Position FIRST_SPAWN = new PositionImpl();
-    private final static Position SECOND_SPAWN = new PositionImpl();
-    private final static Position THIRD_SPAWN = new PositionImpl();
-
-    private static final Iterator<Position> SPAWN_ITERATOR = Stream.of(FIRST_SPAWN, SECOND_SPAWN, THIRD_SPAWN)
-            .iterator();
 
     private EnemyFactory() {
     }
@@ -52,19 +42,7 @@ public final class EnemyFactory {
         default:
             break;
         }
-        attachNewAI(tank);
-        assignPosition(tank);
         return tank;
-    }
-
-    private static void assignPosition(final Tank tank) {
-        tank.setPosition(new PositionImpl(SPAWN_ITERATOR.next()));
-
-    }
-
-    private static void attachNewAI(final Tank tank) {
-        // TODO Add this method when AI engine is ready
-
     }
 
     private static void initializePower(final Tank tank) {

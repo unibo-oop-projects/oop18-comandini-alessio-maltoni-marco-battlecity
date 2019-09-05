@@ -9,13 +9,13 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 import enums.Sprite;
-import model.Enemy;
 import model.MovementImpl;
 import model.Player;
 import model.PlayerImpl;
 import model.PositionImpl;
 import model.World;
 import model.command.Command;
+import model.enemy.Enemy;
 import model.entities.BlockImpl;
 
 class TestWorld {

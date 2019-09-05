@@ -3,9 +3,17 @@ package core;
 import java.util.List;
 import java.util.Queue;
 import java.util.stream.Collectors;
+
 import model.Player;
+import model.PlayerFactory;
 import model.World;
 import model.command.Command;
+import model.enemy.AiMAnagerImpl;
+import model.enemy.DummyCommmandGenerator;
+import model.enemy.EnemyFactory;
+import model.enemy.AiManager;
+import model.entities.Tank;
+import model.entities.tankcomponents.InputComponent;
 
 /**
  * Game session manage current session of game, his player, levels.
@@ -17,6 +25,7 @@ public class GameSession {
     private final Queue<Level> levels;
     private final List<Player> players;
     private Level currentLevel;
+    private final  AiManager aiManager;
 
     /**
      * 
@@ -29,6 +38,7 @@ public class GameSession {
         this.world = world;
         this.levels = levels;
         this.players = PlayerFactory.generate(playersCommands);
+        this.aiManager = new AiMAnagerImpl();
     }
 
     /**
@@ -66,7 +76,9 @@ public class GameSession {
      */
     public final void populateOfEnemy() {
         if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK || !this.currentLevel.getEnemy().isEmpty()) {
-            this.world.addEnemy(EnemyFactory.getEnemy(currentLevel.getEnemy().poll()));
+            final Tank temp = EnemyFactory.getEnemy(currentLevel.getEnemy().poll());
+            temp.attach(new InputComponent(aiManager.getNewEnemyAI(new DummyCommmandGenerator()).getCommandQueue(), temp));
+            this.world.addEnemy(temp);
         }
     }
 
