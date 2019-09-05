@@ -6,8 +6,11 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import controller.file.FileController;
-import controller.file.FileControllerImpl;
+import controller.file.utilities.BlockUtility;
+import controller.file.utilities.EnemyUtility;
+import controller.file.utilities.FontUtility;
+import controller.file.utilities.SceneImageUtility;
+import controller.file.utilities.SpriteUtility;
 import enums.GameFont;
 import enums.SceneImage;
 import enums.Sprite;
@@ -27,9 +30,8 @@ class FilesTest {
 
     @Test
     void openAllFontsTest() {
-        final FileController fc = new FileControllerImpl();
         for (final GameFont font : GameFont.values()) {
-            Font f = fc.getFont(font);
+            Font f = FontUtility.getInstance().getFont(font);
             if (f == null) {
                 fail();
             }
@@ -38,9 +40,8 @@ class FilesTest {
 
     @Test
     void openAllSpritesTest() {
-        final FileController fc = new FileControllerImpl();
         for (final Sprite sprite : Sprite.values()) {
-            Image s = fc.getSprite(sprite);
+            Image s = SpriteUtility.getInstance().getSprite(sprite);
             if (s == null) {
                 fail();
             }
@@ -49,9 +50,8 @@ class FilesTest {
 
     @Test
     void openAllSceneImagesTest() {
-        final FileController fc = new FileControllerImpl();
         for (final SceneImage sceneImage : SceneImage.values()) {
-            Image si = fc.getSceneImage(sceneImage);
+            Image si = SceneImageUtility.getInstance().getSceneImage(sceneImage);
             if (si == null) {
                 fail();
             }
@@ -60,9 +60,8 @@ class FilesTest {
 
     @Test
     void openAllStageMap() {
-        final FileController fc = new FileControllerImpl();
         for (final StageMap stageMap : StageMap.values()) {
-            List<Block> sm = fc.getStageMap(stageMap);
+            List<Block> sm = BlockUtility.getInstance().getBlockList(stageMap);
             if (sm == null || sm.size() == 0) {
                 fail();
             }
@@ -71,9 +70,8 @@ class FilesTest {
 
     @Test
     void openAllStageEnemies() {
-        final FileController fc = new FileControllerImpl();
         for (final StageEnemies stageEnemies : StageEnemies.values()) {
-            List<Enemy> se = fc.getStageEnemies(stageEnemies);
+            List<Enemy> se = EnemyUtility.getInstance().getEnemyList(stageEnemies);
             if (se == null || se.size() != ENEMIES_FOR_EACH_LIST) {
                 fail();
             }

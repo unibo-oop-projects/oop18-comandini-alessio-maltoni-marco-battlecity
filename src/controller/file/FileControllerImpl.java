@@ -2,11 +2,7 @@ package controller.file;
 
 import java.util.List;
 
-import controller.file.utilities.BlockUtility;
-import controller.file.utilities.EnemyUtility;
-import controller.file.utilities.FontUtility;
-import controller.file.utilities.SceneImageUtility;
-import controller.file.utilities.SpriteUtility;
+import controller.file.utilities.ResourceManager;
 import enums.GameFont;
 import enums.SceneImage;
 import enums.Sprite;
@@ -26,27 +22,27 @@ public final class FileControllerImpl implements FileController {
 
     @Override
     public Image getSprite(final Sprite sprite) {
-        return SpriteUtility.getInstance().getSprite(sprite);
+        return ResourceManager.getInstance().getSprite(sprite);
     }
 
     @Override
     public Font getFont(final GameFont font) {
-        return FontUtility.getInstance().getFont(font);
+        return ResourceManager.getInstance().getFont(font);
     }
 
     @Override
     public Image getSceneImage(final SceneImage sceneImage) {
-        return SceneImageUtility.getInstance().getSceneImage(sceneImage);
+        return ResourceManager.getInstance().getSceneImage(sceneImage);
     }
 
     @Override
     public List<Block> getStageMap(final StageMap stageMap) {
-        return BlockUtility.getInstance().getBlockList(stageMap);
+        return ResourceManager.getInstance().getStageMap(stageMap);
     }
 
     @Override
     public List<Enemy> getStageEnemies(final StageEnemies stageEnemies) {
-        return EnemyUtility.getInstance().getEnemyList(stageEnemies);
+        return ResourceManager.getInstance().getStageEnemies(stageEnemies);
     }
 
 }

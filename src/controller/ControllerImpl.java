@@ -1,5 +1,6 @@
 package controller;
 
+import controller.file.utilities.ResourceManager;
 import core.GameLoop;
 import core.GameLoopImpl;
 import enums.GameMode;
@@ -43,6 +44,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void init() {
+        ResourceManager.getInstance().loadAllFiles();
         view = new JavaFXView(myStage, this);
         mode = GameMode.INDEFINITE;
         gameThread = null;

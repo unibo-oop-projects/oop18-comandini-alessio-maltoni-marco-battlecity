@@ -3,6 +3,7 @@ package view.gamegui;
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
+import javafx.animation.TranslateTransition;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -11,9 +12,11 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
+import javafx.util.Duration;
 import view.GameSceneInterface;
 import view.JavaFXView;
 import view.gamegui.subscene.GameSubScene;
+import view.mainmenu.MainMenuPanel;
 
 /**
  * Class for the game GUI. Here the user see the game on monitor.
@@ -23,6 +26,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
+    private static final double ANIMATION_DURATION_SECONDS = 1.0;
     private static final double SUB_SCENE_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 12.8;
     private static final double SUB_SCENE_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 12.8;
     private static final double ENEMY_ICONS_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
