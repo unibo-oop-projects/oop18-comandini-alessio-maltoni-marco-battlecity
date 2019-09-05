@@ -1,13 +1,23 @@
 package view.gamegui.subscene;
 
+import java.util.List;
+
 import controller.Controller;
+import controller.file.FileController;
+import controller.file.FileControllerImpl;
+import enums.SceneImage;
+import enums.StageMap;
 import javafx.geometry.Insets;
 import javafx.scene.SubScene;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import model.entities.Block;
 import view.JavaFXView;
 
 /**
@@ -20,11 +30,21 @@ public final class GameSubScene extends SubScene {
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION / 1.27;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION / 1.27;
+    private static final double BLOCK_WIDTH = SCENE_WIDTH / 26;
+    private static final double BLOCK_HEIGHT = SCENE_HEIGHT / 26;
 
     // The controller of the game.
     private Controller controller;
-    // The root of the scene.
-    private AnchorPane root;
+    // The file controller.
+    private FileController fc;
+    // The canvas of the scene.
+    private Canvas myCanvas;
+    // The root of the scene;
+    private StackPane root;
+    // The context of the canvas;
+    private GraphicsContext gc;
+    // The blocks list;
+    private List<Block> blocks;
 
     /**
      * The constructor of the sub-scene.
@@ -32,9 +52,13 @@ public final class GameSubScene extends SubScene {
      * @param controller the controller of the game.
      */
     public GameSubScene(final Controller controller) {
-        super(new AnchorPane(), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new StackPane(), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
-        this.root = (AnchorPane) getRoot();
+        this.fc = new FileControllerImpl();
+        this.root = (StackPane) getRoot();
+        this.myCanvas = new Canvas(SCENE_WIDTH, SCENE_HEIGHT);
+        this.root.getChildren().add(this.myCanvas);
+        gc = myCanvas.getGraphicsContext2D();
         init();
     }
 
@@ -43,6 +67,7 @@ public final class GameSubScene extends SubScene {
      */
     private void init() {
         setFill(Color.BLACK);
+        blocks = fc.getBlockMap(StageMap.BLOCKS_LEVEL_01);
         setRootBackground();
     }
 
@@ -59,7 +84,11 @@ public final class GameSubScene extends SubScene {
      * Render the sub-scene.
      */
     public void render() {
-
+        gc.restore();
+        blocks.forEach((block) -> {
+             gc.drawImage(fc.getSprite(block.getSprite()), block.getActualPosition().getX() * BLOCK_WIDTH,
+                     block.getActualPosition().getY() * BLOCK_HEIGHT, BLOCK_WIDTH, BLOCK_HEIGHT);
+        });
     }
 
 }
