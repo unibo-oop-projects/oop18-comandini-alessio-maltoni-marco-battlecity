@@ -5,7 +5,9 @@ import java.util.List;
 import controller.Controller;
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
+import core.LevelFactory;
 import enums.Sprite;
+import enums.Stage;
 import enums.StageMap;
 import javafx.geometry.Insets;
 import javafx.scene.SubScene;
@@ -67,7 +69,7 @@ public final class GameSubScene extends SubScene {
      */
     private void init() {
         setFill(Color.BLACK);
-        blocks = fc.getStageMap(StageMap.BLOCKS_LEVEL_01);
+        blocks = LevelFactory.getLevel(Stage.LEVEL_01).getMap();
         setRootBackground();
     }
 
