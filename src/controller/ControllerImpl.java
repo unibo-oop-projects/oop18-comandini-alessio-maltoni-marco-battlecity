@@ -74,6 +74,7 @@ public final class ControllerImpl implements Controller {
         GameLoop engine = new GameLoopImpl(this);
         engine.setup();
         gameThread = new Thread((GameLoopImpl) engine);
+        gameThread.setName("GameLoop Thread");
         gameThread.start();
     }
 

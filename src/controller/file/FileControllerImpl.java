@@ -37,7 +37,7 @@ public final class FileControllerImpl implements FileController {
     }
 
     @Override
-    public List<Block> getBlockMap(final StageMap stageMap) {
+    public List<Block> getStageMap(final StageMap stageMap) {
         return BlockUtility.getInstance().getBlockList(stageMap);
     }
 

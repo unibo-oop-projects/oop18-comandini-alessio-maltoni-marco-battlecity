@@ -3,7 +3,6 @@ package view.gamegui;
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -125,7 +124,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             lifePanel2.drawNLives(P2_LIVES);
         }
-        Platform.runLater(() -> gameSubScene.render());
+        gameSubScene.render();
     }
 
     /**

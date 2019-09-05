@@ -68,6 +68,7 @@ public final class BlockUtility {
                 nLine++;
             }
         } catch (final IOException ex) {
+            blockList = null;
             System.out.println("STAGE MAP " + stageMapEnum + " NOT FOUND");
         }
         return blockList;

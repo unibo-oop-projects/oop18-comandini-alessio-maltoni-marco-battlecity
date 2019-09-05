@@ -5,13 +5,11 @@ import java.util.List;
 import controller.Controller;
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import enums.SceneImage;
 import enums.StageMap;
 import javafx.geometry.Insets;
 import javafx.scene.SubScene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
@@ -67,7 +65,7 @@ public final class GameSubScene extends SubScene {
      */
     private void init() {
         setFill(Color.BLACK);
-        blocks = fc.getBlockMap(StageMap.BLOCKS_LEVEL_01);
+        blocks = fc.getStageMap(StageMap.BLOCKS_LEVEL_01);
         setRootBackground();
     }
 
@@ -84,7 +82,7 @@ public final class GameSubScene extends SubScene {
      * Render the sub-scene.
      */
     public void render() {
-        gc.restore();
+        gc.clearRect(0, 0, SCENE_HEIGHT, SCENE_HEIGHT);
         blocks.forEach((block) -> {
              gc.drawImage(fc.getSprite(block.getSprite()), block.getActualPosition().getX() * BLOCK_WIDTH,
                      block.getActualPosition().getY() * BLOCK_HEIGHT, BLOCK_WIDTH, BLOCK_HEIGHT);

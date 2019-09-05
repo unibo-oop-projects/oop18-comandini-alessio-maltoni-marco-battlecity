@@ -12,7 +12,7 @@ import enums.GameScene;
 public final class GameLoopImpl implements GameLoop, Runnable {
 
     // Milliseconds that determinate frame per second.
-    private static final long PERIOD = 20L; // 20ms = 50 frame per seconds.
+    private static final long PERIOD = 50L; // 50ms = 20 frame per seconds.
 
     // The controller of the game.
     private Controller controller;
@@ -68,12 +68,12 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     @Override
     public void processInput() {
-        //logger.log(Level.INFO, "..process input..");
+        logger.log(Level.INFO, "..process input..");
     }
 
     @Override
     public void updateGame(final int elapsed) {
-        //logger.log(Level.INFO, "..update game: elapsed " + elapsed);
+        logger.log(Level.INFO, "..update game: elapsed " + elapsed);
     }
 
     @Override

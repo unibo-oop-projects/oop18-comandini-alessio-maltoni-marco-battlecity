@@ -70,6 +70,8 @@ public final class JavaFXView implements View {
             @Override
             public void handle(final WindowEvent event) {
                 controller.stopGame();
+                Platform.exit();
+                System.exit(0);
             }
         });
     }
@@ -119,7 +121,9 @@ public final class JavaFXView implements View {
 
     @Override
     public void renderCurrentScene() {
-        Platform.runLater(() -> currentScene.render());
+        if (!Platform.isFxApplicationThread()) {
+            Platform.runLater(() -> currentScene.render());
+        }
     }
 
 }

@@ -41,5 +41,5 @@ public interface FileController {
      * @param stageMap the stage map to be returned
      * @return the stage map with its block.
      */
-    List<Block> getBlockMap(StageMap stageMap);
+    List<Block> getStageMap(StageMap stageMap);
 }
