@@ -25,7 +25,7 @@ public class GameSession {
     private final Queue<Level> levels;
     private final List<Player> players;
     private Level currentLevel;
-    private final  AiManager aiManager;
+    private final AiManager aiManager;
 
     /**
      * 
@@ -49,6 +49,7 @@ public class GameSession {
             currentLevel = levels.poll();
             this.players.stream().forEach(p -> p.initializeTankPosition()); // Initialize tank Player position
             this.world.setup(players.stream().map(Player::getTank).collect(Collectors.toList()), currentLevel.getMap());
+            this.aiManager.resetAll();
         }
     }
 
@@ -67,19 +68,27 @@ public class GameSession {
      */
     public final boolean isLevelFinished() {
         return this.currentLevel.getEnemy().isEmpty() || this.world.getEnemy().isEmpty();
-
     }
 
     /**
      * Method that populate the world of enemy if the current level have other enemy
-     * and tank in the world arent so mutch.
+     * and tank in the world aren't so much.
      */
     public final void populateOfEnemy() {
         if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK || !this.currentLevel.getEnemy().isEmpty()) {
             final Tank temp = EnemyFactory.getEnemy(currentLevel.getEnemy().poll());
-            temp.attach(new InputComponent(aiManager.getNewEnemyAI(new DummyCommmandGenerator()).getCommandQueue(), temp));
+            temp.attach(
+                    new InputComponent(aiManager.getNewEnemyAI(new DummyCommmandGenerator()).getCommandQueue(), temp));
+            // TODO set default spawn position for every new tank.
             this.world.addEnemy(temp);
         }
+    }
+
+    /**
+     * A method that update the current state of the game Artificial Intelligences.
+     */
+    public final void updateAI() {
+        this.aiManager.generateAiCommands();
     }
 
 }

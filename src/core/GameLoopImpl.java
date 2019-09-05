@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Queue;
 
 import model.World;
-import model.command.Command;;
+import model.command.Command;
+import model.enemy.AiMAnagerImpl;
+import model.enemy.AiManager;;
 
 /**
  * The Game Loop class. The game run here.
@@ -47,7 +49,7 @@ public class GameLoopImpl implements GameLoop {
     public void updateGame(final int elapsed) {
         this.world.updateState();
         this.session.populateOfEnemy();
-
+        this.session.updateAI();
     }
 
     @Override
