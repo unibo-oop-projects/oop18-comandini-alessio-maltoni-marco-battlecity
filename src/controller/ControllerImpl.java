@@ -49,7 +49,7 @@ public final class ControllerImpl implements Controller {
         isGameRunning = false;
         level = 1;
         view.initWindow();
-        this.setGameScene(GameScene.TRANSITION_STAGE_1P);
+        this.setGameScene(GameScene.MAIN_MENU_NEW);
         view.showWindow();
     }
 
