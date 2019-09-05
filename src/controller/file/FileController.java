@@ -5,9 +5,11 @@ import java.util.List;
 import enums.GameFont;
 import enums.SceneImage;
 import enums.Sprite;
+import enums.StageEnemies;
 import enums.StageMap;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
+import model.Enemy;
 import model.entities.Block;
 
 /**
@@ -42,4 +44,11 @@ public interface FileController {
      * @return the stage map with its block.
      */
     List<Block> getStageMap(StageMap stageMap);
+
+    /**
+     * Method that return the enemies list of the given stage.
+     * @param stageEnemies the stage enemies to be returned
+     * @return the stage enemies.
+     */
+    List<Enemy> getStageEnemies(StageEnemies stageEnemies);
 }

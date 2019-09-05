@@ -3,15 +3,18 @@ package controller.file;
 import java.util.List;
 
 import controller.file.utilities.BlockUtility;
+import controller.file.utilities.EnemyUtility;
 import controller.file.utilities.FontUtility;
 import controller.file.utilities.SceneImageUtility;
 import controller.file.utilities.SpriteUtility;
 import enums.GameFont;
 import enums.SceneImage;
 import enums.Sprite;
+import enums.StageEnemies;
 import enums.StageMap;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
+import model.Enemy;
 import model.entities.Block;
 
 /**
@@ -39,6 +42,11 @@ public final class FileControllerImpl implements FileController {
     @Override
     public List<Block> getStageMap(final StageMap stageMap) {
         return BlockUtility.getInstance().getBlockList(stageMap);
+    }
+
+    @Override
+    public List<Enemy> getStageEnemies(final StageEnemies stageEnemies) {
+        return EnemyUtility.getInstance().getEnemyList(stageEnemies);
     }
 
 }

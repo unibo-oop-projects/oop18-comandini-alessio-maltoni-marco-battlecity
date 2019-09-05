@@ -11,15 +11,19 @@ import controller.file.FileControllerImpl;
 import enums.GameFont;
 import enums.SceneImage;
 import enums.Sprite;
+import enums.StageEnemies;
 import enums.StageMap;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
+import model.Enemy;
 import model.entities.Block;
 
 /**
  * Class for test on the files.
  */
 class FilesTest {
+
+    private static final int ENEMIES_FOR_EACH_LIST = 20;
 
     @Test
     void openAllFontsTest() {
@@ -60,6 +64,17 @@ class FilesTest {
         for (final StageMap stageMap : StageMap.values()) {
             List<Block> sm = fc.getStageMap(stageMap);
             if (sm == null || sm.size() == 0) {
+                fail();
+            }
+        }
+    }
+
+    @Test
+    void openAllStageEnemies() {
+        final FileController fc = new FileControllerImpl();
+        for (final StageEnemies stageEnemies : StageEnemies.values()) {
+            List<Enemy> se = fc.getStageEnemies(stageEnemies);
+            if (se == null || se.size() != ENEMIES_FOR_EACH_LIST) {
                 fail();
             }
         }
