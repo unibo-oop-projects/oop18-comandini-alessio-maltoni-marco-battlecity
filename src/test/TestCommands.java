@@ -7,7 +7,6 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import model.MovementImpl;
 import model.PositionImpl;
 import model.command.Command;
 import model.command.MoveDownCommand;
@@ -22,7 +21,7 @@ class TestCommands {
 
     @Test
     void testAllCovement() {
-        final Tank tank = new TankImpl(Sprite.PLAYER_TANK_YELLOW, new PositionImpl(), new MovementImpl());
+        final Tank tank = new TankImpl(Sprite.PLAYER_TANK_YELLOW);
 
         final List<Command> commands = new ArrayList<Command>();
 
@@ -41,7 +40,7 @@ class TestCommands {
 
     @Test
     void testUp() {
-        final Tank tank = new TankImpl(Sprite.PLAYER_TANK_YELLOW, new PositionImpl(), new MovementImpl());
+        final Tank tank = new TankImpl(Sprite.PLAYER_TANK_YELLOW);
         final List<Command> commands = new ArrayList<Command>();
         assertEquals(new PositionImpl(), tank.getActualPosition());
         commands.add(new MoveUpCommand());
