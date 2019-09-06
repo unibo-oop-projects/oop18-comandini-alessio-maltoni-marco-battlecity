@@ -140,7 +140,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
             if (event.getCode() == KeyCode.ENTER) {
                 controller.stopGame();
                 controller.setGameMode(GameMode.INDEFINITE);
-                controller.setGameScene(GameScene.GAME_OVER);
+                controller.setGameScene(GameScene.POINTS_RECAP);
             }
         });
     }

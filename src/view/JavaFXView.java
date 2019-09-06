@@ -13,6 +13,7 @@ import javafx.stage.WindowEvent;
 import view.gamegui.GameGuiScene;
 import view.gameover.GameOverScene;
 import view.mainmenu.MainMenuScene;
+import view.pointsrecap.PointsRecapScene;
 import view.transitions.Transition1PScene;
 import view.transitions.Transition2PScene;
 import view.transitions.TransitionConstructionScene;
@@ -83,6 +84,9 @@ public final class JavaFXView implements View {
         case GAME_GUI:
             currentScene = new GameGuiScene(controller);
             break;
+        case GAME_OVER:
+            currentScene = new GameOverScene(controller);
+            break;
         case MAIN_MENU_NEW:
             currentScene = new MainMenuScene(controller, true, 0);
             break;
@@ -95,6 +99,9 @@ public final class JavaFXView implements View {
         case MAIN_MENU_OLD3:
             currentScene = new MainMenuScene(controller, false, 2);
             break;
+        case POINTS_RECAP:
+            currentScene = new PointsRecapScene(controller);
+            break;
         case TRANSITION_STAGE_1P:
             currentScene = new Transition1PScene(controller);
             break;
@@ -103,9 +110,6 @@ public final class JavaFXView implements View {
             break;
         case TRANSITION_CONSTRUCTION:
             currentScene = new TransitionConstructionScene(controller);
-            break;
-        case GAME_OVER:
-            currentScene = new GameOverScene(controller);
             break;
         default:
             break;
