@@ -83,7 +83,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     @Override
     public void updateGame(final int elapsed) {
         logger.log(Level.INFO, "..update game: elapsed " + elapsed);
-        if (this.session.isLevelFinished()) {
+        /*if (this.session.isLevelFinished()) {
             // TODO notifica alla view del livello cambiato
             if (this.session.hasOtherLevel()) {
                 this.session.nextLevelSetup();
@@ -91,7 +91,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
             this.world.updateState();
             this.session.populateOfEnemy();
             this.session.updateAI();
-        }
+        }*/
     }
 
     @Override
