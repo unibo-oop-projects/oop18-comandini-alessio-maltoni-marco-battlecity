@@ -27,7 +27,7 @@ public final class JavaFXView implements View {
      * Window dimensions. WIDTH = HEIGHT.
      * All the game dimensions depends on this value.
      */
-    public static final double STAGE_DIMESNION = 700.0;
+    public static final double STAGE_DIMESNION = 600.0;
 
     // Stage Magic Numbers
     private static final double STAGE_WIDTH = STAGE_DIMESNION * 1.07;
