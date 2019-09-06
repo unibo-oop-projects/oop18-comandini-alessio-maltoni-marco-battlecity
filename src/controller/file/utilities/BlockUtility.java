@@ -54,15 +54,15 @@ public final class BlockUtility {
             while ((line = br.readLine()) != null) {
                 for (int i = 0; i < line.length(); i++) {
                     if (line.charAt(i) == '#') {
-                        blockList.add(new BlockImpl(Sprite.BLOCK_BRICK, new PositionImpl(i, nLine), new MovementImpl(), Type.WALL));
+                        blockList.add(new BlockImpl(Sprite.BLOCK_BRICK, new PositionImpl(i, nLine), Type.WALL));
                     } else if (line.charAt(i) == '@') {
-                        blockList.add(new BlockImpl(Sprite.BLOCK_STEEL, new PositionImpl(i, nLine), new MovementImpl(), Type.IRON));
+                        blockList.add(new BlockImpl(Sprite.BLOCK_STEEL, new PositionImpl(i, nLine), Type.IRON));
                     } else if (line.charAt(i) == '%') {
-                        blockList.add(new BlockImpl(Sprite.BLOCK_TREE, new PositionImpl(i, nLine), new MovementImpl(), Type.GRASS));
+                        blockList.add(new BlockImpl(Sprite.BLOCK_TREE, new PositionImpl(i, nLine), Type.GRASS));
                     } else if (line.charAt(i) == '~') {
-                        blockList.add(new BlockImpl(Sprite.BLOCK_WATER, new PositionImpl(i, nLine), new MovementImpl(), Type.WATER));
+                        blockList.add(new BlockImpl(Sprite.BLOCK_WATER, new PositionImpl(i, nLine), Type.WATER));
                     } else if (line.charAt(i) == '-') {
-                        blockList.add(new BlockImpl(Sprite.BLOCK_ICE, new PositionImpl(i, nLine), new MovementImpl(), Type.ICE));
+                        blockList.add(new BlockImpl(Sprite.BLOCK_ICE, new PositionImpl(i, nLine), Type.ICE));
                     }
                 }
                 nLine++;
