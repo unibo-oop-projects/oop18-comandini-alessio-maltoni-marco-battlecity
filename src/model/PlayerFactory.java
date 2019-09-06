@@ -1,13 +1,9 @@
-package core;
+package model;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import enums.Sprite;
-import model.Position;
-import model.PositionImpl;
-import model.Player;
-import model.PlayerImpl;
 import model.command.Command;
 import model.entities.Tank;
 import model.entities.TankImpl;
@@ -26,7 +22,7 @@ public final class PlayerFactory {
 
     /**
      * 
-     * @param playersCommands a list of queue of comands input for the player.
+     * @param playersCommands a list of queue of commands input for the player.
      * @return the list of the implemented players.
      */
     public static List<Player> generate(final List<Queue<Command>> playersCommands) {

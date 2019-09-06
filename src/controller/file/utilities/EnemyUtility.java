@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 import enums.StageEnemies;
-import model.Enemy;
+import model.enemy.Enemy;
 
 /**
  * Utility for the enemies.

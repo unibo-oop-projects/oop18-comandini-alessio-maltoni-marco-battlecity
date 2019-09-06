@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Queue;
 
 import enums.Stage;
-import model.Enemy;
+import model.enemy.Enemy;
 import model.entities.Block;
 
 /**
@@ -39,7 +39,7 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public Stage getStageNumber() {
+    public Stage getStage() {
         return stage;
     }
 

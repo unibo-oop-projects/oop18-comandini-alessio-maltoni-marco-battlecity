@@ -1,35 +1,38 @@
 package core;
 
 /**
- * Interface for the game loop, the engine of the game.
+ * Class that control all the game mechanism. This method setup the game for the
+ * current level, the current mode and the current players.
  */
 public interface GameLoop {
 
     /**
-     * This method setup the game for the current level,
-     * the current mode and the current players.
+     * Initialize all the parts of the game.
      */
     void setup();
 
     /**
-     * This method starts the game after the setup.
+     * Loop where logic of the game are selected. Call this method starts the game
+     * after the setup.
      */
     void mainLoop();
 
     /**
-     * This method process the input from the Keyboard.
+     * input of the Players and AI.
      */
     void processInput();
 
     /**
      * This method update the game state.
      * 
-     * @param elapsed time elapsed for respect the frame rate.
+     * @param elapsed time elapsed for respect the frame rate.update the current
+     *                state of all game entities in the world.
+     * 
      */
     void updateGame(int elapsed);
 
     /**
-     * This method render the view for each frame.
+     * Render the entities from the world.
      */
     void render();
 

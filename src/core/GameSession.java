@@ -4,12 +4,16 @@ import java.util.List;
 import java.util.Queue;
 import java.util.stream.Collectors;
 
-import model.Enemy;
 import model.Player;
+import model.PlayerFactory;
 import model.World;
 import model.command.Command;
+import model.enemy.AiMAnagerImpl;
+import model.enemy.DummyCommmandGenerator;
+import model.enemy.EnemyFactory;
+import model.enemy.AiManager;
 import model.entities.Tank;
-import model.entities.TankImpl;
+import model.entities.tankcomponents.InputComponent;
 
 /**
  * Game session manage current session of game, his player, levels.
@@ -21,6 +25,7 @@ public class GameSession {
     private final Queue<Level> levels;
     private final List<Player> players;
     private Level currentLevel;
+    private final AiManager aiManager;
 
     /**
      * 
@@ -33,6 +38,7 @@ public class GameSession {
         this.world = world;
         this.levels = levels;
         this.players = PlayerFactory.generate(playersCommands);
+        this.aiManager = new AiMAnagerImpl();
     }
 
     /**
@@ -43,6 +49,7 @@ public class GameSession {
             currentLevel = levels.poll();
             this.players.stream().forEach(p -> p.initializeTankPosition()); // Initialize tank Player position
             this.world.setup(players.stream().map(Player::getTank).collect(Collectors.toList()), currentLevel.getMap());
+            this.aiManager.resetAll();
         }
     }
 
@@ -61,16 +68,27 @@ public class GameSession {
      */
     public final boolean isLevelFinished() {
         return this.currentLevel.getEnemy().isEmpty() || this.world.getEnemy().isEmpty();
-//                && world.getWorldEntity().stream().filter(e -> e instanceof TankImpl).count() <= this.players.stream()
-//                        .filter(p -> p.getLife() < 0).count(); // Se il mondo contiene altri tank oltre a quelli dei player
-
     }
 
+    /**
+     * Method that populate the world of enemy if the current level have other enemy
+     * and tank in the world aren't so much.
+     */
     public final void populateOfEnemy() {
         if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK || !this.currentLevel.getEnemy().isEmpty()) {
-            this.world.addEnemy(EnemyFactory.getEnemy(currentLevel.getEnemy().poll()));
+            final Tank temp = EnemyFactory.getEnemy(currentLevel.getEnemy().poll());
+            temp.attach(
+                    new InputComponent(aiManager.getNewEnemyAI(new DummyCommmandGenerator()).getCommandQueue(), temp));
+            // TODO set default spawn position for every new tank.
+            this.world.addEnemy(temp);
         }
     }
 
- 
+    /**
+     * A method that update the current state of the game Artificial Intelligences.
+     */
+    public final void updateAI() {
+        this.aiManager.generateAiCommands();
+    }
+
 }

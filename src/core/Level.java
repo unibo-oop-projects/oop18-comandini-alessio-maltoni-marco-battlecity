@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Queue;
 
 import enums.Stage;
-import model.Enemy;
+import model.enemy.Enemy;
 import model.entities.Block;
 
 /**
@@ -28,6 +28,6 @@ public interface Level {
      * Method that return the stage which the level is referred.
      * @return the stage which the level is referred
      */
-    Stage getStageNumber();
+    Stage getStage();
 
 }

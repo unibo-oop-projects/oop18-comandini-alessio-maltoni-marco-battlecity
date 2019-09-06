@@ -10,7 +10,7 @@ import enums.StageEnemies;
 import enums.StageMap;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
-import model.Enemy;
+import model.enemy.Enemy;
 import model.entities.Block;
 
 /**
