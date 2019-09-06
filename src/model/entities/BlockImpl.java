@@ -2,14 +2,15 @@ package model.entities;
 
 import enums.Sprite;
 import model.Movement;
+import model.MovementImpl;
 import model.Position;
 
 public class BlockImpl extends AbstractGameEntity implements Block {
 
     private final Type type;
 
-    public BlockImpl(Sprite sprite, Position position, Movement movement, Type type) {
-        super(sprite, position, movement);
+    public BlockImpl(Sprite sprite, Position position, Type type) {
+        super(sprite, position, new MovementImpl());
         this.type = type;
 
     }

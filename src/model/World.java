@@ -37,12 +37,12 @@ public class World {
 
     /**
      * 
-     * @param list        a list of blocks that define the map in the world
+     * @param map        a list of blocks that define the map in the world
      * @param playersTank a list of tank controlled by the players
      */
-    public void setup(final List<Tank> playersTank, final List<Block> list) {
+    public void setup(final List<Tank> playersTank, final List<Block> map) {
         this.playersTank = playersTank;
-        this.blocks = list;
+        this.blocks = map;
     }
 
     /**
