@@ -32,10 +32,12 @@ public enum SceneImage {
     /**
      * The image of the main player tank. It is yellow and UP-directed.
      */
-    PLAYER_ICON("player_icon.png");
+    PLAYER_ICON("player_icon.png"),
+    /**
+     * The image of the white bar for total.
+     */
+    WHITE_BAR("white_bar.png");
 
-    // The name which the image is stored on the disk with extension.
-    private String sceneImageName;
     // The path of the image on disk.
     private String path;
     // The directory which the image is stored.
@@ -48,8 +50,7 @@ public enum SceneImage {
      *                  extension.
      */
     SceneImage(final String sceneImageName) {
-        this.sceneImageName = sceneImageName;
-        path = "/" + DIR + "/" + this.sceneImageName;
+        path = "/" + DIR + "/" + sceneImageName;
     }
 
     /**

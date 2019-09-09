@@ -17,14 +17,14 @@ public final class PointsRecapScene extends Scene implements GameSceneInterface 
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
 
     // The controller of the game
-    private Controller controller;
+    private final Controller controller;
 
     /**
      * Constructor of the scene.
      * @param controller controller of the game.
      */
     public PointsRecapScene(final Controller controller) {
-        super(new PointsRecapPanel(), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new PointsRecapPanel(controller), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
         init();
     }

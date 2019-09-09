@@ -17,10 +17,10 @@ public final class ControllerImpl implements Controller {
 
     private int level;
     private GameMode mode;
-    private Stage myStage;
+    private final Stage myStage;
     private View view;
     private Thread gameThread;
-    private boolean isGameRunning;
+    private boolean gameRunning;
 
     /**
      * Constructor method for the Controller.
@@ -48,7 +48,7 @@ public final class ControllerImpl implements Controller {
         view = new JavaFXView(myStage, this);
         mode = GameMode.INDEFINITE;
         gameThread = null;
-        isGameRunning = false;
+        gameRunning = false;
         level = 1;
         view.initWindow();
         this.setGameScene(GameScene.POINTS_RECAP);
@@ -72,8 +72,8 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void startGame() {
-        isGameRunning = true;
-        GameLoop engine = new GameLoopImpl(this);
+        gameRunning = true;
+        final GameLoop engine = new GameLoopImpl(this);
         engine.setup();
         gameThread = new Thread((GameLoopImpl) engine);
         gameThread.setName("GameLoop Thread");
@@ -87,12 +87,12 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void stopGame() {
-        isGameRunning = false;
+        gameRunning = false;
     }
 
     @Override
     public boolean isGameRunning() {
-        return isGameRunning;
+        return gameRunning;
     }
 
 }

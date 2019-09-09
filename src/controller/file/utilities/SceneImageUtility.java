@@ -37,7 +37,7 @@ public final class SceneImageUtility {
      */
     public Image getSceneImage(final SceneImage sceneImageEnum) {
         Image sceneImage = null;
-        String path = sceneImageEnum.getPath();
+        final String path = sceneImageEnum.getPath();
         // Try to load the image from file.
         try {
             sceneImage = new Image(getClass().getResourceAsStream(path));

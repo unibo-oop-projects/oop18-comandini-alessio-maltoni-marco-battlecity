@@ -25,10 +25,8 @@ public final class GameOverPanel extends VBox {
     private static final double GAME_OVER_IMAGE_WIDTH = JavaFXView.STAGE_DIMESNION / 1.8;
     private static final double GAME_OVER_IMAGE_HEIGHT = JavaFXView.STAGE_DIMESNION / 3.0;
 
-    // The ImageView for the "Game Over" image.
-    private ImageView iv;
     // The file controller.
-    private FileController fc;
+    private final FileController fc;
 
     /**
      * Constructor method.
@@ -53,13 +51,13 @@ public final class GameOverPanel extends VBox {
      * Method that set the background of the Game Over Scene.
      */
     private void createBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         setBackground(background);
     }
 
     private void setImage() {
-        iv = new ImageView(fc.getSceneImage(SceneImage.GAME_OVER));
+        final ImageView iv = new ImageView(fc.getSceneImage(SceneImage.GAME_OVER));
         iv.setFitWidth(GAME_OVER_IMAGE_WIDTH);
         iv.setFitHeight(GAME_OVER_IMAGE_HEIGHT);
         // Add image and text.

@@ -37,16 +37,16 @@ public final class JavaFXView implements View {
     private static final String TITLE = "Battle City";
 
     // The main stage.
-    private Stage myStage;
+    private final Stage myStage;
 
     // The current scene.
     private GameSceneInterface currentScene;
 
     // The controller of the game.
-    private Controller controller;
+    private final Controller controller;
 
     // The file controller.
-    private FileController fc;
+    private final FileController fc;
 
     /**
      * The constructor method of the view.

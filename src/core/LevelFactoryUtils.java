@@ -12,12 +12,12 @@ import enums.StageMap;
 /**
  * A factory that creates the game levels.
  */
-public final class LevelFactory {
+public final class LevelFactoryUtils {
 
     /*
      * Private constructor.
      */
-    private LevelFactory() {
+    private LevelFactoryUtils() {
     }
 
     /**
@@ -29,7 +29,6 @@ public final class LevelFactory {
     public static Level getLevel(final Stage stage) {
         final FileController fc = new FileControllerImpl();
         Level level = null;
-
         switch (stage) {
         case LEVEL_01:
             level = new LevelImpl(Stage.LEVEL_01, fc.getStageMap(StageMap.BLOCKS_LEVEL_01),
@@ -174,7 +173,6 @@ public final class LevelFactory {
         default:
             break;
         }
-
         return level;
     }
 
@@ -184,9 +182,9 @@ public final class LevelFactory {
      * @return all the 35 levels in a queue.
      */
     public static Queue<Level> getAllLevels() {
-        Queue<Level> levels = new LinkedList<Level>();
-        for (Stage stage : Stage.values()) {
-            levels.add(LevelFactory.getLevel(stage));
+        final Queue<Level> levels = new LinkedList<Level>();
+        for (final Stage stage : Stage.values()) {
+            levels.add(LevelFactoryUtils.getLevel(stage));
         }
         return levels;
     }

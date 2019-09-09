@@ -47,11 +47,12 @@ public final class BlockUtility {
      */
     public List<Block> getBlockList(final StageMap stageMapEnum) {
         List<Block> blockList = new ArrayList<Block>();
-        String path = stageMapEnum.getPath();
+        final String path = stageMapEnum.getPath();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(path)))) {
             String line = null;
             int nLine = 0;
-            while ((line = br.readLine()) != null) {
+            line = br.readLine();
+            while (line != null) {
                 for (int i = 0; i < line.length(); i++) {
                     if (line.charAt(i) == '#') {
                         blockList.add(new BlockImpl(Sprite.BLOCK_BRICK, new PositionImpl(i, nLine), new MovementImpl(), Type.WALL));
@@ -66,6 +67,7 @@ public final class BlockUtility {
                     }
                 }
                 nLine++;
+                line = br.readLine();
             }
         } catch (final IOException ex) {
             blockList = null;

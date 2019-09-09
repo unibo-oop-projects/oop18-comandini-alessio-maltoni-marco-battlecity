@@ -5,15 +5,12 @@ import java.util.List;
 import controller.Controller;
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
-import core.LevelFactory;
-import enums.Sprite;
+import core.LevelFactoryUtils;
 import enums.Stage;
-import enums.StageMap;
 import javafx.geometry.Insets;
 import javafx.scene.SubScene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
@@ -36,15 +33,13 @@ public final class GameSubScene extends SubScene {
     private static final double BLOCK_HEIGHT = SCENE_HEIGHT / 26;
 
     // The controller of the game.
-    private Controller controller;
+    private final Controller controller;
     // The file controller.
-    private FileController fc;
-    // The canvas of the scene.
-    private Canvas myCanvas;
+    private final FileController fc;
     // The root of the scene;
-    private StackPane root;
+    private final StackPane root;
     // The context of the canvas;
-    private GraphicsContext gc;
+    private final GraphicsContext gc;
     // The blocks list;
     private List<Block> blocks;
 
@@ -58,8 +53,8 @@ public final class GameSubScene extends SubScene {
         this.controller = controller;
         this.fc = new FileControllerImpl();
         this.root = (StackPane) getRoot();
-        this.myCanvas = new Canvas(SCENE_WIDTH, SCENE_HEIGHT);
-        this.root.getChildren().add(this.myCanvas);
+        final Canvas myCanvas = new Canvas(SCENE_WIDTH, SCENE_HEIGHT);
+        this.root.getChildren().add(myCanvas);
         gc = myCanvas.getGraphicsContext2D();
         init();
     }
@@ -69,7 +64,7 @@ public final class GameSubScene extends SubScene {
      */
     private void init() {
         setFill(Color.BLACK);
-        blocks = LevelFactory.getLevel(Stage.LEVEL_01).getMap();
+        blocks = LevelFactoryUtils.getLevel(Stage.LEVEL_01).getMap();
         setRootBackground();
     }
 
@@ -77,8 +72,8 @@ public final class GameSubScene extends SubScene {
      * This method set the root background.
      */
     private void setRootBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         root.setBackground(background);
     }
 

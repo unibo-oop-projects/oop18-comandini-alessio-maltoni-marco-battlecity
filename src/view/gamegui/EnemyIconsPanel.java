@@ -25,7 +25,7 @@ public final class EnemyIconsPanel extends GridPane {
     private static final double PANEL_V_GAP = 1.0;
 
     // The file controller.
-    private FileController fc;
+    private final FileController fc;
 
     /**
      * Constructor method.
@@ -48,8 +48,8 @@ public final class EnemyIconsPanel extends GridPane {
      * This method set the background.
      */
     private void createBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         setBackground(background);
     }
 
@@ -66,7 +66,7 @@ public final class EnemyIconsPanel extends GridPane {
         for (int i = 0; i < raws; i++) {
             for (int j = 0; j < columns; j++) {
                 if (missingElements > 0) {
-                    ImageView iv = new ImageView(fc.getSceneImage(SceneImage.ENEMY_ICON));
+                    final ImageView iv = new ImageView(fc.getSceneImage(SceneImage.ENEMY_ICON));
                     iv.setFitWidth(IMAGE_WIDTH);
                     iv.setFitHeight(IMAGE_HEIGHT);
                     add(iv, j, i);

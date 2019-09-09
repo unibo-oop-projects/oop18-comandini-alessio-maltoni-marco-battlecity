@@ -146,8 +146,6 @@ public enum StageEnemies {
      */
     ENEMIES_LEVEL_35("enemies_level_35.txt");
 
-    // The name which the file is stored on the disk with extension.
-    private String fileName;
     // The path of the image on disk.
     private String path;
     // The directory which the image is stored.
@@ -160,8 +158,7 @@ public enum StageEnemies {
      *                  extension.
      */
     StageEnemies(final String fileName) {
-        this.fileName = fileName;
-        path = "/" + DIR + "/" + this.fileName;
+        path = "/" + DIR + "/" + fileName;
     }
 
     /**

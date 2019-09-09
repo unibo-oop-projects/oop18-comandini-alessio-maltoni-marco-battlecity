@@ -3,7 +3,6 @@ package view.gamegui;
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
-import javafx.animation.TranslateTransition;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -12,11 +11,9 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
-import javafx.util.Duration;
 import view.GameSceneInterface;
 import view.JavaFXView;
 import view.gamegui.subscene.GameSubScene;
-import view.mainmenu.MainMenuPanel;
 
 /**
  * Class for the game GUI. Here the user see the game on monitor.
@@ -26,7 +23,6 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
-    private static final double ANIMATION_DURATION_SECONDS = 1.0;
     private static final double SUB_SCENE_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 12.8;
     private static final double SUB_SCENE_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 12.8;
     private static final double ENEMY_ICONS_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
@@ -42,19 +38,19 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     private static final int P2_LIVES = 2;
 
     // The controller of the game.
-    private Controller controller;
+    private final Controller controller;
     // The root of the scene.
-    private AnchorPane root;
+    private final AnchorPane root;
     // The sub-scene of the game.
-    private GameSubScene gameSubScene;
+    private final GameSubScene gameSubScene;
     // The icons of the enemy to be spawned.
-    private EnemyIconsPanel enemyIcons;
+    private final EnemyIconsPanel enemyIcons;
     // The Life Panel for player 1.
-    private LifePanel lifePanel1;
+    private final LifePanel lifePanel1;
     // The Life Panel for player 2.
     private LifePanel lifePanel2;
     // The Stage Panel.
-    private StagePanel stagePanel;
+    private final StagePanel stagePanel;
 
     /**
      * The constructor of the scene.
@@ -116,8 +112,8 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
      * This method set the root background.
      */
     private void setRootBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         root.setBackground(background);
     }
 

@@ -1,5 +1,7 @@
 package view.transitions;
 
+import java.util.Arrays;
+
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
 import enums.GameFont;
@@ -25,9 +27,9 @@ public final class TransitionPanel extends VBox {
     private static final double TRANSITION_PREF_HEIGHT = JavaFXView.STAGE_DIMESNION;
 
     // Contains the text to display.
-    private String[] text;
+    private final String[] text;
     // The file controller.
-    private FileController fc;
+    private final FileController fc;
 
     /**
      * Constructor method.
@@ -35,7 +37,7 @@ public final class TransitionPanel extends VBox {
      * @param strings the text to display at the center of the Scene.
      */
     public TransitionPanel(final String... strings) {
-        text = strings;
+        text = Arrays.copyOf(strings, strings.length);
         fc = new FileControllerImpl();
         init();
     }
@@ -55,8 +57,8 @@ public final class TransitionPanel extends VBox {
      * Method that set the background of the Menu Transition.
      */
     private void createBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         setBackground(background);
     }
 
@@ -66,7 +68,7 @@ public final class TransitionPanel extends VBox {
      */
     private void setText() {
         for (final String s : text) {
-            Text text = new Text(s);
+            final Text text = new Text(s);
             text.setFill(Color.BLACK);
             text.setFont(fc.getFont(GameFont.PRESS_START));
             text.setStyle("-fx-font-weight: bold; -fx-font-size: "

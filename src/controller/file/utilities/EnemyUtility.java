@@ -42,10 +42,11 @@ public final class EnemyUtility {
      */
     public Queue<Enemy> getEnemyList(final StageEnemies stageEnemiesEnum) {
         Queue<Enemy> enemyList = new LinkedList<Enemy>();
-        String path = stageEnemiesEnum.getPath();
+        final String path = stageEnemiesEnum.getPath();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(path)))) {
             String line = null;
-            while ((line = br.readLine()) != null) {
+            line = br.readLine();
+            while (line != null) {
                 for (int i = 0; i < line.length(); i++) {
                     if (line.charAt(i) == 'A') {
                         enemyList.add(Enemy.ARMORED);
@@ -57,6 +58,7 @@ public final class EnemyUtility {
                         enemyList.add(Enemy.POWER);
                     }
                 }
+                line = br.readLine();
             }
         } catch (final IOException ex) {
             enemyList = null;
