@@ -23,10 +23,11 @@ import model.enemy.Enemy;
 import model.entities.Block;
 
 /**
- * Class for test on the files.
+ * Class for test on the loading files.
  */
 class FilesTest {
 
+    // Magic Numbers.
     private static final int ENEMIES_FOR_EACH_LIST = 20;
 
     @Test

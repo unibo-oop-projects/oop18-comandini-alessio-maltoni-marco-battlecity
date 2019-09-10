@@ -26,13 +26,13 @@ import view.JavaFXView;
  */
 public class PointsRecapPanel extends BorderPane {
 
-    // Magic Numbers.
+    // Generic Magic Numbers.
     private static final double PANEL_PREF_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double PANEL_PREF_HEIGHT = JavaFXView.STAGE_DIMESNION;
-    private static final String POINTS = "PTS";
-    private static final int DURATION_ANIMATIONS_MS = 100;
     private static final double BAR_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 2.85;
     private static final double BAR_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.38;
+    private static final int DURATION_ANIMATIONS_MS = 100;
+    private static final String POINTS = "PTS";
 
     // Top Magic Numbers.
     private static final double TOP_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -68,30 +68,25 @@ public class PointsRecapPanel extends BorderPane {
 
     // Magic Numbers for tries.
     private static final int HI_SCORE = 20000;
-
     private static final int DELTA_NORMAL_TANK = 100;
     private static final int DELTA_FAST_TANK = 200;
     private static final int DELTA_POWER_TANK = 300;
     private static final int DELTA_ARMOR_TANK = 400;
-
     private static final int DESTROYED_NORMAL_TANK_P1 = 10;
     private static final int DESTROYED_FAST_TANK_P1 = 4;
     private static final int DESTROYED_POWER_TANK_P1 = 5;
     private static final int DESTROYED_ARMOR_TANK_P1 = 6;
     private static final int DESTROYED_TOTAL_P1 = DESTROYED_NORMAL_TANK_P1 + DESTROYED_FAST_TANK_P1 + DESTROYED_POWER_TANK_P1 + DESTROYED_ARMOR_TANK_P1;
-
     private static final int DESTROYED_NORMAL_TANK_P2 = 5;
     private static final int DESTROYED_FAST_TANK_P2 = 10;
     private static final int DESTROYED_POWER_TANK_P2 = 5;
     private static final int DESTROYED_ARMOR_TANK_P2 = 3;
     private static final int DESTROYED_TOTAL_P2 = DESTROYED_NORMAL_TANK_P2 + DESTROYED_FAST_TANK_P2 + DESTROYED_POWER_TANK_P2 + DESTROYED_ARMOR_TANK_P2;
-
     private static final int POINTS_NORMAL_P1 = DESTROYED_NORMAL_TANK_P1 * DELTA_NORMAL_TANK;
     private static final int POINTS_FAST_P1 = DESTROYED_FAST_TANK_P1 * DELTA_FAST_TANK;
     private static final int POINTS_POWER_P1 = DESTROYED_POWER_TANK_P1 * DELTA_POWER_TANK;
     private static final int POINTS_ARMOR_P1 = DESTROYED_ARMOR_TANK_P1 * DELTA_ARMOR_TANK;
     private static final int TOTAL_POINTS_P1 = POINTS_NORMAL_P1 + POINTS_FAST_P1 + POINTS_POWER_P1 + POINTS_ARMOR_P1;
-
     private static final int POINTS_NORMAL_P2 = DESTROYED_NORMAL_TANK_P2 * DELTA_NORMAL_TANK;
     private static final int POINTS_FAST_P2 = DESTROYED_FAST_TANK_P2 * DELTA_FAST_TANK;
     private static final int POINTS_POWER_P2 = DESTROYED_POWER_TANK_P2 * DELTA_POWER_TANK;
@@ -100,8 +95,9 @@ public class PointsRecapPanel extends BorderPane {
 
     // The controller of the game.
     private final Controller controller;
-
+    // Boolean for the animation.
     private boolean animationCompleted;
+    // Number of players.
     private int nPlayer;
 
     // All the points.
@@ -139,7 +135,6 @@ public class PointsRecapPanel extends BorderPane {
     private final Text textDestroyedPowerP1;
     private final Text textDestroyedArmorP1;
     private final Text textTotalP1;
-
     private final Text textPointsNormalP2;
     private final Text textPointsFastP2;
     private final Text textPointsPowerP2;
@@ -160,7 +155,6 @@ public class PointsRecapPanel extends BorderPane {
     private int counterTanks3P1;
     private int counterTanks4P1;
     private int counterTotalP1;
-
     private int counterPoints1P2;
     private int counterPoints2P2;
     private int counterPoints3P2;
@@ -181,7 +175,6 @@ public class PointsRecapPanel extends BorderPane {
     private Timeline animationTankDestroyed3P1;
     private Timeline animationTankDestroyed4P1;
     private Timeline animationTotalP1;
-
     private Timeline animationPoints1P2;
     private Timeline animationPoints2P2;
     private Timeline animationPoints3P2;
@@ -226,7 +219,7 @@ public class PointsRecapPanel extends BorderPane {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the panel.
      */
     private void init() {
@@ -253,6 +246,9 @@ public class PointsRecapPanel extends BorderPane {
         setBackground(background);
     }
 
+    /*
+     * Method that sets the points for the scene recapitulation.
+     */
     private void setPoints() {
         this.hiScore = HI_SCORE;
         this.totalPointsP1 = TOTAL_POINTS_P1;
@@ -267,6 +263,9 @@ public class PointsRecapPanel extends BorderPane {
         this.pointsArmorP2 = POINTS_ARMOR_P2;
     }
 
+    /*
+     * Method that sets the number of tanks destroyed for the scene recapitulation.
+     */
     private void setTankDestroyed() {
         this.destroyedNormalTankP1 = DESTROYED_NORMAL_TANK_P1;
         this.destroyedFastTankP1 = DESTROYED_FAST_TANK_P1;
@@ -280,6 +279,9 @@ public class PointsRecapPanel extends BorderPane {
         this.destroyedTotalP2 = DESTROYED_TOTAL_P2;
     }
 
+    /*
+     * Method that creates the top of the scene.
+     */
     private void createTop() {
         final VBox topPane = new VBox(SPACING_TOP);
         topPane.setPrefWidth(TOP_WIDTH);
@@ -298,6 +300,10 @@ public class PointsRecapPanel extends BorderPane {
         setTop(topPane);
     }
 
+    /*
+     * Method that create the right of the scene.
+     * Displayed only when two players mode is active.
+     */
     private void createRight() {
         final VBox rightPane = new VBox(SPACING_RIGHT);
         rightPane.setPrefWidth(RIGHT_WIDTH);
@@ -332,6 +338,10 @@ public class PointsRecapPanel extends BorderPane {
         setRight(rightPane);
     }
 
+    /*
+     * Method that creates the bottom of the scene.
+     * Almost nothing is done.
+     */
     private void createBottom() {
         final VBox bottomPane = new VBox();
         bottomPane.setPrefWidth(BOTTOM_WIDTH);
@@ -340,6 +350,10 @@ public class PointsRecapPanel extends BorderPane {
         setBottom(bottomPane);
     }
 
+    /*
+     * Method that creates the left of the scene.
+     * This part is relative of the first player.
+     */
     private void createLeft() {
         final VBox leftPane = new VBox(SPACING_LEFT);
         leftPane.setPrefWidth(LEFT_WIDTH);
@@ -371,6 +385,10 @@ public class PointsRecapPanel extends BorderPane {
         setLeft(leftPane);
     }
 
+    /*
+     * Method that creates the center of the scene.
+     * This part displays the tank destroyed.
+     */
     private void createCenter() {
         final VBox centerPane = new VBox(SPACING_CENTER);
         centerPane.setPadding(new Insets(CENTER_INSET_TOP, CENTER_INSET_RIGHT, CENTER_INSET_BOTTOM, CENTER_INSET_LEFT));
@@ -420,6 +438,9 @@ public class PointsRecapPanel extends BorderPane {
         setCenter(centerPane);
     }
 
+    /*
+     * Method that place the white bar for the total.
+     */
     private void createBar() {
         final ImageView bar = PointsRecapUtils.getWhitebar();
         bar.setLayoutX(BAR_LAYOUT_X);
@@ -427,6 +448,9 @@ public class PointsRecapPanel extends BorderPane {
         this.getChildren().add(bar);
     }
 
+    /*
+     * Method that animates the points and the tanks destroyed counters.
+     */
     private void createAnimations() {
         /* ANIMATION FOR NORMAL TANK POINTS ON THE LEFT */
         animationPoints1P1 = new Timeline();
@@ -747,6 +771,9 @@ public class PointsRecapPanel extends BorderPane {
         }
     }
 
+    /*
+     * Method that start the animation of the counters.
+     */
     private void playAnimations() {
         animationPoints1P1.play();
         animationTankDestroyed1P1.play();
@@ -754,7 +781,7 @@ public class PointsRecapPanel extends BorderPane {
 
 
     /**
-     * Returns true if the points animation is completed.
+     * Method that returns true if the points animation is completed, false otherwise.
      * @return true if the points animation is completed, false otherwise.
      */
     public boolean isAnimationcompleted() {

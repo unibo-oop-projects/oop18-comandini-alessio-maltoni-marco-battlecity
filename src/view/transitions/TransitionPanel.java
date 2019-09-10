@@ -33,8 +33,7 @@ public final class TransitionPanel extends VBox {
 
     /**
      * Constructor method.
-     * 
-     * @param strings the text to display at the center of the Scene.
+     * @param strings the text to display at the center of the Scene. Line per line.
      */
     public TransitionPanel(final String... strings) {
         text = Arrays.copyOf(strings, strings.length);
@@ -42,7 +41,7 @@ public final class TransitionPanel extends VBox {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the Menu Transition with size, alignment, background
      * color and the text shown.
      */
@@ -53,7 +52,7 @@ public final class TransitionPanel extends VBox {
         setText();
     }
 
-    /**
+    /*
      * Method that set the background of the Menu Transition.
      */
     private void createBackground() {
@@ -62,7 +61,7 @@ public final class TransitionPanel extends VBox {
         setBackground(background);
     }
 
-    /**
+    /*
      * Method that set the text shown at the center of the menu transition. The text
      * is shown line by line.
      */

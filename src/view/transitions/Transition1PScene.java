@@ -7,7 +7,8 @@ import javafx.scene.input.KeyCode;
 import view.JavaFXView;
 
 /**
- * 
+ * Scene class for the transition between Main Menu and One Player Mode.
+ * The class extends JavaFX's class Scene.
  */
 public final class Transition1PScene extends Scene {
 
@@ -15,12 +16,11 @@ public final class Transition1PScene extends Scene {
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
 
-    // The controller of the game
+    // The controller of the game.
     private final Controller controller;
 
     /**
      * Constructor method.
-     * 
      * @param controller the controller of the game.
      */
     public Transition1PScene(final Controller controller) {
@@ -29,19 +29,19 @@ public final class Transition1PScene extends Scene {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the transition scene.
      */
     private void init() {
         setKeyPressed();
     }
 
-    /**
+    /*
      * Set the behavior of the menu when a key is pressed.
      */
     private void setKeyPressed() {
         setOnKeyPressed(event -> {
-            // Enter Key.
+            // Event for the Enter Key pressed.
             if (event.getCode() == KeyCode.ENTER) {
                 controller.setGameMode(GameMode.ONE_PLAYER);
                 controller.startGame();

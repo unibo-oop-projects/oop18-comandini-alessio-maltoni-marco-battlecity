@@ -19,19 +19,14 @@ public enum GameScene {
     MAIN_MENU_NEW,
     /**
      * The main menu with no animation, created only
-     * because 1P mode is not implemented yet.
-     */
-    MAIN_MENU_OLD1,
-    /**
-     * The main menu with no animation, created only
      * because 2P mode is not implemented yet.
      */
-    MAIN_MENU_OLD2,
+    MAIN_MENU_OLD_1,
     /**
      * The main menu with no animation, created only
      * because Construction mode is not implemented yet.
      */
-    MAIN_MENU_OLD3,
+    MAIN_MENU_OLD_2,
     /**
      * The scene that recapitulate the total points.
      */

@@ -8,6 +8,7 @@ import view.JavaFXView;
 
 /**
  * Scene that recapitulate the player's point.
+ * The class extends JavaFX's class Scene.
  */
 public final class PointsRecapScene extends Scene {
 
@@ -15,8 +16,9 @@ public final class PointsRecapScene extends Scene {
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
 
-    // The controller of the game
+    // The controller of the game.
     private final Controller controller;
+    // The root of the scene.
     private final PointsRecapPanel myRoot;
 
     /**
@@ -30,19 +32,20 @@ public final class PointsRecapScene extends Scene {
         init();
     }
 
-    /**
-     * Method that initialize the transition scene.
+    /*
+     * Method that initialize the points recapitulation scene.
      */
     private void init() {
         setKeyPressed();
     }
 
-    /**
+    /*
      * Set the behavior of the menu when a key is pressed.
+     * Active only when animation is over.
      */
     private void setKeyPressed() {
         setOnKeyPressed(event -> {
-            // Enter Key.
+            // Event for the Enter Key pressed.
             if (event.getCode() == KeyCode.ENTER && myRoot.isAnimationcompleted()) {
                 controller.setGameScene(GameScene.GAME_OVER);
             }

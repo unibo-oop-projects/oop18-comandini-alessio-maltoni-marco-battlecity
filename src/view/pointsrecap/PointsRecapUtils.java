@@ -17,14 +17,14 @@ public final class PointsRecapUtils {
 
     // Magic Numbers.
     private static final double FONT_SIZE = JavaFXView.STAGE_DIMESNION / 28.0;
-    private static final double LEFT_ARROW_ROTATE = 270.0;
-    private static final double RIGHT_ARROW_ROTATE = 90.0;
     private static final double ARROW_WIDTH = JavaFXView.STAGE_DIMESNION / 24.0;
     private static final double ARROW_HEIGHT = JavaFXView.STAGE_DIMESNION / 24.0;
     private static final double TANK_WIDTH = JavaFXView.STAGE_DIMESNION / 19.0;
     private static final double TANK_HEIGHT = JavaFXView.STAGE_DIMESNION / 19.0;
     private static final double BAR_WIDTH = JavaFXView.STAGE_DIMESNION / 2.8;
     private static final double BAR_HEIGHT = JavaFXView.STAGE_DIMESNION / 100.0;
+    private static final double LEFT_ARROW_ROTATE = 270.0;
+    private static final double RIGHT_ARROW_ROTATE = 90.0;
 
     // The file controller.
     private static final FileController FILE_CONTROLLER = new FileControllerImpl();
@@ -119,8 +119,8 @@ public final class PointsRecapUtils {
     }
 
     /**
-     * Method that returns the white bar for total.
-     * @return the white bar for total.
+     * Method that returns the white bar for the total.
+     * @return the white bar for the total.
      */
     public static ImageView getWhitebar() {
         final ImageView iv = new ImageView(FILE_CONTROLLER.getSceneImage(SceneImage.WHITE_BAR));
