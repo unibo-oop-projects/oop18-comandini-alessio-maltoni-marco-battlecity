@@ -1,11 +1,15 @@
 package controller;
 
+import java.util.List;
+import java.util.Queue;
+
 import controller.file.utilities.ResourceManager;
 import core.GameLoop;
 import core.GameLoopImpl;
 import enums.GameMode;
 import enums.GameScene;
 import javafx.stage.Stage;
+import model.command.Command;
 import view.JavaFXView;
 import view.View;
 
@@ -21,6 +25,7 @@ public final class ControllerImpl implements Controller {
     private View view;
     private Thread gameThread;
     private boolean gameRunning;
+    private List<Queue<Command>> commandList;
 
     /**
      * Constructor method for the Controller.
@@ -54,9 +59,10 @@ public final class ControllerImpl implements Controller {
         mode = GameMode.INDEFINITE;
         gameThread = null;
         gameRunning = false;
+        commandList = null;
         currentStage = enums.Stage.LEVEL_01;
         view.initWindow();
-        this.setGameScene(GameScene.MAIN_MENU_NEW);
+        this.setGameScene(GameScene.TRANSITION_STAGE_1P);
         view.showWindow();
     }
 
@@ -98,6 +104,26 @@ public final class ControllerImpl implements Controller {
     @Override
     public boolean isGameRunning() {
         return gameRunning;
+    }
+
+    @Override
+    public void setCommandList(final List<Queue<Command>> commandList) {
+        this.commandList = commandList;
+    }
+
+    @Override
+    public void notifyCommandPlayerOne(final Command command) {
+        if ((this.mode.equals(GameMode.ONE_PLAYER) || this.mode.equals(GameMode.TWO_PLAYER))
+                && (commandList.size() == 1 || commandList.size() == 2)) {
+            commandList.get(0).add(command);
+        }
+    }
+
+    @Override
+    public void notifyCommandPlayerTwo(final Command command) {
+        if (this.mode.equals(GameMode.TWO_PLAYER) && commandList.size() == 2) {
+            commandList.get(1).add(command);
+        }
     }
 
 }

@@ -1,8 +1,12 @@
 package controller;
 
+import java.util.List;
+import java.util.Queue;
+
 import enums.GameMode;
 import enums.GameScene;
 import enums.Stage;
+import model.command.Command;
 
 /**
  *  Interface for the controller of the game.
@@ -36,6 +40,20 @@ public interface Controller {
     void init();
 
     /**
+     * Method that notify a command to the first player.
+     * 
+     * @param command the command to notify.
+     */
+    void notifyCommandPlayerOne(Command command);
+
+    /**
+     * Method that notify a command to the second player.
+     * 
+     * @param command the command to notify.
+     */
+    void notifyCommandPlayerTwo(Command command);
+
+    /**
      * Setter method for the mode of the game.
      * 
      * @param mode the mode of the game to be set.
@@ -55,6 +73,13 @@ public interface Controller {
      * @param stage the level of the game to be set.
      */
     void setStage(Stage stage);
+
+    /**
+     * Setter method for the lists of commands of the game.
+     * 
+     * @param commandList the lists of commands.
+     */
+    void setCommandList(List<Queue<Command>> commandList);
 
     /**
      * Method that start the real game.

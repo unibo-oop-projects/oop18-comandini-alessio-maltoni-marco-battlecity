@@ -11,6 +11,11 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
+import model.command.FireCommand;
+import model.command.MoveDownCommand;
+import model.command.MoveLeftCommand;
+import model.command.MoveRightCommand;
+import model.command.MoveUpCommand;
 import view.GameSceneInterface;
 import view.JavaFXView;
 import view.gamegui.subscene.GameSubScene;
@@ -132,10 +137,60 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
      */
     private void setKeyPressed() {
         setOnKeyPressed(event -> {
+
+            /* COMMANDS FOR PLAYER ONE */
+            if (controller.getGameMode().equals(GameMode.ONE_PLAYER) || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+                // Up Arrow Key.
+                if (event.getCode() == KeyCode.UP) {
+                    controller.notifyCommandPlayerOne(new MoveUpCommand());
+                }
+                // Right Arrow Key.
+                if (event.getCode() == KeyCode.RIGHT) {
+                    controller.notifyCommandPlayerOne(new MoveRightCommand());
+                }
+                // Down Arrow Key.
+                if (event.getCode() == KeyCode.DOWN) {
+                    controller.notifyCommandPlayerOne(new MoveDownCommand());
+                }
+                // Left Arrow Key.
+                if (event.getCode() == KeyCode.LEFT) {
+                    controller.notifyCommandPlayerOne(new MoveLeftCommand());
+                }
+                // Space Bar Key.
+                if (event.getCode() == KeyCode.SPACE) {
+                    controller.notifyCommandPlayerOne(new FireCommand());
+                }
+            }
+
+            /* COMMANDS FOR PLAYER TWO */
+            if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+                // W Key.
+                if (event.getCode() == KeyCode.W) {
+                    controller.notifyCommandPlayerTwo(new MoveUpCommand());
+                }
+                // D Key.
+                if (event.getCode() == KeyCode.D) {
+                    controller.notifyCommandPlayerTwo(new MoveRightCommand());
+                }
+                // S Key.
+                if (event.getCode() == KeyCode.S) {
+                    controller.notifyCommandPlayerTwo(new MoveDownCommand());
+                }
+                // A Key.
+                if (event.getCode() == KeyCode.A) {
+                    controller.notifyCommandPlayerTwo(new MoveLeftCommand());
+                }
+                // F Key.
+                if (event.getCode() == KeyCode.F) {
+                    controller.notifyCommandPlayerTwo(new FireCommand());
+                }
+            }
+
+            /* OTHER COMMANDS */
+
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
                 controller.stopGame();
-                controller.setGameMode(GameMode.INDEFINITE);
                 controller.setGameScene(GameScene.POINTS_RECAP);
             }
         });
