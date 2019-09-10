@@ -21,8 +21,8 @@ public final class BattleCity extends Application {
 
     @Override
     public void start(final Stage primaryStage) throws Exception {
+        // Create and initialize the controller.
         final Controller controller;
-        // Initialize the controller
         controller = new ControllerImpl(primaryStage);
         controller.init();
     }

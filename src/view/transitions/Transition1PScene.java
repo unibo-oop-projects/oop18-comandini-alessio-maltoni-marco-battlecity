@@ -4,13 +4,12 @@ import controller.Controller;
 import enums.GameMode;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
-import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
  * 
  */
-public final class Transition1PScene extends Scene implements GameSceneInterface {
+public final class Transition1PScene extends Scene {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -48,10 +47,6 @@ public final class Transition1PScene extends Scene implements GameSceneInterface
                 controller.startGame();
             }
         });
-    }
-
-    @Override
-    public void render() {
     }
 
 }

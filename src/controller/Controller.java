@@ -40,6 +40,13 @@ public interface Controller {
     void init();
 
     /**
+     * Return true if the game is running, false otherwise.
+     * 
+     * @return true if the game is running, false otherwise.
+     */
+    boolean isGameRunning();
+
+    /**
      * Method that notify a command to the first player.
      * 
      * @param command the command to notify.
@@ -52,6 +59,18 @@ public interface Controller {
      * @param command the command to notify.
      */
     void notifyCommandPlayerTwo(Command command);
+
+    /**
+     * Render the current scene.
+     */
+    void renderScene();
+
+    /**
+     * Setter method for the lists of commands of the game.
+     * 
+     * @param commandList the lists of commands.
+     */
+    void setCommandList(List<Queue<Command>> commandList);
 
     /**
      * Setter method for the mode of the game.
@@ -75,13 +94,6 @@ public interface Controller {
     void setStage(Stage stage);
 
     /**
-     * Setter method for the lists of commands of the game.
-     * 
-     * @param commandList the lists of commands.
-     */
-    void setCommandList(List<Queue<Command>> commandList);
-
-    /**
      * Method that start the real game.
      */
     void startGame();
@@ -91,15 +103,4 @@ public interface Controller {
      */
     void stopGame();
 
-    /**
-     * Render the current scene.
-     */
-    void renderScene();
-
-    /**
-     * Return true if the game is running, false otherwise.
-     * 
-     * @return true if the game is running, false otherwise.
-     */
-    boolean isGameRunning();
 }

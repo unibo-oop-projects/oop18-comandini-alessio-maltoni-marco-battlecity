@@ -4,13 +4,12 @@ import controller.Controller;
 import enums.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
-import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
  * Scene that recapitulate the player's point.
  */
-public final class PointsRecapScene extends Scene implements GameSceneInterface {
+public final class PointsRecapScene extends Scene {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -48,11 +47,6 @@ public final class PointsRecapScene extends Scene implements GameSceneInterface 
                 controller.setGameScene(GameScene.GAME_OVER);
             }
         });
-    }
-
-    @Override
-    public void render() {
-
     }
 
 }
