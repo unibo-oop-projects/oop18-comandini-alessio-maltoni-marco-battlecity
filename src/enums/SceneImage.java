@@ -34,6 +34,10 @@ public enum SceneImage {
      */
     PLAYER_ICON("player_icon.png"),
     /**
+     * The image of the main player tank moved. It is yellow and UP-directed.
+     */
+    PLAYER_ICON_2("player_icon_2.png"),
+    /**
      * The image of the white bar for total.
      */
     WHITE_BAR("white_bar.png");

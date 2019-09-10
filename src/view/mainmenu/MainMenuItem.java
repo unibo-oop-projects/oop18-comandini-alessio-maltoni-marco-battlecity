@@ -4,11 +4,16 @@ import controller.file.FileController;
 import controller.file.FileControllerImpl;
 import enums.GameFont;
 import enums.SceneImage;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import javafx.util.Duration;
 import view.JavaFXView;
 
 /**
@@ -24,6 +29,7 @@ public final class MainMenuItem extends HBox {
     private static final double ITEM_IMAGE_WIDTH = JavaFXView.STAGE_DIMESNION / 23.0;
     private static final double ITEM_IMAGE_HEIGHT = JavaFXView.STAGE_DIMESNION / 23.0;
     private static final double ITEM_TEXT_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
+    private static final int DURATION_ANIMATIONS_MS = 70;
 
     // The ImageView for the tank image.
     private ImageView iv;
@@ -31,6 +37,9 @@ public final class MainMenuItem extends HBox {
     private final String string;
     // The file controller.
     private final FileController fc;
+    // Animation.
+    private Timeline movingTank;
+    private boolean flag;
 
     /**
      * Constructor of the Main Menu Item.
@@ -64,6 +73,25 @@ public final class MainMenuItem extends HBox {
 
         // Add image and text.
         getChildren().addAll(iv, text);
+        setAnimation();
+    }
+
+    private void setAnimation() {
+        movingTank = new Timeline();
+        movingTank.setCycleCount(Timeline.INDEFINITE);
+        movingTank.getKeyFrames().add(
+                new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                  new EventHandler<ActionEvent>() {
+                    public void handle(final ActionEvent event) {
+                        if (!flag) {
+                            iv.setImage(fc.getSceneImage(SceneImage.PLAYER_ICON_2));
+                            flag = true;
+                        } else {
+                            iv.setImage(fc.getSceneImage(SceneImage.PLAYER_ICON));
+                            flag = false;
+                        }
+                      }
+                }));
     }
 
     /**
@@ -73,6 +101,11 @@ public final class MainMenuItem extends HBox {
      *               active, False = not active.
      */
     public void setActive(final boolean active) {
+        if (active) {
+            movingTank.play();
+        } else {
+            movingTank.play();
+        }
         iv.setVisible(active);
     }
 
