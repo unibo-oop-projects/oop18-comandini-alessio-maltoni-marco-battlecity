@@ -8,15 +8,10 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -45,9 +40,13 @@ public class PointsRecapPanel extends BorderPane {
     private static final double SPACING_TOP = JavaFXView.STAGE_DIMESNION / 30.0;
     private static final double SPACING_HI_SCORE = JavaFXView.STAGE_DIMESNION / 25.0;
 
-    // Others.
+    // Right Magic Numbers.
     private static final double RIGHT_WIDTH = JavaFXView.STAGE_DIMESNION / 3.0;
     private static final double RIGHT_HEIGHT = JavaFXView.STAGE_DIMESNION - TOP_HEIGHT;
+    private static final double SPACING_RIGHT = JavaFXView.STAGE_DIMESNION / 20.0;
+    private static final double RIGHT_POINTS_SPACING = JavaFXView.STAGE_DIMESNION / 30.0;
+
+    // Bottom Magic Numbers.
     private static final double BOTTOM_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double BOTTOM_HEIGHT = JavaFXView.STAGE_DIMESNION / 10.0;
 
@@ -77,14 +76,14 @@ public class PointsRecapPanel extends BorderPane {
 
     private static final int DESTROYED_NORMAL_TANK_P1 = 10;
     private static final int DESTROYED_FAST_TANK_P1 = 4;
-    private static final int DESTROYED_POWER_TANK_P1 = 0;
+    private static final int DESTROYED_POWER_TANK_P1 = 5;
     private static final int DESTROYED_ARMOR_TANK_P1 = 6;
     private static final int DESTROYED_TOTAL_P1 = DESTROYED_NORMAL_TANK_P1 + DESTROYED_FAST_TANK_P1 + DESTROYED_POWER_TANK_P1 + DESTROYED_ARMOR_TANK_P1;
 
     private static final int DESTROYED_NORMAL_TANK_P2 = 5;
     private static final int DESTROYED_FAST_TANK_P2 = 10;
     private static final int DESTROYED_POWER_TANK_P2 = 5;
-    private static final int DESTROYED_ARMOR_TANK_P2 = 0;
+    private static final int DESTROYED_ARMOR_TANK_P2 = 3;
     private static final int DESTROYED_TOTAL_P2 = DESTROYED_NORMAL_TANK_P2 + DESTROYED_FAST_TANK_P2 + DESTROYED_POWER_TANK_P2 + DESTROYED_ARMOR_TANK_P2;
 
     private static final int POINTS_NORMAL_P1 = DESTROYED_NORMAL_TANK_P1 * DELTA_NORMAL_TANK;
@@ -277,8 +276,6 @@ public class PointsRecapPanel extends BorderPane {
         topPane.setPrefWidth(TOP_WIDTH);
         topPane.setPrefHeight(TOP_HEIGHT);
         topPane.setAlignment(Pos.CENTER);
-        topPane.setBorder(new Border(new BorderStroke(Color.WHITE, 
-                BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
 
         final Text hiScore = PointsRecapUtils.createText("HI-SCORE", Color.RED);
         final Text scoreNumber = PointsRecapUtils.createText(Integer.toString(this.hiScore), Color.ORANGE);
@@ -293,14 +290,36 @@ public class PointsRecapPanel extends BorderPane {
     }
 
     private void createRight() {
-        final VBox rightPane = new VBox();
+        final VBox rightPane = new VBox(SPACING_RIGHT);
         rightPane.setPrefWidth(RIGHT_WIDTH);
         rightPane.setPrefHeight(RIGHT_HEIGHT);
         rightPane.setAlignment(Pos.CENTER_RIGHT);
-        rightPane.setBorder(new Border(new BorderStroke(Color.WHITE, 
-                BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
-        final Label label = new Label("Ciao");
-        rightPane.getChildren().add(label);
+
+        if (controller.getGameMode().equals(GameMode.INDEFINITE)) {
+            final Text player = PointsRecapUtils.createText("II-PLAYER", Color.RED);
+            final Text score = PointsRecapUtils.createText(Integer.toString(this.totalPointsP2), Color.ORANGE);
+            final Text pts1 = PointsRecapUtils.createText(POINTS, Color.WHITE);
+            final Text pts2 = PointsRecapUtils.createText(POINTS, Color.WHITE);
+            final Text pts3 = PointsRecapUtils.createText(POINTS, Color.WHITE);
+            final Text pts4 = PointsRecapUtils.createText(POINTS, Color.WHITE);
+            final Text total = PointsRecapUtils.createText("TOTAL", Color.TRANSPARENT);
+
+            final HBox hbPoints1 = new HBox(RIGHT_POINTS_SPACING);
+            hbPoints1.setAlignment(Pos.CENTER_RIGHT);
+            hbPoints1.getChildren().addAll(textPointsNormalP2, pts1);
+            final HBox hbPoints2 = new HBox(RIGHT_POINTS_SPACING);
+            hbPoints2.setAlignment(Pos.CENTER_RIGHT);
+            hbPoints2.getChildren().addAll(textPointsFastP2, pts2);
+            final HBox hbPoints3 = new HBox(RIGHT_POINTS_SPACING);
+            hbPoints3.setAlignment(Pos.CENTER_RIGHT);
+            hbPoints3.getChildren().addAll(textPointsPowerP2, pts3);
+            final HBox hbPoints4 = new HBox(RIGHT_POINTS_SPACING);
+            hbPoints4.setAlignment(Pos.CENTER_RIGHT);
+            hbPoints4.getChildren().addAll(textPointsArmorP2, pts4);
+
+            rightPane.getChildren().addAll(player, score, hbPoints1, hbPoints2, hbPoints3, hbPoints4, total);
+        }
+
         setRight(rightPane);
     }
 
@@ -309,8 +328,6 @@ public class PointsRecapPanel extends BorderPane {
         bottomPane.setPrefWidth(BOTTOM_WIDTH);
         bottomPane.setPrefHeight(BOTTOM_HEIGHT);
         bottomPane.setAlignment(Pos.BOTTOM_CENTER);
-        bottomPane.setBorder(new Border(new BorderStroke(Color.WHITE, 
-                BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
         setBottom(bottomPane);
     }
 
@@ -319,8 +336,6 @@ public class PointsRecapPanel extends BorderPane {
         leftPane.setPrefWidth(LEFT_WIDTH);
         leftPane.setPrefHeight(LEFT_HEIGHT);
         leftPane.setAlignment(Pos.CENTER_RIGHT);
-        leftPane.setBorder(new Border(new BorderStroke(Color.WHITE, 
-                BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
 
         final Text player = PointsRecapUtils.createText("I-PLAYER", Color.RED);
         final Text score = PointsRecapUtils.createText(Integer.toString(this.totalPointsP1), Color.ORANGE);
@@ -353,8 +368,6 @@ public class PointsRecapPanel extends BorderPane {
         centerPane.setPrefWidth(CENTER_WIDTH);
         centerPane.setPrefHeight(CENTER_HEIGHT);
         centerPane.setAlignment(Pos.BOTTOM_CENTER);
-        centerPane.setBorder(new Border(new BorderStroke(Color.WHITE, 
-                BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
 
         final HBox hbNormalTank = new HBox(CENTER_BOX_SPACING);
         final ImageView rightArrow1 = PointsRecapUtils.getRightArrowImageView();
@@ -556,107 +569,170 @@ public class PointsRecapPanel extends BorderPane {
                         counterTotalP1 += 1;
                         if (counterTotalP1 >= (destroyedTotalP1 + 1)) {
                             animationTotalP1.stop();
-                            animationTankDestroyed1P2.play();
+                            if (controller.getGameMode().equals(GameMode.INDEFINITE)) {
+                                animationPoints1P2.play();
+                                animationTankDestroyed1P2.play();
+                            }
                         }
                       }
                 }));
 
 
-
-        /* ANIMATION FOR NORMAL TANK DESTROYED ON THE RIGHT */
-        animationTankDestroyed1P2 = new Timeline();
-        animationTankDestroyed1P2.setCycleCount(Timeline.INDEFINITE);
-        animationTankDestroyed1P2.getKeyFrames().add(
-                new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
-                  new EventHandler<ActionEvent>() {
-                    public void handle(final ActionEvent event) {
-                        if (counterTanks1P2 < 10) {
-                            textDestroyedNormalP2.setText(" " + Integer.toString(counterTanks1P2));
-                        } else {
-                            textDestroyedNormalP2.setText(Integer.toString(counterTanks1P2));
-                        }
-                        counterTanks1P2 += 1;
-                        if (counterTanks1P2 >= (destroyedNormalTankP2 + 1)) {
-                            animationTankDestroyed1P2.stop();
-                            animationTankDestroyed2P2.play();
-                        }
-                      }
-                }));
-        /* ANIMATION FOR FAST TANK DESTROYED ON THE RIGHT */
-        animationTankDestroyed2P2 = new Timeline();
-        animationTankDestroyed2P2.setCycleCount(Timeline.INDEFINITE);
-        animationTankDestroyed2P2.getKeyFrames().add(
-                new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
-                  new EventHandler<ActionEvent>() {
-                    public void handle(final ActionEvent event) {
-                        if (counterTanks2P2 < 10) {
-                            textDestroyedFastP2.setText(" " + Integer.toString(counterTanks2P2));
-                        } else {
-                            textDestroyedFastP2.setText(Integer.toString(counterTanks2P2));
-                        }
-                        counterTanks2P2 += 1;
-                        if (counterTanks2P2 >= (destroyedFastTankP2 + 1)) {
-                            animationTankDestroyed2P2.stop();
-                            animationTankDestroyed3P2.play();
-                        }
-                      }
-                }));
-        /* ANIMATION FOR POWER TANK DESTROYED ON THE RIGHT */
-        animationTankDestroyed3P2 = new Timeline();
-        animationTankDestroyed3P2.setCycleCount(Timeline.INDEFINITE);
-        animationTankDestroyed3P2.getKeyFrames().add(
-                new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
-                  new EventHandler<ActionEvent>() {
-                    public void handle(final ActionEvent event) {
-                        if (counterTanks3P2 < 10) {
-                            textDestroyedPowerP2.setText(" " + Integer.toString(counterTanks3P2));
-                        } else {
-                            textDestroyedPowerP2.setText(Integer.toString(counterTanks3P2));
-                        }
-                        counterTanks3P2 += 1;
-                        if (counterTanks3P2 >= (destroyedPowerTankP2 + 1)) {
-                            animationTankDestroyed3P2.stop();
-                            animationTankDestroyed4P2.play();
-                        }
-                      }
-                }));
-        /* ANIMATION FOR ARMOR TANK DESTROYED ON THE RIGHT */
-        animationTankDestroyed4P2 = new Timeline();
-        animationTankDestroyed4P2.setCycleCount(Timeline.INDEFINITE);
-        animationTankDestroyed4P2.getKeyFrames().add(
-                new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
-                  new EventHandler<ActionEvent>() {
-                    public void handle(final ActionEvent event) {
-                        if (counterTanks4P2 < 10) {
-                            textDestroyedArmorP2.setText(" " + Integer.toString(counterTanks4P2));
-                        } else {
-                            textDestroyedArmorP2.setText(Integer.toString(counterTanks4P2));
-                        }
-                        counterTanks4P2 += 1;
-                        if (counterTanks4P2 >= (destroyedArmorTankP2 + 1)) {
-                            animationTankDestroyed4P2.stop();
-                            animationTotalP2.play();
-                        }
-                      }
-                }));
-        /* ANIMATION FOR TOTAL TANK DESTROYED ON THE RIGHT */
-        animationTotalP2 = new Timeline();
-        animationTotalP2.setCycleCount(Timeline.INDEFINITE);
-        animationTotalP2.getKeyFrames().add(
-                new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
-                  new EventHandler<ActionEvent>() {
-                    public void handle(final ActionEvent event) {
-                        if (counterTotalP2 < 10) {
-                            textTotalP2.setText(" " + Integer.toString(counterTotalP2));
-                        } else {
-                            textTotalP2.setText(Integer.toString(counterTotalP2));
-                        }
-                        counterTotalP2 += 1;
-                        if (counterTotalP2 >= (destroyedTotalP2 + 1)) {
-                            animationTotalP2.stop();
-                        }
-                      }
-                }));
+        if (controller.getGameMode().equals(GameMode.INDEFINITE)) {
+            /* ANIMATION FOR NORMAL TANK POINTS ON THE RIGHT */
+            animationPoints1P2 = new Timeline();
+            animationPoints1P2.setCycleCount(Timeline.INDEFINITE);
+            animationPoints1P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            textPointsNormalP2.setText(Integer.toString(counterPoints1P2));
+                            counterPoints1P2 += DELTA_NORMAL_TANK;
+                            if (counterPoints1P2 >= (pointsNormalP2 + DELTA_NORMAL_TANK)) {
+                                animationPoints1P2.stop();
+                                animationPoints2P2.play();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR FAST TANK POINTS ON THE RIGHT */
+            animationPoints2P2 = new Timeline();
+            animationPoints2P2.setCycleCount(Timeline.INDEFINITE);
+            animationPoints2P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            textPointsFastP2.setText(Integer.toString(counterPoints2P2));
+                            counterPoints2P2 += DELTA_FAST_TANK;
+                            if (counterPoints2P2 >= (pointsFastP2 + DELTA_FAST_TANK)) {
+                                animationPoints2P2.stop();
+                                animationPoints3P2.play();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR POWER TANK POINTS ON THE RIGHT */
+            animationPoints3P2 = new Timeline();
+            animationPoints3P2.setCycleCount(Timeline.INDEFINITE);
+            animationPoints3P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            textPointsPowerP2.setText(Integer.toString(counterPoints3P2));
+                            counterPoints3P2 += DELTA_POWER_TANK;
+                            if (counterPoints3P2 >= (pointsPowerP2 + DELTA_POWER_TANK)) {
+                                animationPoints3P2.stop();
+                                animationPoints4P2.play();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR ARMORED TANK POINTS ON THE RIGHT */
+            animationPoints4P2 = new Timeline();
+            animationPoints4P2.setCycleCount(Timeline.INDEFINITE);
+            animationPoints4P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            textPointsArmorP2.setText(Integer.toString(counterPoints4P2));
+                            counterPoints4P2 += DELTA_ARMOR_TANK;
+                            if (counterPoints4P2 >= (pointsArmorP2 + DELTA_ARMOR_TANK)) {
+                                animationPoints4P2.stop();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR NORMAL TANK DESTROYED ON THE RIGHT */
+            animationTankDestroyed1P2 = new Timeline();
+            animationTankDestroyed1P2.setCycleCount(Timeline.INDEFINITE);
+            animationTankDestroyed1P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            if (counterTanks1P2 < 10) {
+                                textDestroyedNormalP2.setText(" " + Integer.toString(counterTanks1P2));
+                            } else {
+                                textDestroyedNormalP2.setText(Integer.toString(counterTanks1P2));
+                            }
+                            counterTanks1P2 += 1;
+                            if (counterTanks1P2 >= (destroyedNormalTankP2 + 1)) {
+                                animationTankDestroyed1P2.stop();
+                                animationTankDestroyed2P2.play();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR FAST TANK DESTROYED ON THE RIGHT */
+            animationTankDestroyed2P2 = new Timeline();
+            animationTankDestroyed2P2.setCycleCount(Timeline.INDEFINITE);
+            animationTankDestroyed2P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            if (counterTanks2P2 < 10) {
+                                textDestroyedFastP2.setText(" " + Integer.toString(counterTanks2P2));
+                            } else {
+                                textDestroyedFastP2.setText(Integer.toString(counterTanks2P2));
+                            }
+                            counterTanks2P2 += 1;
+                            if (counterTanks2P2 >= (destroyedFastTankP2 + 1)) {
+                                animationTankDestroyed2P2.stop();
+                                animationTankDestroyed3P2.play();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR POWER TANK DESTROYED ON THE RIGHT */
+            animationTankDestroyed3P2 = new Timeline();
+            animationTankDestroyed3P2.setCycleCount(Timeline.INDEFINITE);
+            animationTankDestroyed3P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            if (counterTanks3P2 < 10) {
+                                textDestroyedPowerP2.setText(" " + Integer.toString(counterTanks3P2));
+                            } else {
+                                textDestroyedPowerP2.setText(Integer.toString(counterTanks3P2));
+                            }
+                            counterTanks3P2 += 1;
+                            if (counterTanks3P2 >= (destroyedPowerTankP2 + 1)) {
+                                animationTankDestroyed3P2.stop();
+                                animationTankDestroyed4P2.play();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR ARMOR TANK DESTROYED ON THE RIGHT */
+            animationTankDestroyed4P2 = new Timeline();
+            animationTankDestroyed4P2.setCycleCount(Timeline.INDEFINITE);
+            animationTankDestroyed4P2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            if (counterTanks4P2 < 10) {
+                                textDestroyedArmorP2.setText(" " + Integer.toString(counterTanks4P2));
+                            } else {
+                                textDestroyedArmorP2.setText(Integer.toString(counterTanks4P2));
+                            }
+                            counterTanks4P2 += 1;
+                            if (counterTanks4P2 >= (destroyedArmorTankP2 + 1)) {
+                                animationTankDestroyed4P2.stop();
+                                animationTotalP2.play();
+                            }
+                          }
+                    }));
+            /* ANIMATION FOR TOTAL TANK DESTROYED ON THE RIGHT */
+            animationTotalP2 = new Timeline();
+            animationTotalP2.setCycleCount(Timeline.INDEFINITE);
+            animationTotalP2.getKeyFrames().add(
+                    new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
+                      new EventHandler<ActionEvent>() {
+                        public void handle(final ActionEvent event) {
+                            if (counterTotalP2 < 10) {
+                                textTotalP2.setText(" " + Integer.toString(counterTotalP2));
+                            } else {
+                                textTotalP2.setText(Integer.toString(counterTotalP2));
+                            }
+                            counterTotalP2 += 1;
+                            if (counterTotalP2 >= (destroyedTotalP2 + 1)) {
+                                animationTotalP2.stop();
+                            }
+                          }
+                    }));
+        }
     }
 
     private void playAnimations() {
