@@ -66,7 +66,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             this.lifePanel2 = new LifePanel(2);
         }
-        this.stagePanel = new StagePanel(this.controller.getLevel());
+        this.stagePanel = new StagePanel(this.controller.getStageNumber());
         this.root = (AnchorPane) getRoot();
         init();
     }

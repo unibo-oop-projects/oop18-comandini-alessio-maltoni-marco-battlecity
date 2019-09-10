@@ -15,7 +15,7 @@ import view.View;
  */
 public final class ControllerImpl implements Controller {
 
-    private int level;
+    private enums.Stage currentStage;
     private GameMode mode;
     private final Stage myStage;
     private View view;
@@ -38,8 +38,13 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public int getLevel() {
-        return level;
+    public enums.Stage getStage() {
+        return currentStage;
+    }
+
+    @Override
+    public int getStageNumber() {
+        return this.currentStage.getStageNumber();
     }
 
     @Override
@@ -49,7 +54,7 @@ public final class ControllerImpl implements Controller {
         mode = GameMode.INDEFINITE;
         gameThread = null;
         gameRunning = false;
-        level = 1;
+        currentStage = enums.Stage.LEVEL_02;
         view.initWindow();
         this.setGameScene(GameScene.POINTS_RECAP);
         view.showWindow();
@@ -66,8 +71,8 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void setLevel(final int level) {
-        this.level = level;
+    public void setStage(final enums.Stage stage) {
+        this.currentStage = stage;
     }
 
     @Override

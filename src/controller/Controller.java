@@ -2,6 +2,7 @@ package controller;
 
 import enums.GameMode;
 import enums.GameScene;
+import enums.Stage;
 
 /**
  *  Interface for the controller of the game.
@@ -16,11 +17,18 @@ public interface Controller {
     GameMode getGameMode();
 
     /**
-     * Getter method for the level of the game.
+     * Getter method for the stage of the game.
      * 
-     * @return the level of the game.
+     * @return the current stage of the game.
      */
-    int getLevel();
+    Stage getStage();
+
+    /**
+     * Getter method for the integer of the stage of the game.
+     * 
+     * @return the integer of the current stage of the game.
+     */
+    int getStageNumber();
 
     /**
      * Method that initialize the controller.
@@ -44,9 +52,9 @@ public interface Controller {
     /**
      * Setter method for the level of the game.
      * 
-     * @param level the level of the game to be set.
+     * @param stage the level of the game to be set.
      */
-    void setLevel(int level);
+    void setStage(Stage stage);
 
     /**
      * Method that start the real game.
