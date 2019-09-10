@@ -54,9 +54,9 @@ public final class ControllerImpl implements Controller {
         mode = GameMode.INDEFINITE;
         gameThread = null;
         gameRunning = false;
-        currentStage = enums.Stage.LEVEL_02;
+        currentStage = enums.Stage.LEVEL_01;
         view.initWindow();
-        this.setGameScene(GameScene.POINTS_RECAP);
+        this.setGameScene(GameScene.MAIN_MENU_NEW);
         view.showWindow();
     }
 

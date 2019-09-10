@@ -101,6 +101,9 @@ public class PointsRecapPanel extends BorderPane {
     // The controller of the game.
     private final Controller controller;
 
+    private boolean animationCompleted;
+    private int nPlayer;
+
     // All the points.
     private int hiScore;
     private int totalPointsP1;
@@ -196,6 +199,12 @@ public class PointsRecapPanel extends BorderPane {
      */
     public PointsRecapPanel(final Controller controller) {
         this.controller = controller;
+        if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            this.nPlayer = 2;
+        } else {
+            this.nPlayer = 1;
+        }
+        this.animationCompleted = false;
         textPointsNormalP1 = PointsRecapUtils.createText("  ", Color.WHITE);
         textPointsFastP1 = PointsRecapUtils.createText("  ", Color.WHITE);
         textPointsPowerP1 = PointsRecapUtils.createText("  ", Color.WHITE);
@@ -295,7 +304,7 @@ public class PointsRecapPanel extends BorderPane {
         rightPane.setPrefHeight(RIGHT_HEIGHT);
         rightPane.setAlignment(Pos.CENTER_RIGHT);
 
-        if (controller.getGameMode().equals(GameMode.INDEFINITE)) {
+        if (nPlayer == 2) {
             final Text player = PointsRecapUtils.createText("II-PLAYER", Color.RED);
             final Text score = PointsRecapUtils.createText(Integer.toString(this.totalPointsP2), Color.ORANGE);
             final Text pts1 = PointsRecapUtils.createText(POINTS, Color.WHITE);
@@ -400,7 +409,7 @@ public class PointsRecapPanel extends BorderPane {
         total.getChildren().addAll(textTotalP1, PointsRecapUtils.getRightArrowImageView(),
                 falseTank, PointsRecapUtils.getRightArrowImageView(), textTotalP2);
 
-        if (controller.getGameMode().equals(GameMode.INDEFINITE)) {
+        if (nPlayer == 2) {
             rightArrow1.setVisible(true);
             rightArrow2.setVisible(true);
             rightArrow3.setVisible(true);
@@ -569,16 +578,18 @@ public class PointsRecapPanel extends BorderPane {
                         counterTotalP1 += 1;
                         if (counterTotalP1 >= (destroyedTotalP1 + 1)) {
                             animationTotalP1.stop();
-                            if (controller.getGameMode().equals(GameMode.INDEFINITE)) {
+                            if (nPlayer == 2) {
                                 animationPoints1P2.play();
                                 animationTankDestroyed1P2.play();
+                            } else {
+                                animationCompleted = true;
                             }
                         }
                       }
                 }));
 
 
-        if (controller.getGameMode().equals(GameMode.INDEFINITE)) {
+        if (nPlayer == 2) {
             /* ANIMATION FOR NORMAL TANK POINTS ON THE RIGHT */
             animationPoints1P2 = new Timeline();
             animationPoints1P2.setCycleCount(Timeline.INDEFINITE);
@@ -729,6 +740,7 @@ public class PointsRecapPanel extends BorderPane {
                             counterTotalP2 += 1;
                             if (counterTotalP2 >= (destroyedTotalP2 + 1)) {
                                 animationTotalP2.stop();
+                                animationCompleted = true;
                             }
                           }
                     }));
@@ -738,6 +750,15 @@ public class PointsRecapPanel extends BorderPane {
     private void playAnimations() {
         animationPoints1P1.play();
         animationTankDestroyed1P1.play();
+    }
+
+
+    /**
+     * Returns true if the points animation is completed.
+     * @return true if the points animation is completed, false otherwise.
+     */
+    public boolean isAnimationcompleted() {
+        return this.animationCompleted;
     }
 
 }

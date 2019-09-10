@@ -18,6 +18,7 @@ public final class PointsRecapScene extends Scene implements GameSceneInterface 
 
     // The controller of the game
     private final Controller controller;
+    private final PointsRecapPanel myRoot;
 
     /**
      * Constructor of the scene.
@@ -26,6 +27,7 @@ public final class PointsRecapScene extends Scene implements GameSceneInterface 
     public PointsRecapScene(final Controller controller) {
         super(new PointsRecapPanel(controller), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
+        this.myRoot = (PointsRecapPanel) getRoot();
         init();
     }
 
@@ -42,7 +44,7 @@ public final class PointsRecapScene extends Scene implements GameSceneInterface 
     private void setKeyPressed() {
         setOnKeyPressed(event -> {
             // Enter Key.
-            if (event.getCode() == KeyCode.ENTER) {
+            if (event.getCode() == KeyCode.ENTER && myRoot.isAnimationcompleted()) {
                 controller.setGameScene(GameScene.GAME_OVER);
             }
         });
