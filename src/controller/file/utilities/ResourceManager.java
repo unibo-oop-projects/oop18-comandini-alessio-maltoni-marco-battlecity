@@ -51,23 +51,23 @@ public final class ResourceManager {
      */
     public void loadAllFiles() {
         for (final GameFont fontEnum : GameFont.values()) {
-            Font fontValue = FontUtility.getInstance().getFont(fontEnum);
+            final Font fontValue = FontUtility.getInstance().getFont(fontEnum);
             fonts.put(fontEnum, fontValue);
         }
         for (final SceneImage sceneImageEnum : SceneImage.values()) {
-            Image sceneImageValue = SceneImageUtility.getInstance().getSceneImage(sceneImageEnum);
+            final Image sceneImageValue = SceneImageUtility.getInstance().getSceneImage(sceneImageEnum);
             sceneImages.put(sceneImageEnum, sceneImageValue);
         }
         for (final Sprite spriteEnum : Sprite.values()) {
-            Image spriteValue = SpriteUtility.getInstance().getSprite(spriteEnum);
+            final Image spriteValue = SpriteUtility.getInstance().getSprite(spriteEnum);
             sprites.put(spriteEnum, spriteValue);
         }
         for (final StageEnemies stageEnemiesEnum : StageEnemies.values()) {
-            Queue<Enemy> stageEnemiesValue = EnemyUtility.getInstance().getEnemyList(stageEnemiesEnum);
+            final Queue<Enemy> stageEnemiesValue = EnemyUtility.getInstance().getEnemyList(stageEnemiesEnum);
             stageEnemies.put(stageEnemiesEnum, stageEnemiesValue);
         }
         for (final StageMap stageMapEnum : StageMap.values()) {
-            List<Block> stageMapValue = BlockUtility.getInstance().getBlockList(stageMapEnum);
+            final List<Block> stageMapValue = BlockUtility.getInstance().getBlockList(stageMapEnum);
             stageMaps.put(stageMapEnum, stageMapValue);
         }
     }

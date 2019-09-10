@@ -14,8 +14,6 @@ public enum GameFont {
      */
     PRESS_START("press_start.ttf");
 
-    // The name which the font is stored on the disk with extension.
-    private String fontName;
     // The path of the font on disk.
     private String path;
     // The directory which the font is stored.
@@ -27,8 +25,7 @@ public enum GameFont {
      * @param fontName the name which the font is stored on the disk with extension.
      */
     GameFont(final String fontName) {
-        this.fontName = fontName;
-        path = "/" + DIR + "/" + this.fontName;
+        path = "/" + DIR + "/" + fontName;
     }
 
     /**

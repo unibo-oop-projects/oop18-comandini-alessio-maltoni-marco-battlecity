@@ -61,8 +61,8 @@ public final class LifePanel extends GridPane {
      * This method set the background.
      */
     private void createBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         setBackground(background);
     }
 
@@ -70,7 +70,7 @@ public final class LifePanel extends GridPane {
      * Method that sets the number of the player in the panel.
      */
     private void setPlayerNumber() {
-        Text playerNumberText = new Text("I ");
+        final Text playerNumberText = new Text("I ");
         if (playerNumber == 2) {
             playerNumberText.setText("II");
         }
@@ -79,7 +79,7 @@ public final class LifePanel extends GridPane {
         playerNumberText.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));
         add(playerNumberText, 0, 0);
 
-        Text p = new Text("P");
+        final Text p = new Text("P");
         p.setFill(Color.BLACK);
         p.setFont(fc.getFont(GameFont.PRESS_START));
         p.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));
@@ -90,7 +90,7 @@ public final class LifePanel extends GridPane {
      * Method that set the image of the lives icon.
      */
     private void setLifeIconImage() {
-        ImageView iv = new ImageView(fc.getSceneImage(SceneImage.LIVES_ICON));
+        final ImageView iv = new ImageView(fc.getSceneImage(SceneImage.LIVES_ICON));
         iv.setFitWidth(IMAGE_WIDTH);
         iv.setFitHeight(IMAGE_HEIGHT);
         add(iv, 0, 1);
@@ -101,7 +101,7 @@ public final class LifePanel extends GridPane {
      * player. By default 2.
      */
     private void setNLives() {
-        Text nLives = new Text(Integer.toString(REMAINING_LIVES));
+        final Text nLives = new Text(Integer.toString(REMAINING_LIVES));
         nLives.setFill(Color.BLACK);
         nLives.setFont(fc.getFont(GameFont.PRESS_START));
         nLives.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));

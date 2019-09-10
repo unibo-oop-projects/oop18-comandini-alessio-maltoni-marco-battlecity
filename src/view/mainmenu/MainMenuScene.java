@@ -25,9 +25,9 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
     // Field that store the current item selected in the menu.
     private int currentItem;
     // The controller of the game.
-    private Controller controller;
+    private final Controller controller;
     // The boolean for the animation.
-    private boolean animation;
+    private final boolean animation;
 
     /**
      * Constructor of the class.
@@ -59,7 +59,7 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
     }
 
     private void animateRoot() {
-        TranslateTransition translate = new TranslateTransition(Duration.seconds(ANIMATION_DURATION_SECONDS), getRoot());
+        final TranslateTransition translate = new TranslateTransition(Duration.seconds(ANIMATION_DURATION_SECONDS), getRoot());
         translate.setToY(-SCENE_HEIGHT);
         translate.play();
         translate.setOnFinished(event -> {

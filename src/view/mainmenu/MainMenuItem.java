@@ -28,11 +28,9 @@ public final class MainMenuItem extends HBox {
     // The ImageView for the tank image.
     private ImageView iv;
     // The string of the text to be displayed.
-    private String string;
-    // The text of the menu item.
-    private Text text;
+    private final String string;
     // The file controller.
-    private FileController fc;
+    private final FileController fc;
 
     /**
      * Constructor of the Main Menu Item.
@@ -59,7 +57,7 @@ public final class MainMenuItem extends HBox {
         iv.setVisible(false);
 
         // Set the text.
-        text = new Text(string);
+        final Text text = new Text(string);
         text.setFont(fc.getFont(GameFont.PRESS_START));
         text.setFill(Color.WHITE);
         text.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(ITEM_TEXT_FONT_SIZE) + ";");

@@ -40,7 +40,7 @@ public final class FontUtility {
      */
     public Font getFont(final GameFont fontEnum) {
         Font font = null;
-        String path = fontEnum.getPath();
+        final String path = fontEnum.getPath();
         // Try to load the font from file.
         try {
             font = Font.loadFont(getClass().getResourceAsStream(path), DEFAULT_FONT_SIZE);

@@ -62,8 +62,6 @@ public enum Sprite {
      */
     PLAYER_TANK_YELLOW("player_tank_yellow.png");
 
-    // The name which the image is stored on the disk with extension.
-    private String imageName;
     // The path of the image on disk.
     private String path;
     // The directory which the image is stored.
@@ -76,8 +74,7 @@ public enum Sprite {
      *                  extension.
      */
     Sprite(final String spriteName) {
-        this.imageName = spriteName;
-        path = "/" + DIR + "/" + this.imageName;
+        path = "/" + DIR + "/" + spriteName;
     }
 
     /**

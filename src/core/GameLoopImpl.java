@@ -1,14 +1,10 @@
 package core;
 
-import java.util.List;
-import java.util.Queue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import controller.Controller;
 import enums.GameScene;
-import model.World;
-import model.command.Command;
 
 /**
  * The Game Loop class. The game run here.
@@ -20,7 +16,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     // The controller of the game.
     private final Controller controller;
-    private  Logger logger = Logger.getLogger("GameLoop");
+    private static final Logger LOGGER = Logger.getLogger("GameLoop");
 
     /**
      * The constructor method.
@@ -31,10 +27,12 @@ public final class GameLoopImpl implements GameLoop, Runnable {
         this.controller = controller;
     }
 
+    /*
     private GameSession session;
     private World world;
     private Queue<Level> levels; // TODO initialize this field from the files readed in the level folder
     private List<Queue<Command>> playersCommands; // TODO attach the input of the player from the controller
+    */
 
     @Override
     public void setup() {
@@ -70,19 +68,20 @@ public final class GameLoopImpl implements GameLoop, Runnable {
         if (dt < PERIOD) {
             try {
                 Thread.sleep(PERIOD - dt);
-            } catch (final Exception ex) {
+            } catch (final Exception e) {
+                System.out.println("ERROR IN WAIT NEXT FRAME METHOD.");
             }
         }
     }
 
     @Override
     public void processInput() {
-        logger.log(Level.INFO, "..process input..");
+        LOGGER.log(Level.INFO, "..process input..");
     }
 
     @Override
     public void updateGame(final int elapsed) {
-        logger.log(Level.INFO, "..update game: elapsed " + elapsed);
+        LOGGER.log(Level.INFO, "..update game: elapsed " + elapsed);
         /*if (this.session.isLevelFinished()) {
             // TODO notifica alla view del livello cambiato
             if (this.session.hasOtherLevel()) {

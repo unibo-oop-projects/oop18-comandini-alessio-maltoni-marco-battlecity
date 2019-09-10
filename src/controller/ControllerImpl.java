@@ -15,12 +15,12 @@ import view.View;
  */
 public final class ControllerImpl implements Controller {
 
-    private int level;
+    private enums.Stage currentStage;
     private GameMode mode;
-    private Stage myStage;
+    private final Stage myStage;
     private View view;
     private Thread gameThread;
-    private boolean isGameRunning;
+    private boolean gameRunning;
 
     /**
      * Constructor method for the Controller.
@@ -38,8 +38,13 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public int getLevel() {
-        return level;
+    public enums.Stage getStage() {
+        return currentStage;
+    }
+
+    @Override
+    public int getStageNumber() {
+        return this.currentStage.getStageNumber();
     }
 
     @Override
@@ -48,8 +53,8 @@ public final class ControllerImpl implements Controller {
         view = new JavaFXView(myStage, this);
         mode = GameMode.INDEFINITE;
         gameThread = null;
-        isGameRunning = false;
-        level = 1;
+        gameRunning = false;
+        currentStage = enums.Stage.LEVEL_01;
         view.initWindow();
         this.setGameScene(GameScene.MAIN_MENU_NEW);
         view.showWindow();
@@ -66,14 +71,14 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void setLevel(final int level) {
-        this.level = level;
+    public void setStage(final enums.Stage stage) {
+        this.currentStage = stage;
     }
 
     @Override
     public void startGame() {
-        isGameRunning = true;
-        GameLoop engine = new GameLoopImpl(this);
+        gameRunning = true;
+        final GameLoop engine = new GameLoopImpl(this);
         engine.setup();
         gameThread = new Thread((GameLoopImpl) engine);
         gameThread.setName("GameLoop Thread");
@@ -87,12 +92,12 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void stopGame() {
-        isGameRunning = false;
+        gameRunning = false;
     }
 
     @Override
     public boolean isGameRunning() {
-        return isGameRunning;
+        return gameRunning;
     }
 
 }

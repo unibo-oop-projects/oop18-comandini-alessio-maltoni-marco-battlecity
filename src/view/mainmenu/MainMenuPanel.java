@@ -57,7 +57,7 @@ public final class MainMenuPanel extends BorderPane {
     // List of the menu items.
     private List<MainMenuItem> items;
     // The file controller.
-    private FileController fc;
+    private final FileController fc;
 
     /**
      * Constructor for the main menu panel.
@@ -83,8 +83,8 @@ public final class MainMenuPanel extends BorderPane {
      * Method that creates the background of the Main Menu.
      */
     private void createBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.BLACK, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         setBackground(background);
     }
 
@@ -93,12 +93,12 @@ public final class MainMenuPanel extends BorderPane {
      */
     private void createTop() {
         // Set the layout.
-        VBox vBox = new VBox(TOP_SPACING);
+        final VBox vBox = new VBox(TOP_SPACING);
         vBox.setAlignment(Pos.CENTER_LEFT);
         vBox.setPadding(new Insets(TOP_INSET_TOP, TOP_INSET_RIGHT, TOP_INSET_BOTTOM, TOP_INSET_LEFT));
 
         // Set the text.
-        Text score = new Text("I-     00 " + " HI- 20000");
+        final Text score = new Text("I-     00 " + " HI- 20000");
         score.setFill(Color.WHITE);
         score.setFont(fc.getFont(GameFont.PRESS_START));
         score.setStyle("-fx-font-size: " + Double.toString(TOP_FONT_SIZE));
@@ -112,21 +112,21 @@ public final class MainMenuPanel extends BorderPane {
      */
     private void createCenter() {
         // Set the layout.
-        VBox vBoxCenter = new VBox(CENTER_SPACING);
+        final VBox vBoxCenter = new VBox(CENTER_SPACING);
         vBoxCenter.setAlignment(Pos.CENTER);
-        VBox vBoxMenuItem = new VBox(MENU_ITEM_SPACING);
+        final VBox vBoxMenuItem = new VBox(MENU_ITEM_SPACING);
         vBoxMenuItem.setAlignment(Pos.CENTER);
         vBoxMenuItem.setPadding(new Insets(CENTER_INSET_TOP, CENTER_INSET_RIGHT, CENTER_INSET_BOTTOM, CENTER_INSET_LEFT));
 
         // Set the main image.
-        ImageView ivMainTitle = new ImageView(fc.getSceneImage(SceneImage.MAIN_TITLE));
+        final ImageView ivMainTitle = new ImageView(fc.getSceneImage(SceneImage.MAIN_TITLE));
         ivMainTitle.setFitWidth(MAIN_IMAGE_WIDTH);
         ivMainTitle.setFitHeight(MAIN_IMAGE_HEIGHT);
 
         // Set the items of the menu.
-        MainMenuItem mi1 = new MainMenuItem("1 PLAYER");
-        MainMenuItem mi2 = new MainMenuItem("2 PLAYERS");
-        MainMenuItem mi3 = new MainMenuItem("CONSTRUCTION");
+        final MainMenuItem mi1 = new MainMenuItem("1 PLAYER");
+        final MainMenuItem mi2 = new MainMenuItem("2 PLAYERS");
+        final MainMenuItem mi3 = new MainMenuItem("CONSTRUCTION");
         items.add(mi1);
         items.add(mi2);
         items.add(mi3);
@@ -141,24 +141,24 @@ public final class MainMenuPanel extends BorderPane {
      */
     private void createBottom() {
         // Set the layout.
-        VBox vBox = new VBox(BOTTOM_SPACING);
+        final VBox vBox = new VBox(BOTTOM_SPACING);
         vBox.setAlignment(Pos.CENTER);
         vBox.setPadding(new Insets(BOTTOM_INSET_TOP, BOTTOM_INSET_RIGHT, BOTTOM_INSET_BOTTOM, BOTTOM_INSET_LEFT));
 
         // Set the company text.
-        Text company = new Text("namcot");
+        final Text company = new Text("namcot");
         company.setFont(fc.getFont(GameFont.NAMCO));
         company.setFill(Color.RED);
         company.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(TEXT_COMPANY_FONT_SIZE) + ";");
 
         // Set the copyright text.
-        Text copyright = new Text("© 1980 1985 NAMCO LTD.");
+        final Text copyright = new Text("© 1980 1985 NAMCO LTD.");
         copyright.setFill(Color.WHITE);
         copyright.setFont(fc.getFont(GameFont.PRESS_START));
         copyright.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(TEXT_COPYRIGHT_FONT_SIZE) + ";");
 
         // Set the rights text.
-        Text rights = new Text("ALL RIGHTS RESERVED");
+        final Text rights = new Text("ALL RIGHTS RESERVED");
         rights.setFill(Color.WHITE);
         rights.setFont(fc.getFont(GameFont.PRESS_START));
         rights.setStyle("-fx-font-weight: bold; -fx-font-size: " + Double.toString(TEXT_RIGHTS_FONT_SIZE) + ";");

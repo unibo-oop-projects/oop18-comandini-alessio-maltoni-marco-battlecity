@@ -30,9 +30,9 @@ class FilesTest {
     private static final int ENEMIES_FOR_EACH_LIST = 20;
 
     @Test
-    void openAllFontsTest() {
+    protected void openAllFontsTest() {
         for (final GameFont font : GameFont.values()) {
-            Font f = FontUtility.getInstance().getFont(font);
+            final Font f = FontUtility.getInstance().getFont(font);
             if (f == null) {
                 fail();
             }
@@ -40,9 +40,9 @@ class FilesTest {
     }
 
     @Test
-    void openAllSpritesTest() {
+    protected void openAllSpritesTest() {
         for (final Sprite sprite : Sprite.values()) {
-            Image s = SpriteUtility.getInstance().getSprite(sprite);
+            final Image s = SpriteUtility.getInstance().getSprite(sprite);
             if (s == null) {
                 fail();
             }
@@ -50,9 +50,9 @@ class FilesTest {
     }
 
     @Test
-    void openAllSceneImagesTest() {
+    protected void openAllSceneImagesTest() {
         for (final SceneImage sceneImage : SceneImage.values()) {
-            Image si = SceneImageUtility.getInstance().getSceneImage(sceneImage);
+            final Image si = SceneImageUtility.getInstance().getSceneImage(sceneImage);
             if (si == null) {
                 fail();
             }
@@ -60,19 +60,19 @@ class FilesTest {
     }
 
     @Test
-    void openAllStageMap() {
+    protected void openAllStageMap() {
         for (final StageMap stageMap : StageMap.values()) {
-            List<Block> sm = BlockUtility.getInstance().getBlockList(stageMap);
-            if (sm == null || sm.size() == 0) {
+            final List<Block> sm = BlockUtility.getInstance().getBlockList(stageMap);
+            if (sm == null || sm.isEmpty()) {
                 fail();
             }
         }
     }
 
     @Test
-    void openAllStageEnemies() {
+    protected void openAllStageEnemies() {
         for (final StageEnemies stageEnemies : StageEnemies.values()) {
-            Queue<Enemy> se = EnemyUtility.getInstance().getEnemyList(stageEnemies);
+            final Queue<Enemy> se = EnemyUtility.getInstance().getEnemyList(stageEnemies);
             if (se == null || se.size() != ENEMIES_FOR_EACH_LIST) {
                 fail();
             }

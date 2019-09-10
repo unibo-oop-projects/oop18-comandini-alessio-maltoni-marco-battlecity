@@ -1,0 +1,58 @@
+package view.pointsrecap;
+
+import controller.Controller;
+import enums.GameScene;
+import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import view.GameSceneInterface;
+import view.JavaFXView;
+
+/**
+ * Scene that recapitulate the player's point.
+ */
+public final class PointsRecapScene extends Scene implements GameSceneInterface {
+
+    // Scene Magic Numbers.
+    private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
+    private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
+
+    // The controller of the game
+    private final Controller controller;
+    private final PointsRecapPanel myRoot;
+
+    /**
+     * Constructor of the scene.
+     * @param controller controller of the game.
+     */
+    public PointsRecapScene(final Controller controller) {
+        super(new PointsRecapPanel(controller), SCENE_WIDTH, SCENE_HEIGHT);
+        this.controller = controller;
+        this.myRoot = (PointsRecapPanel) getRoot();
+        init();
+    }
+
+    /**
+     * Method that initialize the transition scene.
+     */
+    private void init() {
+        setKeyPressed();
+    }
+
+    /**
+     * Set the behavior of the menu when a key is pressed.
+     */
+    private void setKeyPressed() {
+        setOnKeyPressed(event -> {
+            // Enter Key.
+            if (event.getCode() == KeyCode.ENTER && myRoot.isAnimationcompleted()) {
+                controller.setGameScene(GameScene.GAME_OVER);
+            }
+        });
+    }
+
+    @Override
+    public void render() {
+
+    }
+
+}

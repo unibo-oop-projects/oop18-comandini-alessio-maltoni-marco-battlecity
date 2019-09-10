@@ -37,7 +37,7 @@ public final class SpriteUtility {
      */
     public Image getSprite(final Sprite spriteEnum) {
         Image sprite = null;
-        String path = spriteEnum.getPath();
+        final String path = spriteEnum.getPath();
         // Try to load the image from file.
         try {
             sprite = new Image(getClass().getResourceAsStream(path));

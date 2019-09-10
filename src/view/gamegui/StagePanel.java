@@ -59,8 +59,8 @@ public final class StagePanel extends AnchorPane {
      * This method set the background.
      */
     private void createBackground() {
-        BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
-        Background background = new Background(backgroundFill);
+        final BackgroundFill backgroundFill = new BackgroundFill(Color.GREY, CornerRadii.EMPTY, Insets.EMPTY);
+        final Background background = new Background(backgroundFill);
         setBackground(background);
     }
 
@@ -68,7 +68,7 @@ public final class StagePanel extends AnchorPane {
      * Method that create the flag icon in the panel.
      */
     private void createFlagIcon() {
-        ImageView iv = new ImageView(fc.getSceneImage(SceneImage.FLAG_STAGE));
+        final ImageView iv = new ImageView(fc.getSceneImage(SceneImage.FLAG_STAGE));
         iv.setFitWidth(FLAG_WIDTH);
         iv.setFitHeight(FLAG_HEIGHT);
         iv.setLayoutX(FLAG_LAYOUT_X);
@@ -80,7 +80,7 @@ public final class StagePanel extends AnchorPane {
      * Method that create the number of the stage.
      */
     private void createNumberOfStage() {
-        Text nStage = new Text(Integer.toString(stageNumber));
+        final Text nStage = new Text(Integer.toString(stageNumber));
         nStage.setFill(Color.BLACK);
         nStage.setFont(fc.getFont(GameFont.PRESS_START));
         nStage.setStyle("-fx-font-size: " + Double.toString(FONT_SIZE));

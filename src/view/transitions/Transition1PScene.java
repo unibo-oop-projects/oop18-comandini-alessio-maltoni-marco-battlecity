@@ -17,7 +17,7 @@ public final class Transition1PScene extends Scene implements GameSceneInterface
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
 
     // The controller of the game
-    private Controller controller;
+    private final Controller controller;
 
     /**
      * Constructor method.
@@ -25,7 +25,7 @@ public final class Transition1PScene extends Scene implements GameSceneInterface
      * @param controller the controller of the game.
      */
     public Transition1PScene(final Controller controller) {
-        super(new TransitionPanel("STAGE " + controller.getLevel()), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new TransitionPanel("STAGE " + controller.getStageNumber()), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
         init();
     }
