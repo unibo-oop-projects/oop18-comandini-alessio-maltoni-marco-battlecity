@@ -60,8 +60,8 @@ public class World {
      */
     public List<GameEntity> getWorldEntity() {
         return Stream.concat(
-                Stream.concat(Stream.concat(blocks.stream(), enemyTank.stream()),
-                Stream.concat(playersTank.stream(), bullets.stream())),
+                Stream.concat(Stream.concat(playersTank.stream(), bullets.stream()),
+                Stream.concat(enemyTank.stream(), blocks.stream())),
                 Stream.of(base)).collect(Collectors.toList());
     }
 
