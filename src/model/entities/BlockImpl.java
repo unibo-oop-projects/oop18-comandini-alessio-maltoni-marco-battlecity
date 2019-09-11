@@ -1,9 +1,9 @@
 package model.entities;
 
 import enums.Sprite;
-import model.Movement;
-import model.MovementImpl;
-import model.Position;
+import model.common.Movement;
+import model.common.MovementImpl;
+import model.common.Position;
 
 public class BlockImpl extends AbstractGameEntity implements Block {
 

@@ -4,6 +4,8 @@ import java.util.Queue;
 
 import enums.Sprite;
 import model.command.Command;
+import model.common.Position;
+import model.common.PositionImpl;
 import model.entities.Tank;
 import model.entities.TankImpl;
 import model.entities.tankcomponents.InputComponent;

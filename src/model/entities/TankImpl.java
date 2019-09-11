@@ -3,9 +3,9 @@ package model.entities;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.MovementImpl;
-import model.Position;
-import model.PositionImpl;
+import model.common.MovementImpl;
+import model.common.Position;
+import model.common.PositionImpl;
 import model.entities.tankcomponents.TankComponent;
 import enums.Sprite;
 

@@ -7,8 +7,8 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 import enums.Sprite;
-import model.PositionImpl;
 import model.World;
+import model.common.PositionImpl;
 import model.entities.Block;
 import model.entities.BlockImpl;
 import model.entities.TankImpl;

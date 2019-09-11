@@ -1,8 +1,8 @@
 package model.entities;
 
-import model.Movement;
-import model.MovementImpl;
-import model.Position;
+import model.common.Movement;
+import model.common.MovementImpl;
+import model.common.Position;
 import enums.Sprite;
 
 public abstract class AbstractGameEntity implements GameEntity {

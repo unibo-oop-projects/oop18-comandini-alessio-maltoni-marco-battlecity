@@ -1,4 +1,4 @@
-package model;
+package model.common;
 
 public interface Movement {
     void setMovement(double xMovement, double yMovement);

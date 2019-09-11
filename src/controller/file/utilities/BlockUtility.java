@@ -8,7 +8,7 @@ import java.util.List;
 
 import enums.Sprite;
 import enums.StageMap;
-import model.PositionImpl;
+import model.common.PositionImpl;
 import model.entities.Block;
 import model.entities.Block.Type;
 import model.entities.BlockImpl;

@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 import org.junit.jupiter.api.Test;
 
 import enums.Sprite;
-import model.MovementImpl;
-import model.PositionImpl;
+import model.common.MovementImpl;
+import model.common.PositionImpl;
 import model.entities.Tank;
 import model.entities.TankImpl;
 
