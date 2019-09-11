@@ -1,19 +1,23 @@
 package model.entities;
 
+import enums.Sprite;
+import model.common.Dimension;
 import model.common.Movement;
 import model.common.MovementImpl;
 import model.common.Position;
-import enums.Sprite;
 
 public abstract class AbstractGameEntity implements GameEntity {
     private Position position;
     private Movement movement;
+    private final Dimension dimension;
     private Sprite sprite;
 
-    public AbstractGameEntity(final Sprite sprite, final Position position, final Movement movement) {
+    public AbstractGameEntity(final Sprite sprite, final Position position, final Movement movement,
+            final Dimension dimension) {
         this.sprite = sprite;
         this.position = position;
         this.movement = movement;
+        this.dimension = dimension;
     }
 
     @Override
@@ -23,32 +27,38 @@ public abstract class AbstractGameEntity implements GameEntity {
     }
 
     @Override
-    public Position getActualPosition() {
+    public final Position getActualPosition() {
         return this.position;
     }
 
     @Override
-    public Movement getActualMovement() {
+    public final Movement getActualMovement() {
         return this.movement;
     }
 
     @Override
-    public void setMovement(final Movement newMovement) {
+    public final void setMovement(final Movement newMovement) {
         this.movement = newMovement;
     }
 
     @Override
-    public void setPosition(final Position newPosition) {
+    public final void setPosition(final Position newPosition) {
         this.position = newPosition;
     }
 
     @Override
-    public Sprite getSprite() {
+    public final Sprite getSprite() {
         return this.sprite;
     }
 
     @Override
-    public void setSprite(final Sprite sprite) {
+    public final void setSprite(final Sprite sprite) {
         this.sprite = sprite;
+    }
+
+    @Override
+    public final Dimension getDimension() {
+        return this.dimension;
+
     }
 }

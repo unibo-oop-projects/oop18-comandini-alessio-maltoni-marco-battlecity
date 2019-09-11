@@ -14,7 +14,7 @@ public class TankImpl extends AbstractGameEntity implements Tank {
     private final List<TankComponent> componentList;
 
     public TankImpl(final Sprite sprite, final Position position) {
-        super(sprite, position, new MovementImpl());
+        super(sprite, position, new MovementImpl(), DEFAULT_TANK_DIMENSION);
         componentList = new ArrayList<>();
 
     }
