@@ -81,8 +81,8 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
         gameEntities.forEach((e) -> {
             final double eWidth = e.getDimension().getWidth() * UNITY_WIDTH;
             final double eHeight = e.getDimension().getHeight() * UNITY_HEIGHT;
-             gc.drawImage(fc.getSprite(e.getSprite()), e.getActualPosition().getX() * eWidth,
-                     e.getActualPosition().getY() * eHeight, eWidth, eHeight);
+             gc.drawImage(fc.getSprite(e.getSprite()), e.getActualPosition().getX() * UNITY_WIDTH,
+                     e.getActualPosition().getY() * UNITY_HEIGHT, eWidth, eHeight);
         });
     }
 
