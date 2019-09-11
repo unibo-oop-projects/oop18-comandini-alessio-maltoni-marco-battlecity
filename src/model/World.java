@@ -5,7 +5,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import com.sun.javafx.scene.control.skin.FXVK.Type;
+
+import enums.Sprite;
+import model.common.Position;
+import model.common.PositionImpl;
 import model.entities.Block;
+import model.entities.BlockImpl;
 import model.entities.Bullet;
 import model.entities.GameEntity;
 import model.entities.Tank;
@@ -17,18 +23,21 @@ import model.entities.Tank;
  */
 public class World {
 
-    private static final double HEIGHT_BORDER = 130;
-    private static final double WEIGHT_BORDER = 130;
+    private static final double HEIGHT_BORDER = 26;
+    private static final double WEIGHT_BORDER = 26;
+    private static final Position DEF_BASE_POSITION = new PositionImpl(12.0,24.0);
 
     private List<Tank> playersTank;
     private List<Block> blocks;
     private final List<Tank> enemyTank;
     private final List<Bullet> bullets;
+    private final Block base;
 
     /**
      * Default constuctor.
      */
     public World() {
+        this.base = new BlockImpl(Sprite.BASE, DEF_BASE_POSITION, Block.Type.BASE);
         this.playersTank = new ArrayList<>();
         this.blocks = new ArrayList<>();
         this.enemyTank = new ArrayList<>();
@@ -50,8 +59,10 @@ public class World {
      * @return a list of game entities for rendering and update purpose
      */
     public List<GameEntity> getWorldEntity() {
-        return Stream.concat(Stream.concat(blocks.stream(), enemyTank.stream()),
-                Stream.concat(playersTank.stream(), bullets.stream())).collect(Collectors.toList());
+        return Stream.concat(
+                Stream.concat(Stream.concat(blocks.stream(), enemyTank.stream()),
+                Stream.concat(playersTank.stream(), bullets.stream())),
+                Stream.of(base)).collect(Collectors.toList());
     }
 
     /**
