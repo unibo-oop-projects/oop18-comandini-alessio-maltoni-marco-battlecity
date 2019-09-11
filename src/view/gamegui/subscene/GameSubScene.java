@@ -17,6 +17,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import model.entities.Block;
 import model.entities.GameEntity;
+import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
@@ -24,7 +25,7 @@ import view.JavaFXView;
  * The class extends the JavaFX's class SubScene.
  *
  */
-public final class GameSubScene extends SubScene {
+public final class GameSubScene extends SubScene implements GameSceneInterface {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION / 1.27;
@@ -74,10 +75,7 @@ public final class GameSubScene extends SubScene {
         root.setBackground(background);
     }
 
-    /**
-     * Render the sub-scene.
-     * @param gameEntities entities of the game.
-     */
+    @Override
     public void render(final List<GameEntity> gameEntities) {
         gc.clearRect(0, 0, SCENE_HEIGHT, SCENE_HEIGHT);
         gameEntities.forEach((e) -> {

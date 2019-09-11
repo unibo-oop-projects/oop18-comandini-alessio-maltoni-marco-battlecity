@@ -50,7 +50,6 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     @Override
     public void setup() {
         controller.setGameScene(GameScene.GAME_GUI);
-       
         controller.setCommandList(playersCommands);
         this.session.nextLevelSetup();
     }
@@ -85,7 +84,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
             try {
                 Thread.sleep(PERIOD - dt);
             } catch (final Exception e) {
-                System.out.println("ERROR IN WAIT NEXT FRAME METHOD.");
+                Thread.currentThread().interrupt();
             }
         }
     }

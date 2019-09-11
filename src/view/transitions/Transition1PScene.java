@@ -1,16 +1,20 @@
 package view.transitions;
 
+import java.util.List;
+
 import controller.Controller;
 import enums.GameMode;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import model.entities.GameEntity;
+import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
  * Scene class for the transition between Main Menu and One Player Mode.
  * The class extends JavaFX's class Scene.
  */
-public final class Transition1PScene extends Scene {
+public final class Transition1PScene extends Scene implements GameSceneInterface {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -47,6 +51,11 @@ public final class Transition1PScene extends Scene {
                 controller.startGame();
             }
         });
+    }
+
+    @Override
+    public void render(final List<GameEntity> gameEntities) {
+        // Nothing to render.
     }
 
 }

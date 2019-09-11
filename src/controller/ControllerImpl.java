@@ -101,7 +101,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void stopGame() {
         gameRunning = false;
-        if (gameThread.isAlive()) {
+        if (gameThread != null && gameThread.isAlive()) {
             gameThread.interrupt();
             gameThread = null;
             engine = null;

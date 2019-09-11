@@ -1,16 +1,20 @@
 package view.pointsrecap;
 
+import java.util.List;
+
 import controller.Controller;
 import enums.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import model.entities.GameEntity;
+import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
  * Scene that recapitulate the player's point.
  * The class extends JavaFX's class Scene.
  */
-public final class PointsRecapScene extends Scene {
+public final class PointsRecapScene extends Scene implements GameSceneInterface {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -50,6 +54,11 @@ public final class PointsRecapScene extends Scene {
                 controller.setGameScene(GameScene.GAME_OVER);
             }
         });
+    }
+
+    @Override
+    public void render(final List<GameEntity> gameEntities) {
+        // Nothing to render.
     }
 
 }

@@ -1,16 +1,20 @@
 package view.gameover;
 
+import java.util.List;
+
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import model.entities.GameEntity;
+import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
  * 
  */
-public final class GameOverScene extends Scene {
+public final class GameOverScene extends Scene implements GameSceneInterface {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -50,4 +54,8 @@ public final class GameOverScene extends Scene {
         });
     }
 
+    @Override
+    public void render(final List<GameEntity> gameEntities) {
+        // Nothing to render.
+    }
 }

@@ -22,7 +22,6 @@ public final class LevelFactoryUtils {
 
     /**
      * Method that create a level and return it in order to the given stage.
-     * 
      * @param stage the stage referred to the level.
      * @return the chosen level.
      */
@@ -178,7 +177,6 @@ public final class LevelFactoryUtils {
 
     /**
      * Method that return all the 35 levels in a queue.
-     * 
      * @return all the 35 levels in a queue.
      */
     public static Queue<Level> getAllLevels() {

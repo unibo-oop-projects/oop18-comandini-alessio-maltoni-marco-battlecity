@@ -1,17 +1,21 @@
 package view.transitions;
 
+import java.util.List;
+
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import model.entities.GameEntity;
+import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
  * Scene class for the transition between Main Menu and Construction Mode.
  * The class extends JavaFX's class Scene.
  */
-public final class TransitionConstructionScene extends Scene {
+public final class TransitionConstructionScene extends Scene implements GameSceneInterface {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -48,6 +52,11 @@ public final class TransitionConstructionScene extends Scene {
                 controller.setGameScene(GameScene.MAIN_MENU_OLD_2);
             }
         });
+    }
+
+    @Override
+    public void render(final List<GameEntity> gameEntities) {
+        // Nothing to render.
     }
 
 }

@@ -19,13 +19,14 @@ import model.command.MoveLeftCommand;
 import model.command.MoveRightCommand;
 import model.command.MoveUpCommand;
 import model.entities.GameEntity;
+import view.GameSceneInterface;
 import view.JavaFXView;
 import view.gamegui.subscene.GameSubScene;
 
 /**
  * Class for the game GUI. Here the user see the game on monitor.
  */
-public final class GameGuiScene extends Scene {
+public final class GameGuiScene extends Scene implements GameSceneInterface {
 
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
@@ -124,10 +125,7 @@ public final class GameGuiScene extends Scene {
         root.setBackground(background);
     }
 
-    /**
-     * Render the game scene.
-     * @param gameEntities entities of the game.
-     */
+    @Override
     public void render(final List<GameEntity> gameEntities) {
         enemyIcons.drawIcons(N_ENEMY_ICONS);
         lifePanel1.drawNLives(P1_LIVES);

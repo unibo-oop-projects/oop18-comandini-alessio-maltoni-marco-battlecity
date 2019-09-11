@@ -43,8 +43,7 @@ public final class JavaFXView implements View {
     private final Stage myStage;
 
     // The current scene.
-    private Scene currentScene;
-    private GameScene currentSceneType;
+    private GameSceneInterface currentScene;
 
     // The controller of the game.
     private final Controller controller;
@@ -116,8 +115,7 @@ public final class JavaFXView implements View {
             break;
         }
 
-        myStage.setScene(currentScene);
-        currentSceneType = scene;
+        myStage.setScene((Scene) currentScene);
     }
 
     @Override
@@ -127,8 +125,8 @@ public final class JavaFXView implements View {
 
     @Override
     public void renderCurrentScene(final List<GameEntity> gameEntities) {
-        if (currentSceneType.equals(GameScene.GAME_GUI) && !Platform.isFxApplicationThread()) {
-            Platform.runLater(() -> ((GameGuiScene) currentScene).render(gameEntities));
+        if (!Platform.isFxApplicationThread()) {
+            Platform.runLater(() -> this.currentScene.render(gameEntities));
         }
     }
 
