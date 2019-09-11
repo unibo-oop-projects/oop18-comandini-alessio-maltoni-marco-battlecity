@@ -7,7 +7,7 @@ import model.common.DimensionImpl;
 import model.entities.tankcomponents.TankComponent;
 
 public interface Tank extends GameEntity {
-    Dimension DEFAULT_TANK_DIMENSION = new DimensionImpl(0.7, 0.7);
+    Dimension DEFAULT_TANK_DIMENSION = new DimensionImpl(1.7, 1.7);
 
     void shoot();
 

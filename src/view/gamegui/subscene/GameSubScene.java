@@ -30,8 +30,8 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION / 1.27;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION / 1.27;
-    private static final double BLOCK_WIDTH = SCENE_WIDTH / 26;
-    private static final double BLOCK_HEIGHT = SCENE_HEIGHT / 26;
+    private static final double UNITY_WIDTH = SCENE_WIDTH / 26;
+    private static final double UNITY_HEIGHT = SCENE_HEIGHT / 26;
 
     // The controller of the game.
     private final Controller controller;
@@ -79,8 +79,10 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
     public void render(final List<GameEntity> gameEntities) {
         gc.clearRect(0, 0, SCENE_HEIGHT, SCENE_HEIGHT);
         gameEntities.forEach((e) -> {
-             gc.drawImage(fc.getSprite(e.getSprite()), e.getActualPosition().getX() * BLOCK_WIDTH,
-                     e.getActualPosition().getY() * BLOCK_HEIGHT, BLOCK_WIDTH, BLOCK_HEIGHT);
+            final double eWidth = e.getDimension().getWidth() * UNITY_WIDTH;
+            final double eHeight = e.getDimension().getHeight() * UNITY_HEIGHT;
+             gc.drawImage(fc.getSprite(e.getSprite()), e.getActualPosition().getX() * eWidth,
+                     e.getActualPosition().getY() * eHeight, eWidth, eHeight);
         });
     }
 
