@@ -75,7 +75,7 @@ public class GameSession {
      * and tank in the world aren't so much.
      */
     public final void populateOfEnemy() {
-        if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK || !this.currentLevel.getEnemy().isEmpty()) {
+        if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK && !this.currentLevel.getEnemy().isEmpty()) {
             final Tank temp = EnemyFactory.getEnemy(currentLevel.getEnemy().poll());
             temp.attach(
                     new InputComponent(aiManager.getNewEnemyAI(new DummyCommmandGenerator()).getCommandQueue(), temp));
