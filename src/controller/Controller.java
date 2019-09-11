@@ -7,6 +7,7 @@ import enums.GameMode;
 import enums.GameScene;
 import enums.Stage;
 import model.command.Command;
+import model.entities.GameEntity;
 
 /**
  *  Interface for the controller of the game.
@@ -62,8 +63,10 @@ public interface Controller {
 
     /**
      * Render the current scene.
+     * 
+     * @param gameEntities list of game entities
      */
-    void renderScene();
+    void renderScene(List<GameEntity> gameEntities);
 
     /**
      * Setter method for the lists of commands of the game.

@@ -10,6 +10,7 @@ import enums.GameMode;
 import enums.GameScene;
 import javafx.stage.Stage;
 import model.command.Command;
+import model.entities.GameEntity;
 import view.JavaFXView;
 import view.View;
 
@@ -20,6 +21,7 @@ import view.View;
 public final class ControllerImpl implements Controller {
 
     private enums.Stage currentStage;
+    private GameLoop engine;
     private GameMode mode;
     private final Stage myStage;
     private View view;
@@ -60,7 +62,7 @@ public final class ControllerImpl implements Controller {
         gameThread = null;
         gameRunning = false;
         commandList = null;
-        currentStage = enums.Stage.LEVEL_01;
+        currentStage = enums.Stage.LEVEL_20;
         view.initWindow();
         this.setGameScene(GameScene.MAIN_MENU_NEW);
         view.showWindow();
@@ -84,7 +86,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void startGame() {
         gameRunning = true;
-        final GameLoop engine = new GameLoopImpl(this);
+        engine = new GameLoopImpl(this);
         engine.setup();
         gameThread = new Thread((GameLoopImpl) engine);
         gameThread.setName("GameLoop Thread");
@@ -92,13 +94,18 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void renderScene() {
-        view.renderCurrentScene();
+    public void renderScene(final List<GameEntity> gameEntities) {
+        view.renderCurrentScene(gameEntities);
     }
 
     @Override
     public void stopGame() {
         gameRunning = false;
+        if (gameThread.isAlive()) {
+            gameThread.interrupt();
+            gameThread = null;
+            engine = null;
+        }
     }
 
     @Override

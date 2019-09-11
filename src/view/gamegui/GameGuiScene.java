@@ -1,5 +1,7 @@
 package view.gamegui;
 
+import java.util.List;
+
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
@@ -16,6 +18,7 @@ import model.command.MoveDownCommand;
 import model.command.MoveLeftCommand;
 import model.command.MoveRightCommand;
 import model.command.MoveUpCommand;
+import model.entities.GameEntity;
 import view.JavaFXView;
 import view.gamegui.subscene.GameSubScene;
 
@@ -123,14 +126,15 @@ public final class GameGuiScene extends Scene {
 
     /**
      * Render the game scene.
+     * @param gameEntities entities of the game.
      */
-    public void render() {
+    public void render(final List<GameEntity> gameEntities) {
         enemyIcons.drawIcons(N_ENEMY_ICONS);
         lifePanel1.drawNLives(P1_LIVES);
         if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             lifePanel2.drawNLives(P2_LIVES);
         }
-        gameSubScene.render();
+        gameSubScene.render(gameEntities);
     }
 
     /**

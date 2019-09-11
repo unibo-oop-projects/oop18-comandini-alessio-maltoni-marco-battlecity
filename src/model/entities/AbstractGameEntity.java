@@ -1,6 +1,7 @@
 package model.entities;
 
 import model.Movement;
+import model.MovementImpl;
 import model.Position;
 import enums.Sprite;
 
@@ -18,6 +19,7 @@ public abstract class AbstractGameEntity implements GameEntity {
     @Override
     public void updateState() {
         this.position.update(movement);
+        this.movement = new MovementImpl();
     }
 
     @Override

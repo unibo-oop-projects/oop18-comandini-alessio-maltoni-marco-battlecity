@@ -1,6 +1,9 @@
 package view;
 
+import java.util.List;
+
 import enums.GameScene;
+import model.entities.GameEntity;
 
 /**
  * The interface for the view.
@@ -26,7 +29,9 @@ public interface View {
 
     /**
      * Method that render the current scene.
+     * 
+     * @param gameEntities entities of the game.
      */
-    void renderCurrentScene();
+    void renderCurrentScene(List<GameEntity> gameEntities);
 
 }

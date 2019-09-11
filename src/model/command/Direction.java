@@ -1,7 +1,7 @@
 package model.command;
 
 public enum Direction {
-    UP(0, 1), DOWN(0, -1), LEFT(-1, 0), RIGHT(1, 0);
+    UP(0, -0.3), DOWN(0, 0.3), LEFT(-0.3, 0), RIGHT(0.3, 0);
 
     private double x;
     private double y;

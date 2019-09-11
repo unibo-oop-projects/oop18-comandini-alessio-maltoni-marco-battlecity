@@ -1,5 +1,7 @@
 package view;
 
+import java.util.List;
+
 import controller.Controller;
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
@@ -10,6 +12,7 @@ import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import model.entities.GameEntity;
 import view.gamegui.GameGuiScene;
 import view.gameover.GameOverScene;
 import view.mainmenu.MainMenuScene;
@@ -123,9 +126,9 @@ public final class JavaFXView implements View {
     }
 
     @Override
-    public void renderCurrentScene() {
+    public void renderCurrentScene(final List<GameEntity> gameEntities) {
         if (currentSceneType.equals(GameScene.GAME_GUI) && !Platform.isFxApplicationThread()) {
-            Platform.runLater(() -> ((GameGuiScene) currentScene).render());
+            Platform.runLater(() -> ((GameGuiScene) currentScene).render(gameEntities));
         }
     }
 

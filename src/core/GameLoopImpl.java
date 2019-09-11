@@ -9,6 +9,7 @@ import java.util.logging.Logger;
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
+import model.World;
 import model.command.Command;
 
 /**
@@ -22,8 +23,9 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     // The controller of the game.
     private final Controller controller;
     private static final Logger LOGGER = Logger.getLogger("GameLoop");
-
-    private List<Queue<Command>> playersCommands;
+    private final GameSession session;
+    private final World world;
+    private final List<Queue<Command>> playersCommands;
 
     /**
      * The constructor method.
@@ -32,27 +34,25 @@ public final class GameLoopImpl implements GameLoop, Runnable {
      */
     public GameLoopImpl(final Controller controller) {
         this.controller = controller;
-    }
-
-    /*
-    private GameSession session;
-    private World world;
-    private Queue<Level> levels; // TODO initialize this field from the files readed in the level folder
-     // TODO attach the input of the player from the controller
-    */
-
-    @Override
-    public void setup() {
-        controller.setGameScene(GameScene.GAME_GUI);
-
+        this.world = new World();
         playersCommands = new ArrayList<Queue<Command>>();
+        final Queue<Level> levels = new LinkedList<>();
+        levels.add(LevelFactoryUtils.getLevel(controller.getStage()));
         if (controller.getGameMode().equals(GameMode.ONE_PLAYER)) {
             playersCommands.add(new LinkedList<Command>());
         } else if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             playersCommands.add(new LinkedList<Command>());
             playersCommands.add(new LinkedList<Command>());
         }
+        this.session = new GameSession(this.world, levels, this.playersCommands);
+    }
+
+    @Override
+    public void setup() {
+        controller.setGameScene(GameScene.GAME_GUI);
+       
         controller.setCommandList(playersCommands);
+        this.session.nextLevelSetup();
     }
 
     @Override
@@ -64,8 +64,8 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     public void mainLoop() {
         long lastTime = System.currentTimeMillis();
         while (controller.isGameRunning()) {
-          final  long current = System.currentTimeMillis();
-          final  int elapsed = (int) (current - lastTime);
+            final long current = System.currentTimeMillis();
+            final int elapsed = (int) (current - lastTime);
             processInput();
             updateGame(elapsed);
             render();
@@ -80,7 +80,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
      * @param current the current time
      */
     private void waitForNextFrame(final long current) {
-       final long dt = System.currentTimeMillis() - current;
+        final long dt = System.currentTimeMillis() - current;
         if (dt < PERIOD) {
             try {
                 Thread.sleep(PERIOD - dt);
@@ -92,26 +92,27 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     @Override
     public void processInput() {
-        //LOGGER.log(Level.INFO, "..process input..");
+        // LOGGER.log(Level.INFO, "..process input..");
     }
 
     @Override
     public void updateGame(final int elapsed) {
-        //LOGGER.log(Level.INFO, "..update game: elapsed " + elapsed);
-        /*if (this.session.isLevelFinished()) {
-            // TODO notifica alla view del livello cambiato
-            if (this.session.hasOtherLevel()) {
-                this.session.nextLevelSetup();
-            }
+        // LOGGER.log(Level.INFO, "..update game: elapsed " + elapsed);
+
+//        if (this.session.isLevelFinished()) { // TODO notifica alla view del livello cambiato
+//            if (this.session.hasOtherLevel()) {
+//                this.session.nextLevelSetup();
+//            }
             this.world.updateState();
             this.session.populateOfEnemy();
             this.session.updateAI();
-        }*/
+     //   }
+
     }
 
     @Override
     public void render() {
-        controller.renderScene();
+        controller.renderScene(world.getWorldEntity());
     }
 
 }

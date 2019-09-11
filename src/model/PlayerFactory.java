@@ -8,6 +8,7 @@ import model.command.Command;
 import model.entities.Tank;
 import model.entities.TankImpl;
 import model.entities.tankcomponents.InputComponent;
+import model.entities.tankcomponents.SpeedComponent;
 
 /**
  * A factory who generate a player list.
@@ -41,7 +42,7 @@ public final class PlayerFactory {
 
     private static Player generateFirstPlayer(final Queue<Command> playerCommand) {
         final Tank tank = new TankImpl(Players.FIRST.getSprite(), Players.FIRST.getPosition());
-        tank.attach(new InputComponent(playerCommand, tank));
+        tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, 0.5));
         return new PlayerImpl(DEFAULT_LIFE, tank);
     }
 
@@ -52,8 +53,7 @@ public final class PlayerFactory {
     }
 
     private enum Players {
-        FIRST(new PositionImpl(), Sprite.PLAYER_TANK_YELLOW), SECOND(new PositionImpl(), Sprite.PLAYER_TANK_GREEN);
-
+        FIRST(new PositionImpl(13.0,13.0), Sprite.PLAYER_TANK_YELLOW), SECOND(new PositionImpl(), Sprite.PLAYER_TANK_GREEN);
         private Position position;
         private Sprite sprite;
 

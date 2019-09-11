@@ -16,6 +16,7 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import model.entities.Block;
+import model.entities.GameEntity;
 import view.JavaFXView;
 
 /**
@@ -39,8 +40,6 @@ public final class GameSubScene extends SubScene {
     private final StackPane root;
     // The context of the canvas;
     private final GraphicsContext gc;
-    // The blocks list;
-    private List<Block> blocks;
 
     /**
      * The constructor of the sub-scene.
@@ -63,7 +62,6 @@ public final class GameSubScene extends SubScene {
      */
     private void init() {
         setFill(Color.BLACK);
-        blocks = LevelFactoryUtils.getLevel(controller.getStage()).getMap();
         setRootBackground();
     }
 
@@ -78,12 +76,13 @@ public final class GameSubScene extends SubScene {
 
     /**
      * Render the sub-scene.
+     * @param gameEntities entities of the game.
      */
-    public void render() {
+    public void render(final List<GameEntity> gameEntities) {
         gc.clearRect(0, 0, SCENE_HEIGHT, SCENE_HEIGHT);
-        blocks.forEach((block) -> {
-             gc.drawImage(fc.getSprite(block.getSprite()), block.getActualPosition().getX() * BLOCK_WIDTH,
-                     block.getActualPosition().getY() * BLOCK_HEIGHT, BLOCK_WIDTH, BLOCK_HEIGHT);
+        gameEntities.forEach((e) -> {
+             gc.drawImage(fc.getSprite(e.getSprite()), e.getActualPosition().getX() * BLOCK_WIDTH,
+                     e.getActualPosition().getY() * BLOCK_HEIGHT, BLOCK_WIDTH, BLOCK_HEIGHT);
         });
     }
 
