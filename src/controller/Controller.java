@@ -1,12 +1,12 @@
 package controller;
 
 import java.util.List;
-import java.util.Queue;
 
+import controller.input.InputController;
 import enums.GameMode;
 import enums.GameScene;
+import enums.KeyInput;
 import enums.Stage;
-import model.command.Command;
 import model.entities.GameEntity;
 
 /**
@@ -62,18 +62,18 @@ public interface Controller {
     boolean isGameRunning();
 
     /**
-     * Method that notify a command to the first player.
+     * Method that notifies the controller when a key is pressed from the GUI.
      * 
-     * @param command the command to notify.
+     * @param keyPressed the key pressed.
      */
-    void notifyCommandPlayerOne(Command command);
+    void notifyKeyPressedEvent(KeyInput keyPressed);
 
     /**
-     * Method that notify a command to the second player.
+     * Method that notifies the controller when a key is released from the GUI.
      * 
-     * @param command the command to notify.
+     * @param keyReleased the key released.
      */
-    void notifyCommandPlayerTwo(Command command);
+    void notifyKeyReleasedEvent(KeyInput keyReleased);
 
     /**
      * Render the current scene.
@@ -81,13 +81,6 @@ public interface Controller {
      * @param gameEntities list of game entities
      */
     void renderScene(List<GameEntity> gameEntities);
-
-    /**
-     * Setter method for the lists of commands of the game.
-     * 
-     * @param commandList the lists of commands.
-     */
-    void setCommandList(List<Queue<Command>> commandList);
 
     /**
      * Setter method for the mode of the game.
@@ -102,6 +95,13 @@ public interface Controller {
      * @param scene the scene of the game to be set.
      */
     void setGameScene(GameScene scene);
+
+    /**
+     * Method that sets the input controllers of the players.
+     * 
+     *  @param inputControllers the controllers of the players.
+     */
+    void setInputControllers(List<InputController> inputControllers);
 
     /**
      * Set the next stage if exist.

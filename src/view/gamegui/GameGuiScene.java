@@ -5,6 +5,7 @@ import java.util.List;
 import controller.Controller;
 import enums.GameMode;
 import enums.GameScene;
+import enums.KeyInput;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -13,11 +14,6 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
-import model.command.FireCommand;
-import model.command.MoveDownCommand;
-import model.command.MoveLeftCommand;
-import model.command.MoveRightCommand;
-import model.command.MoveUpCommand;
 import model.entities.GameEntity;
 import view.GameSceneInterface;
 import view.JavaFXView;
@@ -114,6 +110,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         root.getChildren().add(stagePanel);
 
         setKeyPressed();
+        setKeyReleased();
     }
 
     /**
@@ -145,23 +142,23 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
             if (controller.getGameMode().equals(GameMode.ONE_PLAYER) || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
                 // Up Arrow Key.
                 if (event.getCode() == KeyCode.UP) {
-                    controller.notifyCommandPlayerOne(new MoveUpCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.UP_PLAYER_ONE);
                 }
                 // Right Arrow Key.
                 if (event.getCode() == KeyCode.RIGHT) {
-                    controller.notifyCommandPlayerOne(new MoveRightCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.RIGHT_PLAYER_ONE);
                 }
                 // Down Arrow Key.
                 if (event.getCode() == KeyCode.DOWN) {
-                    controller.notifyCommandPlayerOne(new MoveDownCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.DOWN_PLAYER_ONE);
                 }
                 // Left Arrow Key.
                 if (event.getCode() == KeyCode.LEFT) {
-                    controller.notifyCommandPlayerOne(new MoveLeftCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.LEFT_PLAYER_ONE);
                 }
                 // Space Bar Key.
                 if (event.getCode() == KeyCode.SPACE) {
-                    controller.notifyCommandPlayerOne(new FireCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.FIRE_PLAYER_ONE);
                 }
             }
 
@@ -169,23 +166,23 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
             if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
                 // W Key.
                 if (event.getCode() == KeyCode.W) {
-                    controller.notifyCommandPlayerTwo(new MoveUpCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.UP_PLAYER_TWO);
                 }
                 // D Key.
                 if (event.getCode() == KeyCode.D) {
-                    controller.notifyCommandPlayerTwo(new MoveRightCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.RIGHT_PLAYER_TWO);
                 }
                 // S Key.
                 if (event.getCode() == KeyCode.S) {
-                    controller.notifyCommandPlayerTwo(new MoveDownCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.DOWN_PLAYER_TWO);
                 }
                 // A Key.
                 if (event.getCode() == KeyCode.A) {
-                    controller.notifyCommandPlayerTwo(new MoveLeftCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.LEFT_PLAYER_TWO);
                 }
                 // F Key.
                 if (event.getCode() == KeyCode.F) {
-                    controller.notifyCommandPlayerTwo(new FireCommand());
+                    controller.notifyKeyPressedEvent(KeyInput.FIRE_PLAYER_TWO);
                 }
             }
 
@@ -195,6 +192,62 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
             if (event.getCode() == KeyCode.ENTER) {
                 controller.stopGame();
                 controller.setGameScene(GameScene.POINTS_RECAP);
+            }
+        });
+    }
+
+    /**
+     * Set the behavior of the menu when a key is released.
+     */
+    private void setKeyReleased() {
+        setOnKeyReleased(event -> {
+
+            /* COMMANDS FOR PLAYER ONE */
+            if (controller.getGameMode().equals(GameMode.ONE_PLAYER) || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+                // Up Arrow Key.
+                if (event.getCode() == KeyCode.UP) {
+                    controller.notifyKeyReleasedEvent(KeyInput.UP_PLAYER_ONE);
+                }
+                // Right Arrow Key.
+                if (event.getCode() == KeyCode.RIGHT) {
+                    controller.notifyKeyReleasedEvent(KeyInput.RIGHT_PLAYER_ONE);
+                }
+                // Down Arrow Key.
+                if (event.getCode() == KeyCode.DOWN) {
+                    controller.notifyKeyReleasedEvent(KeyInput.DOWN_PLAYER_ONE);
+                }
+                // Left Arrow Key.
+                if (event.getCode() == KeyCode.LEFT) {
+                    controller.notifyKeyReleasedEvent(KeyInput.LEFT_PLAYER_ONE);
+                }
+                // Space Bar Key.
+                if (event.getCode() == KeyCode.SPACE) {
+                    controller.notifyKeyReleasedEvent(KeyInput.FIRE_PLAYER_ONE);
+                }
+            }
+
+            /* COMMANDS FOR PLAYER TWO */
+            if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+                // W Key.
+                if (event.getCode() == KeyCode.W) {
+                    controller.notifyKeyReleasedEvent(KeyInput.UP_PLAYER_TWO);
+                }
+                // D Key.
+                if (event.getCode() == KeyCode.D) {
+                    controller.notifyKeyReleasedEvent(KeyInput.RIGHT_PLAYER_TWO);
+                }
+                // S Key.
+                if (event.getCode() == KeyCode.S) {
+                    controller.notifyKeyReleasedEvent(KeyInput.DOWN_PLAYER_TWO);
+                }
+                // A Key.
+                if (event.getCode() == KeyCode.A) {
+                    controller.notifyKeyReleasedEvent(KeyInput.LEFT_PLAYER_TWO);
+                }
+                // F Key.
+                if (event.getCode() == KeyCode.F) {
+                    controller.notifyKeyReleasedEvent(KeyInput.FIRE_PLAYER_TWO);
+                }
             }
         });
     }

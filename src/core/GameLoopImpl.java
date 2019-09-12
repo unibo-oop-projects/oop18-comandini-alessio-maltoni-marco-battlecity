@@ -50,7 +50,6 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     @Override
     public void setup() {
         controller.setGameScene(GameScene.GAME_GUI);
-        controller.setCommandList(playersCommands);
         this.session.nextLevelSetup();
     }
 
