@@ -1,6 +1,6 @@
 package model.common;
 
-public class PositionImpl implements Position {
+public final class PositionImpl implements Position {
 
     private double xPosition;
     private double yPosition;
@@ -15,8 +15,8 @@ public class PositionImpl implements Position {
         yPosition = y;
     }
 
-    public PositionImpl(Position position) {
-        this(position.getX(),position.getY());
+    public PositionImpl(final Position position) {
+        this(position.getX(), position.getY());
     }
 
     @Override
@@ -60,7 +60,7 @@ public class PositionImpl implements Position {
             return false;
         if (getClass() != obj.getClass())
             return false;
-       final  PositionImpl other = (PositionImpl) obj;
+        final PositionImpl other = (PositionImpl) obj;
         if (Double.doubleToLongBits(xPosition) != Double.doubleToLongBits(other.xPosition))
             return false;
         if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition))

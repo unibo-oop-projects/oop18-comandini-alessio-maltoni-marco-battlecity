@@ -19,6 +19,8 @@ import model.entities.tankcomponents.SpeedComponent;
 public final class PlayerFactory {
 
     private static final int DEFAULT_LIFE = 2;
+    private static final Position DEFAULT_FIRST_PLAYER_POSITION = new PositionImpl(8.0, 24.4);
+    private static final Position DEFAULT_SECOND_PLAYER_POSITION = new PositionImpl(16.0, 24.4);
 
     private PlayerFactory() {
     }
@@ -55,7 +57,8 @@ public final class PlayerFactory {
     }
 
     private enum Players {
-        FIRST(new PositionImpl(8.0,24.4), Sprite.PLAYER_TANK_YELLOW), SECOND(new PositionImpl(16.0,24.4), Sprite.PLAYER_TANK_GREEN);
+        FIRST(DEFAULT_FIRST_PLAYER_POSITION, Sprite.PLAYER_TANK_YELLOW),
+        SECOND(DEFAULT_SECOND_PLAYER_POSITION, Sprite.PLAYER_TANK_GREEN);
         private Position position;
         private Sprite sprite;
 

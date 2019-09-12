@@ -13,6 +13,8 @@ public interface Block extends GameEntity {
     enum Type {
         WALL(), IRON(), GRASS(), WATER(), ICE(), BASE(BASE_BLOCK_DIMENSION);
 
+        private final Dimension dimension;
+
         private Type() {
             this.dimension = DEFALULT_BLOCK_DIMENSION;
         }
@@ -20,8 +22,6 @@ public interface Block extends GameEntity {
         private Type(Dimension dimension) {
             this.dimension = dimension;
         }
-
-        final Dimension dimension;
 
         Dimension getDimension() {
             return dimension;

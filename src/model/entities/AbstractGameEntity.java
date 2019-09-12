@@ -71,7 +71,7 @@ public abstract class AbstractGameEntity implements GameEntity {
         return this.direction;
     }
 
-    public final void setDirection(Direction direction) {
+    public final void setDirection(final Direction direction) {
         this.direction = Optional.ofNullable(direction);
     }
 }

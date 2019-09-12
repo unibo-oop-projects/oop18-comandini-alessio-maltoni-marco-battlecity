@@ -5,8 +5,8 @@ import model.entities.Tank;
 public class SpeedComponent implements TankComponent {
 
     private static final double DEFAULT_SPEED_BOOSTER = 2;
-    final private Tank attachedTank;
-    final private double speed;
+    private final Tank attachedTank;
+    private final double speed;
 
     public SpeedComponent(final Tank attachedTank) {
         this(attachedTank, DEFAULT_SPEED_BOOSTER);

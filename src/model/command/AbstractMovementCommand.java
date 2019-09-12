@@ -4,7 +4,7 @@ import model.entities.Tank;
 
 public class AbstractMovementCommand implements Command {
 
-    final private Direction direction;
+    private final  Direction direction;
 
     public AbstractMovementCommand(final Direction direction) {
         this.direction = direction;
