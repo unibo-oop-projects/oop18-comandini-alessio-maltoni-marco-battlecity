@@ -79,7 +79,6 @@ public class GameSession {
             final Tank temp = EnemyFactory.getEnemy(currentLevel.getEnemy().poll());
             temp.attach(
                     new InputComponent(aiManager.getNewEnemyAI(new DummyCommmandGenerator()).getCommandQueue(), temp));
-            // TODO set default spawn position for every new tank.
             this.world.addEnemy(temp);
         }
     }
