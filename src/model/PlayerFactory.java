@@ -55,7 +55,7 @@ public final class PlayerFactory {
     }
 
     private enum Players {
-        FIRST(new PositionImpl(8.0,24.3), Sprite.PLAYER_TANK_YELLOW), SECOND(new PositionImpl(), Sprite.PLAYER_TANK_GREEN);
+        FIRST(new PositionImpl(8.0,24.4), Sprite.PLAYER_TANK_YELLOW), SECOND(new PositionImpl(16.0,24.4), Sprite.PLAYER_TANK_GREEN);
         private Position position;
         private Sprite sprite;
 
