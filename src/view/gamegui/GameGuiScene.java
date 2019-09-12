@@ -64,7 +64,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     public GameGuiScene(final Controller controller) {
         super(new AnchorPane(), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
-        this.gameSubScene = new GameSubScene(this.controller);
+        this.gameSubScene = new GameSubScene();
         this.enemyIcons = new EnemyIconsPanel();
         this.lifePanel1 = new LifePanel(1);
         if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
