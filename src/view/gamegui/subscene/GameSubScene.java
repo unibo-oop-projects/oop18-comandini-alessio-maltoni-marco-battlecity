@@ -2,18 +2,21 @@ package view.gamegui.subscene;
 
 import java.util.List;
 
-import controller.Controller;
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
 import javafx.geometry.Insets;
+import javafx.scene.SnapshotParameters;
 import javafx.scene.SubScene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import model.command.Direction;
 import model.entities.GameEntity;
 import view.GameSceneInterface;
 import view.JavaFXView;
@@ -30,9 +33,11 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION / 1.27;
     private static final double UNITY_WIDTH = SCENE_WIDTH / 26;
     private static final double UNITY_HEIGHT = SCENE_HEIGHT / 26;
+    private static final double ROTATE_UP = 0.0;
+    private static final double ROTATE_RIGHT = 90.0;
+    private static final double ROTATE_DOWN = 180.0;
+    private static final double ROTATE_LEFT = 270.0;
 
-    // The controller of the game.
-    private final Controller controller;
     // The file controller.
     private final FileController fc;
     // The root of the scene;
@@ -42,12 +47,9 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
 
     /**
      * The constructor of the sub-scene.
-     * 
-     * @param controller the controller of the game.
      */
-    public GameSubScene(final Controller controller) {
+    public GameSubScene() {
         super(new StackPane(), SCENE_WIDTH, SCENE_HEIGHT);
-        this.controller = controller;
         this.fc = new FileControllerImpl();
         this.root = (StackPane) getRoot();
         final Canvas myCanvas = new Canvas(SCENE_WIDTH, SCENE_HEIGHT);
@@ -79,9 +81,29 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
         gameEntities.forEach((e) -> {
             final double eWidth = e.getDimension().getWidth() * UNITY_WIDTH;
             final double eHeight = e.getDimension().getHeight() * UNITY_HEIGHT;
-             gc.drawImage(fc.getSprite(e.getSprite()), e.getActualPosition().getX() * UNITY_WIDTH,
+            Image sprite = fc.getSprite(e.getSprite());
+            if (e.getDirection().isPresent()) {
+                if (e.getDirection().get().equals(Direction.UP)) {
+                    sprite = rotateSprite(sprite, ROTATE_UP);
+                } else if (e.getDirection().get().equals(Direction.RIGHT)) {
+                    sprite = rotateSprite(sprite, ROTATE_RIGHT);
+                } else if (e.getDirection().get().equals(Direction.DOWN)) {
+                    sprite = rotateSprite(sprite, ROTATE_DOWN);
+                } else if (e.getDirection().get().equals(Direction.LEFT)) {
+                    sprite = rotateSprite(sprite, ROTATE_LEFT);
+                }
+            }
+             gc.drawImage(sprite, e.getActualPosition().getX() * UNITY_WIDTH,
                      e.getActualPosition().getY() * UNITY_HEIGHT, eWidth, eHeight);
         });
+    }
+
+    private Image rotateSprite(final Image sprite, final double rotation) {
+        final ImageView iv = new ImageView(sprite);
+        iv.setRotate(rotation);
+        final SnapshotParameters params = new SnapshotParameters();
+        params.setFill(Color.TRANSPARENT);
+        return iv.snapshot(params, null);
     }
 
 }
