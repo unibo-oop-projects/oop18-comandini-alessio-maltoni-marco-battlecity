@@ -4,6 +4,7 @@ import java.util.List;
 
 import controller.file.utilities.ResourceManager;
 import controller.input.InputController;
+import controller.input.KeyboardInputController;
 import core.GameLoop;
 import core.GameLoopImpl;
 import enums.GameMode;
@@ -155,10 +156,10 @@ public final class ControllerImpl implements Controller {
     public void notifyKeyPressedEvent(final KeyInput keyPressed) {
         if ((this.mode.equals(GameMode.ONE_PLAYER) || this.mode.equals(GameMode.TWO_PLAYER))
                 && (inputControllers != null) && (inputControllers.size() == 1 || inputControllers.size() == 2)) {
-
+            ((KeyboardInputController) inputControllers.get(0)).notifyKeyPressed(keyPressed);
         }
         if (this.mode.equals(GameMode.TWO_PLAYER) && inputControllers != null && inputControllers.size() == 2) {
-
+            ((KeyboardInputController) inputControllers.get(1)).notifyKeyPressed(keyPressed);
         }
     }
 
@@ -166,10 +167,10 @@ public final class ControllerImpl implements Controller {
     public void notifyKeyReleasedEvent(final KeyInput keyReleased) {
         if ((this.mode.equals(GameMode.ONE_PLAYER) || this.mode.equals(GameMode.TWO_PLAYER))
                 && (inputControllers != null) && (inputControllers.size() == 1 || inputControllers.size() == 2)) {
-
+            ((KeyboardInputController) inputControllers.get(0)).notifyKeyReleased(keyReleased);
         }
         if (this.mode.equals(GameMode.TWO_PLAYER) && inputControllers != null && inputControllers.size() == 2) {
-
+            ((KeyboardInputController) inputControllers.get(1)).notifyKeyReleased(keyReleased);
         }
     }
 

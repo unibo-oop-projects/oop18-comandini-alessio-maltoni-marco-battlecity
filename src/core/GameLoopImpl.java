@@ -4,13 +4,20 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
-import java.util.logging.Logger;
 
 import controller.Controller;
+import controller.input.InputController;
+import controller.input.KeyboardInputController;
 import enums.GameMode;
 import enums.GameScene;
+import enums.KeyInput;
 import model.World;
 import model.command.Command;
+import model.command.FireCommand;
+import model.command.MoveDownCommand;
+import model.command.MoveLeftCommand;
+import model.command.MoveRightCommand;
+import model.command.MoveUpCommand;
 
 /**
  * The Game Loop class. The game run here.
@@ -22,10 +29,10 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     // The controller of the game.
     private final Controller controller;
-    private static final Logger LOGGER = Logger.getLogger("GameLoop");
     private final GameSession session;
     private final World world;
     private final List<Queue<Command>> playersCommands;
+    private final List<InputController> inputControllers;
 
     /**
      * The constructor method.
@@ -35,14 +42,21 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     public GameLoopImpl(final Controller controller) {
         this.controller = controller;
         this.world = new World();
-        playersCommands = new ArrayList<Queue<Command>>();
+        this.playersCommands = new ArrayList<Queue<Command>>();
+        this.inputControllers = new ArrayList<InputController>();
         final Queue<Level> levels = new LinkedList<>();
         levels.add(LevelFactoryUtils.getLevel(controller.getCurrentStage()));
         if (controller.getGameMode().equals(GameMode.ONE_PLAYER)) {
             playersCommands.add(new LinkedList<Command>());
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE,
+                    KeyInput.DOWN_PLAYER_ONE, KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
         } else if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             playersCommands.add(new LinkedList<Command>());
             playersCommands.add(new LinkedList<Command>());
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE,
+                    KeyInput.DOWN_PLAYER_ONE, KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_TWO,
+                    KeyInput.DOWN_PLAYER_TWO, KeyInput.LEFT_PLAYER_TWO, KeyInput.RIGHT_PLAYER_TWO, KeyInput.FIRE_PLAYER_TWO));
         }
         this.session = new GameSession(this.world, levels, this.playersCommands);
     }
@@ -50,6 +64,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     @Override
     public void setup() {
         controller.setGameScene(GameScene.GAME_GUI);
+        controller.setInputControllers(inputControllers);
         this.session.nextLevelSetup();
     }
 
@@ -90,12 +105,37 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     @Override
     public void processInput() {
-        // LOGGER.log(Level.INFO, "..process input..");
+        if (controller.getGameMode().equals(GameMode.ONE_PLAYER) || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            if (inputControllers.get(0).isMoveLeft()) {
+                playersCommands.get(0).add(new MoveLeftCommand());
+            } else if (inputControllers.get(0).isMoveRight()) {
+                playersCommands.get(0).add(new MoveRightCommand());
+            } else if (inputControllers.get(0).isMoveUp()) {
+                playersCommands.get(0).add(new MoveUpCommand());
+            } else if (inputControllers.get(0).isMoveDown()) {
+                playersCommands.get(0).add(new MoveDownCommand());
+            } else if (inputControllers.get(0).isFire()) {
+                playersCommands.get(0).add(new FireCommand());
+            }
+        }
+        if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            if (inputControllers.get(1).isMoveLeft()) {
+                playersCommands.get(1).add(new MoveLeftCommand());
+            } else if (inputControllers.get(1).isMoveRight()) {
+                playersCommands.get(1).add(new MoveRightCommand());
+            } else if (inputControllers.get(1).isMoveUp()) {
+                playersCommands.get(1).add(new MoveUpCommand());
+            } else if (inputControllers.get(1).isMoveDown()) {
+                playersCommands.get(1).add(new MoveDownCommand());
+            } else if (inputControllers.get(1).isFire()) {
+                playersCommands.get(1).add(new FireCommand());
+            }
+        }
+
     }
 
     @Override
     public void updateGame(final int elapsed) {
-        // LOGGER.log(Level.INFO, "..update game: elapsed " + elapsed);
 
 //        if (this.session.isLevelFinished()) { // TODO notifica alla view del livello cambiato
 //            if (this.session.hasOtherLevel()) {
