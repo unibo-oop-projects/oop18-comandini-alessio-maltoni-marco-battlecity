@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import com.sun.javafx.scene.control.skin.FXVK.Type;
 
 import enums.Sprite;
 import model.common.Position;

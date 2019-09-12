@@ -1,6 +1,9 @@
 package model.entities;
 
+import java.util.Optional;
+
 import enums.Sprite;
+import model.command.Direction;
 import model.common.Dimension;
 import model.common.Movement;
 import model.common.MovementImpl;
@@ -11,6 +14,7 @@ public abstract class AbstractGameEntity implements GameEntity {
     private Movement movement;
     private final Dimension dimension;
     private Sprite sprite;
+    private Optional<Direction> direction;
 
     public AbstractGameEntity(final Sprite sprite, final Position position, final Movement movement,
             final Dimension dimension) {
@@ -18,6 +22,7 @@ public abstract class AbstractGameEntity implements GameEntity {
         this.position = position;
         this.movement = movement;
         this.dimension = dimension;
+        this.direction = Optional.empty();
     }
 
     @Override
@@ -60,5 +65,13 @@ public abstract class AbstractGameEntity implements GameEntity {
     public final Dimension getDimension() {
         return this.dimension;
 
+    }
+
+    public final Optional<Direction> getDirection() {
+        return this.direction;
+    }
+
+    public final void setDirection(Direction direction) {
+        this.direction = Optional.ofNullable(direction);
     }
 }

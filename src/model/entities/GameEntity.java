@@ -1,8 +1,12 @@
 package model.entities;
 
+import model.command.Direction;
 import model.common.Dimension;
 import model.common.Movement;
 import model.common.Position;
+
+import java.util.Optional;
+
 import enums.Sprite;
 
 public interface GameEntity {
@@ -22,4 +26,8 @@ public interface GameEntity {
     void setSprite(Sprite sprite);
 
     Dimension getDimension();
+
+    Optional<Direction> getDirection();
+
+    void setDirection(Direction direction);
 }

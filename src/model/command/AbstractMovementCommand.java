@@ -13,7 +13,7 @@ public class AbstractMovementCommand implements Command {
     @Override
     public void execute(final Tank tank) {
         tank.getActualMovement().setMovement(direction.getX(), direction.getY());
-
+        tank.setDirection(direction);
     }
 
 }
