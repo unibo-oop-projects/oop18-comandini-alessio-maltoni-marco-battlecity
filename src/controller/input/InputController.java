@@ -30,4 +30,10 @@ public interface InputController {
      */
     boolean isMoveLeft();
 
+    /**
+     * Method that returns true if fire is set, false otherwise.
+     * @return true if fire is set, false otherwise.
+     */
+    boolean isFire();
+
 }
