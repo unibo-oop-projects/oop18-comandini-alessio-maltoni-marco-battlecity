@@ -1,6 +1,6 @@
 package model.common;
 
-public class MovementImpl implements Movement {
+public final class MovementImpl implements Movement {
 
     private static final double DEFAULT_POSITION = 0;
     private double xMovement;
@@ -52,14 +52,14 @@ public class MovementImpl implements Movement {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(final Object obj) {
         if (this == obj)
             return true;
         if (obj == null)
             return false;
         if (getClass() != obj.getClass())
             return false;
-        MovementImpl other = (MovementImpl) obj;
+        final MovementImpl other = (MovementImpl) obj;
         if (Double.doubleToLongBits(xMovement) != Double.doubleToLongBits(other.xMovement))
             return false;
         if (Double.doubleToLongBits(yMovement) != Double.doubleToLongBits(other.yMovement))

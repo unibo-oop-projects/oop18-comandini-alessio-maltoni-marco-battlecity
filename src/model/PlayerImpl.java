@@ -10,15 +10,15 @@ import model.entities.Tank;
 import model.entities.TankImpl;
 import model.entities.tankcomponents.InputComponent;
 
-public class PlayerImpl implements Player {
-    final Position initialPosition;
+public final class PlayerImpl implements Player {
+    private final Position initialPosition;
     private int points;
     private int life;
-    final private Tank playerTank;
+    private final Tank playerTank;
 
     public PlayerImpl(final int life, final Tank playerTank) {
         this.playerTank = playerTank;
-        this.initialPosition= new PositionImpl(playerTank.getActualPosition());
+        this.initialPosition = new PositionImpl(playerTank.getActualPosition());
         this.points = 0;
         this.life = life;
     }
@@ -40,7 +40,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public void initializeTankPosition() {
-       this.playerTank.setPosition(initialPosition);
+        this.playerTank.setPosition(initialPosition);
     }
 
 }

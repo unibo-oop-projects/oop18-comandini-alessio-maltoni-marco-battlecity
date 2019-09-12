@@ -9,7 +9,7 @@ import model.common.PositionImpl;
 import model.entities.tankcomponents.TankComponent;
 import enums.Sprite;
 
-public class TankImpl extends AbstractGameEntity implements Tank {
+public final class TankImpl extends AbstractGameEntity implements Tank {
 
     private final List<TankComponent> componentList;
 
@@ -19,7 +19,7 @@ public class TankImpl extends AbstractGameEntity implements Tank {
 
     }
 
-    public TankImpl(Sprite sprite) {
+    public TankImpl(final Sprite sprite) {
         this(sprite, new PositionImpl());
     }
 
