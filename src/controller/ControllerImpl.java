@@ -1,15 +1,16 @@
 package controller;
 
 import java.util.List;
-import java.util.Queue;
 
 import controller.file.utilities.ResourceManager;
+import controller.input.InputController;
+import controller.input.KeyboardInputController;
 import core.GameLoop;
 import core.GameLoopImpl;
 import enums.GameMode;
 import enums.GameScene;
+import enums.KeyInput;
 import javafx.stage.Stage;
-import model.command.Command;
 import model.entities.GameEntity;
 import view.JavaFXView;
 import view.View;
@@ -27,7 +28,7 @@ public final class ControllerImpl implements Controller {
     private View view;
     private Thread gameThread;
     private boolean gameRunning;
-    private List<Queue<Command>> commandList;
+    private List<InputController> inputControllers;
 
     /**
      * Constructor method for the Controller.
@@ -61,7 +62,7 @@ public final class ControllerImpl implements Controller {
         mode = GameMode.INDEFINITE;
         gameThread = null;
         gameRunning = false;
-        commandList = null;
+        inputControllers = null;
         currentStage = this.getMinStage();
         view.initWindow();
         this.setGameScene(GameScene.MAIN_MENU_NEW);
@@ -114,26 +115,6 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void setCommandList(final List<Queue<Command>> commandList) {
-        this.commandList = commandList;
-    }
-
-    @Override
-    public void notifyCommandPlayerOne(final Command command) {
-        if ((this.mode.equals(GameMode.ONE_PLAYER) || this.mode.equals(GameMode.TWO_PLAYER))
-                && (commandList.size() == 1 || commandList.size() == 2)) {
-            commandList.get(0).add(command);
-        }
-    }
-
-    @Override
-    public void notifyCommandPlayerTwo(final Command command) {
-        if (this.mode.equals(GameMode.TWO_PLAYER) && commandList.size() == 2) {
-            commandList.get(1).add(command);
-        }
-    }
-
-    @Override
     public void setNextStage() {
         final int n = this.currentStage.getStageNumber() + 1;
         for (final enums.Stage s : enums.Stage.values()) {
@@ -169,6 +150,33 @@ public final class ControllerImpl implements Controller {
     @Override
     public enums.Stage getMinStage() {
         return enums.Stage.LEVEL_01;
+    }
+
+    @Override
+    public void notifyKeyPressedEvent(final KeyInput keyPressed) {
+        if ((this.mode.equals(GameMode.ONE_PLAYER) || this.mode.equals(GameMode.TWO_PLAYER))
+                && (inputControllers != null) && (inputControllers.size() == 1 || inputControllers.size() == 2)) {
+            ((KeyboardInputController) inputControllers.get(0)).notifyKeyPressed(keyPressed);
+        }
+        if (this.mode.equals(GameMode.TWO_PLAYER) && inputControllers != null && inputControllers.size() == 2) {
+            ((KeyboardInputController) inputControllers.get(1)).notifyKeyPressed(keyPressed);
+        }
+    }
+
+    @Override
+    public void notifyKeyReleasedEvent(final KeyInput keyReleased) {
+        if ((this.mode.equals(GameMode.ONE_PLAYER) || this.mode.equals(GameMode.TWO_PLAYER))
+                && (inputControllers != null) && (inputControllers.size() == 1 || inputControllers.size() == 2)) {
+            ((KeyboardInputController) inputControllers.get(0)).notifyKeyReleased(keyReleased);
+        }
+        if (this.mode.equals(GameMode.TWO_PLAYER) && inputControllers != null && inputControllers.size() == 2) {
+            ((KeyboardInputController) inputControllers.get(1)).notifyKeyReleased(keyReleased);
+        }
+    }
+
+    @Override
+    public void setInputControllers(final List<InputController> inputControllers) {
+        this.inputControllers = inputControllers;
     }
 
 }
