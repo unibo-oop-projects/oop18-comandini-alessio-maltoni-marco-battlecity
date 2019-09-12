@@ -37,7 +37,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
         this.world = new World();
         playersCommands = new ArrayList<Queue<Command>>();
         final Queue<Level> levels = new LinkedList<>();
-        levels.add(LevelFactoryUtils.getLevel(controller.getStage()));
+        levels.add(LevelFactoryUtils.getLevel(controller.getCurrentStage()));
         if (controller.getGameMode().equals(GameMode.ONE_PLAYER)) {
             playersCommands.add(new LinkedList<Command>());
         } else if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {

@@ -294,7 +294,7 @@ public class PointsRecapPanel extends BorderPane {
         totalText.setAlignment(Pos.CENTER);
         totalText.getChildren().addAll(hiScore, scoreNumber);
 
-        final Text stage = PointsRecapUtils.createText("STAGE " + Integer.toString(controller.getStageNumber()), Color.WHITE);
+        final Text stage = PointsRecapUtils.createText("STAGE " + Integer.toString(controller.getCurrentStageNumber()), Color.WHITE);
 
         topPane.getChildren().addAll(totalText, stage);
         setTop(topPane);

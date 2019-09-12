@@ -19,17 +19,22 @@ public final class Transition1PScene extends Scene implements GameSceneInterface
     // Scene Magic Numbers.
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
+    private static final String SELECT = "SELECT STAGE";
+    private static final String STAGE = "STAGE ";
+    private static final String MODE = "ONE PLAYER MODE";
 
     // The controller of the game.
     private final Controller controller;
+    private final TransitionPanel root;
 
     /**
      * Constructor method.
      * @param controller the controller of the game.
      */
     public Transition1PScene(final Controller controller) {
-        super(new TransitionPanel("STAGE " + controller.getStageNumber()), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new TransitionPanel(false, true, SELECT, STAGE + Integer.toString(controller.getCurrentStageNumber()), MODE), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
+        this.root = (TransitionPanel) getRoot();
         init();
     }
 
@@ -49,6 +54,24 @@ public final class Transition1PScene extends Scene implements GameSceneInterface
             if (event.getCode() == KeyCode.ENTER) {
                 controller.setGameMode(GameMode.ONE_PLAYER);
                 controller.startGame();
+            }
+            // Event for the Left Key pressed.
+            if (event.getCode() == KeyCode.LEFT) {
+                controller.setPreviousStage();
+                if (controller.getCurrentStage().equals(controller.getMinStage())) {
+                    root.setText(false, true, SELECT, STAGE + Integer.toString(controller.getCurrentStageNumber()), MODE);
+                } else {
+                    root.setText(true, true, SELECT, STAGE + Integer.toString(controller.getCurrentStageNumber()), MODE);
+                }
+            }
+            // Event for the Right Key pressed.
+            if (event.getCode() == KeyCode.RIGHT) {
+                controller.setNextStage();
+                if (controller.getCurrentStage().equals(controller.getMaxStage())) {
+                    root.setText(true, false, SELECT, STAGE + Integer.toString(controller.getCurrentStageNumber()), MODE);
+                } else {
+                    root.setText(true, true, SELECT, STAGE + Integer.toString(controller.getCurrentStageNumber()), MODE);
+                }
             }
         });
     }

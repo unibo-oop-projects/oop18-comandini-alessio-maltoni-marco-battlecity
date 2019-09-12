@@ -29,7 +29,7 @@ public final class Transition2PScene extends Scene implements GameSceneInterface
      * @param controller the controller of the game.
      */
     public Transition2PScene(final Controller controller) {
-        super(new TransitionPanel(" 2 PLAYERS MODE ", "NOT IMPLEMENTED"), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new TransitionPanel(false, false, " 2 PLAYERS MODE ", "NOT IMPLEMENTED"), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
         init();
     }

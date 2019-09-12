@@ -54,7 +54,7 @@ public final class PointsRecapUtils {
      * @return the arrow image view with left direction.
      */
     public static ImageView getLeftArrowImageView() {
-        final ImageView iv = new ImageView(FILE_CONTROLLER.getSceneImage(SceneImage.ARROW));
+        final ImageView iv = new ImageView(FILE_CONTROLLER.getSceneImage(SceneImage.ARROW_WHITE));
         iv.setRotate(LEFT_ARROW_ROTATE);
         iv.setFitWidth(ARROW_WIDTH);
         iv.setFitHeight(ARROW_HEIGHT);
@@ -66,7 +66,7 @@ public final class PointsRecapUtils {
      * @return the arrow image view with right direction.
      */
     public static ImageView getRightArrowImageView() {
-        final ImageView iv = new ImageView(FILE_CONTROLLER.getSceneImage(SceneImage.ARROW));
+        final ImageView iv = new ImageView(FILE_CONTROLLER.getSceneImage(SceneImage.ARROW_WHITE));
         iv.setRotate(RIGHT_ARROW_ROTATE);
         iv.setFitWidth(ARROW_WIDTH);
         iv.setFitHeight(ARROW_HEIGHT);

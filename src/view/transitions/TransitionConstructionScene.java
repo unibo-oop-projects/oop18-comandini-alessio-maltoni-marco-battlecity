@@ -29,7 +29,7 @@ public final class TransitionConstructionScene extends Scene implements GameScen
      * @param controller the controller of the game.
      */
     public TransitionConstructionScene(final Controller controller) {
-        super(new TransitionPanel("CONSTRUCTION MODE", "NOT IMPLEMENTED"), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new TransitionPanel(false, false, "CONSTRUCTION MODE", "NOT IMPLEMENTED"), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
         init();
     }

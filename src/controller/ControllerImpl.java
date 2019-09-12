@@ -45,12 +45,12 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public enums.Stage getStage() {
+    public enums.Stage getCurrentStage() {
         return currentStage;
     }
 
     @Override
-    public int getStageNumber() {
+    public int getCurrentStageNumber() {
         return this.currentStage.getStageNumber();
     }
 
@@ -62,7 +62,7 @@ public final class ControllerImpl implements Controller {
         gameThread = null;
         gameRunning = false;
         commandList = null;
-        currentStage = enums.Stage.LEVEL_20;
+        currentStage = this.getMinStage();
         view.initWindow();
         this.setGameScene(GameScene.MAIN_MENU_NEW);
         view.showWindow();
@@ -131,6 +131,44 @@ public final class ControllerImpl implements Controller {
         if (this.mode.equals(GameMode.TWO_PLAYER) && commandList.size() == 2) {
             commandList.get(1).add(command);
         }
+    }
+
+    @Override
+    public void setNextStage() {
+        final int n = this.currentStage.getStageNumber() + 1;
+        for (final enums.Stage s : enums.Stage.values()) {
+            if (s.getStageNumber() == n) {
+                this.currentStage = s;
+                break;
+            }
+        }
+    }
+
+    @Override
+    public void setPreviousStage() {
+        final int n = this.currentStage.getStageNumber() - 1;
+        for (final enums.Stage s : enums.Stage.values()) {
+            if (s.getStageNumber() == n) {
+                this.currentStage = s;
+                break;
+            }
+        }
+    }
+
+    @Override
+    public enums.Stage getMaxStage() {
+        enums.Stage max = getMinStage();
+        for (final enums.Stage s : enums.Stage.values()) {
+            if (max.getStageNumber() < s.getStageNumber()) {
+                max = s;
+            }
+        }
+        return max;
+    }
+
+    @Override
+    public enums.Stage getMinStage() {
+        return enums.Stage.LEVEL_01;
     }
 
 }

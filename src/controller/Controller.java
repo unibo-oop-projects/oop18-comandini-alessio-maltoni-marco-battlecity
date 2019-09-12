@@ -26,14 +26,28 @@ public interface Controller {
      * 
      * @return the current stage of the game.
      */
-    Stage getStage();
+    Stage getCurrentStage();
 
     /**
      * Getter method for the integer of the stage of the game.
      * 
      * @return the integer of the current stage of the game.
      */
-    int getStageNumber();
+    int getCurrentStageNumber();
+
+    /**
+     * Getter method for the maximum stage.
+     * 
+     * @return the maximum stage.
+     */
+    Stage getMaxStage();
+
+    /**
+     * Getter method for the minimum.
+     * 
+     * @return the minimum stage.
+     */
+    Stage getMinStage();
 
     /**
      * Method that initialize the controller.
@@ -88,6 +102,16 @@ public interface Controller {
      * @param scene the scene of the game to be set.
      */
     void setGameScene(GameScene scene);
+
+    /**
+     * Set the next stage if exist.
+     */
+    void setNextStage();
+
+    /**
+     * Set the previous stage if exist.
+     */
+    void setPreviousStage();
 
     /**
      * Setter method for the level of the game.
