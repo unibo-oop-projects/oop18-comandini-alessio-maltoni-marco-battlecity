@@ -50,8 +50,12 @@ public final class PointsRecapScene extends Scene implements GameSceneInterface 
     private void setKeyPressed() {
         setOnKeyPressed(event -> {
             // Event for the Enter Key pressed.
-            if (event.getCode() == KeyCode.ENTER && myRoot.isAnimationcompleted()) {
-                controller.setGameScene(GameScene.GAME_OVER);
+            if (event.getCode() == KeyCode.ENTER) {
+                if (myRoot.isAnimationcompleted()) {
+                    controller.setGameScene(GameScene.GAME_OVER);
+                } else {
+                    myRoot.completeAnimation();
+                }
             }
         });
     }

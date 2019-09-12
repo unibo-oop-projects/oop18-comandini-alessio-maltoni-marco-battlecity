@@ -24,6 +24,7 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
     private static final double SCENE_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double SCENE_HEIGHT = JavaFXView.STAGE_DIMESNION;
     private static final double ANIMATION_DURATION_SECONDS = 5.0;
+    private static final double ANIMATION_RESCTRICTED_MS = 0.1;
 
     // Field that store the current item selected in the menu.
     private int currentItem;
@@ -116,7 +117,7 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
                 }
             } else if (isOnAnimation && event.getCode() == KeyCode.ENTER) {
                 translate.stop();
-                translate = new TranslateTransition(Duration.millis(0.1), getRoot());
+                translate = new TranslateTransition(Duration.millis(ANIMATION_RESCTRICTED_MS), getRoot());
                 translate.setToY(-SCENE_HEIGHT);
                 translate.play();
                 isOnAnimation = false;

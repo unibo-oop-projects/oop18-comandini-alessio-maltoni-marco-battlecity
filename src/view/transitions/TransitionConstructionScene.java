@@ -49,7 +49,7 @@ public final class TransitionConstructionScene extends Scene implements GameScen
             // Event for the Enter Key pressed.
             if (event.getCode() == KeyCode.ENTER) {
                 controller.setGameMode(GameMode.INDEFINITE);
-                controller.setGameScene(GameScene.MAIN_MENU_OLD_2);
+                controller.setGameScene(GameScene.MAIN_MENU_OLD);
             }
         });
     }

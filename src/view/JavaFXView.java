@@ -93,10 +93,7 @@ public final class JavaFXView implements View {
         case MAIN_MENU_NEW:
             currentScene = new MainMenuScene(controller, true, 0);
             break;
-        case MAIN_MENU_OLD_1:
-            currentScene = new MainMenuScene(controller, false, 1);
-            break;
-        case MAIN_MENU_OLD_2:
+        case MAIN_MENU_OLD:
             currentScene = new MainMenuScene(controller, false, 2);
             break;
         case POINTS_RECAP:
