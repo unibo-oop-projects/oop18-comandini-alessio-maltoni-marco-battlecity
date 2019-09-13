@@ -48,15 +48,15 @@ public final class GameLoopImpl implements GameLoop, Runnable {
         levels.add(LevelFactoryUtils.getLevel(controller.getCurrentStage()));
         if (controller.getGameMode().equals(GameMode.ONE_PLAYER)) {
             playersCommands.add(new LinkedList<Command>());
-            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE,
-                    KeyInput.DOWN_PLAYER_ONE, KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE, KeyInput.DOWN_PLAYER_ONE,
+                    KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
         } else if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             playersCommands.add(new LinkedList<Command>());
             playersCommands.add(new LinkedList<Command>());
-            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE,
-                    KeyInput.DOWN_PLAYER_ONE, KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
-            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_TWO,
-                    KeyInput.DOWN_PLAYER_TWO, KeyInput.LEFT_PLAYER_TWO, KeyInput.RIGHT_PLAYER_TWO, KeyInput.FIRE_PLAYER_TWO));
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE, KeyInput.DOWN_PLAYER_ONE,
+                    KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_TWO, KeyInput.DOWN_PLAYER_TWO,
+                    KeyInput.LEFT_PLAYER_TWO, KeyInput.RIGHT_PLAYER_TWO, KeyInput.FIRE_PLAYER_TWO));
         }
         this.session = new GameSession(this.world, levels, this.playersCommands);
     }
@@ -87,7 +87,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
         }
     }
 
-    /**
+    /*
      * Method for the synch with the frame rate.
      * 
      * @param current the current time
@@ -105,7 +105,8 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 
     @Override
     public void processInput() {
-        if (controller.getGameMode().equals(GameMode.ONE_PLAYER) || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+        if (controller.getGameMode().equals(GameMode.ONE_PLAYER)
+                || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             if (inputControllers.get(0).isMoveLeft()) {
                 playersCommands.get(0).add(new MoveLeftCommand());
             } else if (inputControllers.get(0).isMoveRight()) {
@@ -141,10 +142,10 @@ public final class GameLoopImpl implements GameLoop, Runnable {
 //            if (this.session.hasOtherLevel()) {
 //                this.session.nextLevelSetup();
 //            }
-            this.world.updateState();
-            this.session.populateOfEnemy();
-            this.session.updateAI();
-     //   }
+        this.world.updateState();
+        this.session.populateOfEnemy();
+        this.session.updateAI();
+        // }
 
     }
 

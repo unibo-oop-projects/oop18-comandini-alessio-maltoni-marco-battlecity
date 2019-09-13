@@ -1,7 +1,7 @@
 package enums;
 
 /**
- * This Enumeration identifies a font stored on the disk and its path.
+ * This enumeration identifies a font stored on the disk and its path.
  */
 public enum GameFont {
 
@@ -19,8 +19,8 @@ public enum GameFont {
     // The directory which the font is stored.
     private static final String DIR = "fonts";
 
-    /**
-     * Constructor of the enumeration.
+    /*
+     * Constructor of the font enumeration.
      * 
      * @param fontName the name which the font is stored on the disk with extension.
      */

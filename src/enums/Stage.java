@@ -1,7 +1,7 @@
 package enums;
 
 /**
- * Enumeration for all the 35 stages.
+ * Enumeration for all the stages.
  */
 public enum Stage {
 
@@ -146,15 +146,22 @@ public enum Stage {
      */
     LEVEL_35(35);
 
+    // The number of the stage referred.
     private int stageNumber;
 
+    /*
+     * Constructor of the enumeration.
+     * 
+     * @param stageNumber the number of the stage referred.
+     */
     Stage(final int stageNumber) {
         this.stageNumber = stageNumber;
     }
 
     /**
      * Method that returns the number of the stage.
-     * @return the integer of the stage.
+     * 
+     * @return the number of the stage as integer.
      */
     public int getStageNumber() {
         return this.stageNumber;

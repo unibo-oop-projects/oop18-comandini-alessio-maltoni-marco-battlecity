@@ -10,7 +10,7 @@ import enums.Stage;
 import model.entities.GameEntity;
 
 /**
- *  Interface for the controller of the game.
+ * Interface for the controller of the game.
  */
 public interface Controller {
 
@@ -22,30 +22,30 @@ public interface Controller {
     GameMode getGameMode();
 
     /**
-     * Getter method for the stage of the game.
+     * Getter method for the current stage of the game.
      * 
      * @return the current stage of the game.
      */
     Stage getCurrentStage();
 
     /**
-     * Getter method for the integer of the stage of the game.
+     * Getter method for the integer of the current stage of the game.
      * 
      * @return the integer of the current stage of the game.
      */
     int getCurrentStageNumber();
 
     /**
-     * Getter method for the maximum stage.
+     * Getter method for the maximum stage possible to play.
      * 
-     * @return the maximum stage.
+     * @return the maximum stage possible to play.
      */
     Stage getMaxStage();
 
     /**
-     * Getter method for the minimum.
+     * Getter method for the minimum stage possible to play.
      * 
-     * @return the minimum stage.
+     * @return the minimum stage possible to play.
      */
     Stage getMinStage();
 
@@ -55,30 +55,30 @@ public interface Controller {
     void init();
 
     /**
-     * Return true if the game is running, false otherwise.
+     * Method that returns true if the game is running, false otherwise.
      * 
      * @return true if the game is running, false otherwise.
      */
     boolean isGameRunning();
 
     /**
-     * Method that notifies the controller when a key is pressed from the GUI.
+     * Method that notifies to the controller when a key is pressed from the GUI.
      * 
      * @param keyPressed the key pressed.
      */
     void notifyKeyPressedEvent(KeyInput keyPressed);
 
     /**
-     * Method that notifies the controller when a key is released from the GUI.
+     * Method that notifies to the controller when a key is released from the GUI.
      * 
      * @param keyReleased the key released.
      */
     void notifyKeyReleasedEvent(KeyInput keyReleased);
 
     /**
-     * Render the current scene.
+     * Method that render the current scene.
      * 
-     * @param gameEntities list of game entities
+     * @param gameEntities list of game entities to render.
      */
     void renderScene(List<GameEntity> gameEntities);
 
@@ -99,7 +99,7 @@ public interface Controller {
     /**
      * Method that sets the input controllers of the players.
      * 
-     *  @param inputControllers the controllers of the players.
+     * @param inputControllers the controllers of the players.
      */
     void setInputControllers(List<InputController> inputControllers);
 
@@ -121,7 +121,7 @@ public interface Controller {
     void setStage(Stage stage);
 
     /**
-     * Method that start the real game.
+     * Method that start the game.
      */
     void startGame();
 

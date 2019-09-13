@@ -25,7 +25,7 @@ public interface GameLoop {
     /**
      * This method update the game state.
      * 
-     * @param elapsed time elapsed for respect the frame rate.update the current
+     * @param elapsed time elapsed for respect the frame rate. Update the current
      *                state of all game entities in the world.
      * 
      */

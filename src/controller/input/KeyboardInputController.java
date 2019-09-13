@@ -8,12 +8,14 @@ import enums.KeyInput;
  */
 public final class KeyboardInputController implements InputController {
 
+    // The enumerations for the movements.
     private final KeyInput keyMoveUp;
     private final KeyInput keyMoveDown;
     private final KeyInput keyMoveLeft;
     private final KeyInput keyMoveRight;
     private final KeyInput keyFire;
 
+    // The booleans for set the movements.
     private boolean moveUp;
     private boolean moveDown;
     private boolean moveLeft;
@@ -21,14 +23,16 @@ public final class KeyboardInputController implements InputController {
     private boolean fire;
 
     /**
-     * Method constructor of the controller.
-     * @param keyMoveUp key for moving up the entity.
-     * @param keyMoveDown key for moving down the entity.
-     * @param keyMoveLeft key for moving left the entity.
+     * Method constructor of the keyboard controller.
+     * 
+     * @param keyMoveUp    key for moving up the entity.
+     * @param keyMoveDown  key for moving down the entity.
+     * @param keyMoveLeft  key for moving left the entity.
      * @param keyMoveRight key for moving right the entity.
-     * @param keyFire key for fire the entity.
+     * @param keyFire      key for fire the entity.
      */
-    public KeyboardInputController(final KeyInput keyMoveUp, final KeyInput keyMoveDown, final KeyInput keyMoveLeft, final KeyInput keyMoveRight, final KeyInput keyFire) {
+    public KeyboardInputController(final KeyInput keyMoveUp, final KeyInput keyMoveDown, final KeyInput keyMoveLeft,
+            final KeyInput keyMoveRight, final KeyInput keyFire) {
         this.keyMoveUp = keyMoveUp;
         this.keyMoveDown = keyMoveDown;
         this.keyMoveLeft = keyMoveLeft;
@@ -63,6 +67,7 @@ public final class KeyboardInputController implements InputController {
 
     /**
      * Method that handle a key pressed event.
+     * 
      * @param keyCode the key that is pressed.
      */
     public void notifyKeyPressed(final KeyInput keyCode) {
@@ -81,6 +86,7 @@ public final class KeyboardInputController implements InputController {
 
     /**
      * Method that handle a key released event.
+     * 
      * @param keyCode the key that is released.
      */
     public void notifyKeyReleased(final KeyInput keyCode) {

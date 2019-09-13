@@ -10,7 +10,8 @@ import enums.StageEnemies;
 import model.enemy.Enemy;
 
 /**
- * Utility for the enemies.
+ * Class utility for load the enemies of the level. The class uses the Singleton
+ * Pattern.
  */
 public final class EnemyUtility {
 
@@ -27,15 +28,15 @@ public final class EnemyUtility {
         return SINGLETON;
     }
 
-    /**
+    /*
      * Empty constructor of the class that load the enemies lists.
      */
     private EnemyUtility() {
     }
 
     /**
-     * Method that return the requested enemy list. Given a Enemy enumeration, it open the
-     * specified file and return it back.
+     * Method that return the requested enemy list. Given a Enemy enumeration, it
+     * open the specified file and return it back.
      * 
      * @param stageEnemiesEnum the enumeration of the requested enemy list.
      * @return the requested list of enemies.

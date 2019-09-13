@@ -1,7 +1,7 @@
 package enums;
 
 /**
- * This is the Enumeration for the mode of the game.
+ * This is the enumeration for the mode of the game.
  */
 public enum GameMode {
 

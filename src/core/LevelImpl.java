@@ -18,9 +18,10 @@ public final class LevelImpl implements Level {
 
     /**
      * Constructor method of the level.
-     * @param stage the stage which the level is referred.
-     * @param blocks all the block of the level.
-     * @param enemies all the level that will spawn in the level.
+     * 
+     * @param stage   the stage which the level is referred.
+     * @param blocks  all the blocks of the level.
+     * @param enemies all the enemies that will spawn in the level.
      */
     public LevelImpl(final Stage stage, final List<Block> blocks, final Queue<Enemy> enemies) {
         this.stage = stage;

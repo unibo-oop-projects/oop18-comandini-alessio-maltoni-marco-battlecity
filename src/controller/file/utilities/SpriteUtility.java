@@ -4,8 +4,7 @@ import enums.Sprite;
 import javafx.scene.image.Image;
 
 /**
- * Class utility for load the fonts. The class uses the Singleton Pattern.
- * Implemented in JavaFx.
+ * Class utility for load the Sprite. The class uses the Singleton Pattern.
  */
 public final class SpriteUtility {
 
@@ -22,18 +21,18 @@ public final class SpriteUtility {
         return SINGLETON;
     }
 
-    /**
-     * Empty constructor of the class that load the images.
+    /*
+     * Empty constructor of the class that load the sprite.
      */
     private SpriteUtility() {
     }
 
     /**
-     * Method that return the requested image. Given a Image Enum, it open the
-     * specified file and return it back.
+     * Method that return the requested sprite image. Given a Sprite enumeration, it
+     * open the specified file and return it back.
      * 
-     * @param spriteEnum the enumeration of the requested image.
-     * @return the requested image.
+     * @param spriteEnum the enumeration of the requested sprite.
+     * @return the requested sprite.
      */
     public Image getSprite(final Sprite spriteEnum) {
         Image sprite = null;

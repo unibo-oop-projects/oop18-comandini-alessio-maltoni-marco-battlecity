@@ -15,9 +15,8 @@ import model.enemy.Enemy;
 import model.entities.Block;
 
 /**
- * The implementation of the File Controller.
- * This class manage the images and fonts files by using
- * utilities.
+ * The implementation of the File Controller. This class manage the images,
+ * fonts and other files by using utilities.
  */
 public final class FileControllerImpl implements FileController {
 

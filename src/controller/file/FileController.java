@@ -20,6 +20,7 @@ public interface FileController {
 
     /**
      * Method that return the sprite passed as enumeration parameter.
+     * 
      * @param sprite the sprite to be returned.
      * @return the sprite chosen.
      */
@@ -27,6 +28,7 @@ public interface FileController {
 
     /**
      * Method that return the font passed as enumeration parameter.
+     * 
      * @param font the font to be returned.
      * @return the font chosen.
      */
@@ -34,20 +36,23 @@ public interface FileController {
 
     /**
      * Method that return the scene image passed as enumeration parameter.
-     * @param sceneImage scene image font to be returned.
+     * 
+     * @param sceneImage the scene image font to be returned.
      * @return the scene image chosen.
      */
     Image getSceneImage(SceneImage sceneImage);
 
     /**
      * Method that return the map with all blocks of the given stage.
-     * @param stageMap the stage map to be returned
+     * 
+     * @param stageMap the stage map to be returned.
      * @return the stage map with its block.
      */
     List<Block> getStageMap(StageMap stageMap);
 
     /**
      * Method that return the enemies list of the given stage.
+     * 
      * @param stageEnemies the stage enemies to be returned
      * @return the stage enemies.
      */

@@ -16,15 +16,14 @@ import view.JavaFXView;
 import view.View;
 
 /**
- * Implementation of the game's controller. This class can
- * set the level, the game mode, change scenes and start levels.
+ * Implementation of the game's controller. Implements the Controller interface.
  */
 public final class ControllerImpl implements Controller {
 
     private enums.Stage currentStage;
     private GameLoop engine;
     private GameMode mode;
-    private final Stage myStage;
+    private final Stage myPrimaryStage;
     private View view;
     private Thread gameThread;
     private boolean gameRunning;
@@ -33,11 +32,10 @@ public final class ControllerImpl implements Controller {
     /**
      * Constructor method for the Controller.
      * 
-     * @param myStage the stage of the game.
-     * 
+     * @param primaryStage the stage of the game.
      */
-    public ControllerImpl(final Stage myStage) {
-        this.myStage = myStage;
+    public ControllerImpl(final Stage primaryStage) {
+        this.myPrimaryStage = primaryStage;
     }
 
     @Override
@@ -58,7 +56,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void init() {
         ResourceManager.getInstance().loadAllFiles();
-        view = new JavaFXView(myStage, this);
+        view = new JavaFXView(myPrimaryStage, this);
         mode = GameMode.INDEFINITE;
         gameThread = null;
         gameRunning = false;

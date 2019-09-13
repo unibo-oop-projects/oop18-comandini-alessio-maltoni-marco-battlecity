@@ -5,7 +5,6 @@ import javafx.scene.text.Font;
 
 /**
  * Class utility for load the fonts. The class uses the Singleton Pattern.
- * Implemented in JavaFx.
  */
 public final class FontUtility {
 
@@ -25,14 +24,14 @@ public final class FontUtility {
         return SINGLETON;
     }
 
-    /**
+    /*
      * Empty constructor of the class that load the fonts.
      */
     private FontUtility() {
     }
 
     /**
-     * Method that return the requested font. Given a Font Enum, it open the
+     * Method that return the requested font. Given a Font enumeration, it open the
      * specified file and return it back.
      * 
      * @param fontEnum the enumeration of the requested font.

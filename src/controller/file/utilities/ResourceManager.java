@@ -40,7 +40,7 @@ public final class ResourceManager {
         return SINGLETON;
     }
 
-    /**
+    /*
      * Empty constructor of the class that manage the files.
      */
     private ResourceManager() {
@@ -74,6 +74,7 @@ public final class ResourceManager {
 
     /**
      * Method that return the requested font.
+     * 
      * @param font the font to be returned.
      * @return the font requested.
      */
@@ -83,6 +84,7 @@ public final class ResourceManager {
 
     /**
      * Method that return the requested scene image.
+     * 
      * @param sceneImage the scene image to be returned.
      * @return the scene image requested.
      */
@@ -92,6 +94,7 @@ public final class ResourceManager {
 
     /**
      * Method that return the requested sprite.
+     * 
      * @param sprite the sprite to be returned.
      * @return the sprite requested.
      */
@@ -101,6 +104,7 @@ public final class ResourceManager {
 
     /**
      * Method that return the requested enemy list.
+     * 
      * @param stageEnemies the enemy lists to be returned.
      * @return the enemy list requested.
      */
@@ -110,6 +114,7 @@ public final class ResourceManager {
 
     /**
      * Method that return the requested block list.
+     * 
      * @param stageMap the block list to be returned.
      * @return the block list requested.
      */

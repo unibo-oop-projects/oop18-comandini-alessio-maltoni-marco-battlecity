@@ -13,19 +13,22 @@ import model.entities.Block;
 public interface Level {
 
     /**
-     * Method that returns all the block of the level map.
+     * Method that returns all the blocks of the level map.
+     * 
      * @return all the blocks of the level map.
      */
     List<Block> getMap();
 
     /**
      * Method that return all the enemies of the level.
+     * 
      * @return all the enemies of the level.
      */
     Queue<Enemy> getEnemy();
 
     /**
      * Method that return the stage which the level is referred.
+     * 
      * @return the stage which the level is referred
      */
     Stage getStage();

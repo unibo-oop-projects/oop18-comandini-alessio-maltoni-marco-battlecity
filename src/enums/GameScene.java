@@ -1,12 +1,12 @@
 package enums;
 
 /**
- * This is the Enumeration for the scenes of the game.
+ * This is the enumeration for the scenes of the game.
  */
 public enum GameScene {
 
     /**
-     * The scene of the real game.
+     * The scene of the game playing.
      */
     GAME_GUI,
     /**
@@ -18,8 +18,8 @@ public enum GameScene {
      */
     MAIN_MENU_NEW,
     /**
-     * The main menu with no animation, created only
-     * because Construction mode is not implemented yet.
+     * The main menu with no animation, created only because Construction mode is
+     * not implemented yet.
      */
     MAIN_MENU_OLD,
     /**
@@ -31,11 +31,11 @@ public enum GameScene {
      */
     TRANSITION_CONSTRUCTION,
     /**
-     * The transition between games with 1 player.
+     * The transition between main menu and one player mode.
      */
     TRANSITION_STAGE_1P,
     /**
-     * The transition between games with 2 player.
+     * The transition between main menu and two players mode.
      */
     TRANSITION_STAGE_2P;
 

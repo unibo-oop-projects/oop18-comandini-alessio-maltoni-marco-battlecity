@@ -1,7 +1,7 @@
 package enums;
 
 /**
- * This Enumeration identifies a scene image stored on the disk and its path.
+ * This enumeration identifies a scene image stored on the disk and its path.
  */
 public enum SceneImage {
 
@@ -14,7 +14,7 @@ public enum SceneImage {
      */
     ARROW_WHITE("arrow_white.png"),
     /**
-     * The image of the enemy icon to be defeated.
+     * The image of the enemy icon to be spawned.
      */
     ENEMY_ICON("enemy_icon.png"),
     /**
@@ -46,25 +46,25 @@ public enum SceneImage {
      */
     WHITE_BAR("white_bar.png");
 
-    // The path of the image on disk.
+    // The path of the scene image on disk.
     private String path;
-    // The directory which the image is stored.
+    // The directory which the scene image is stored.
     private static final String DIR = "scene_images";
 
-    /**
+    /*
      * Constructor of the enumeration.
      * 
-     * @param sceneImageName the name which the image is stored on the disk with
-     *                  extension.
+     * @param sceneImageName the name which the scene image is stored on the disk
+     *                       with extension.
      */
     SceneImage(final String sceneImageName) {
         path = "/" + DIR + "/" + sceneImageName;
     }
 
     /**
-     * Getter method of the path of the Image.
+     * Getter method of the path of the scene image.
      * 
-     * @return the path of the image on disk.
+     * @return the path of the scene image on disk.
      */
     public String getPath() {
         return path;

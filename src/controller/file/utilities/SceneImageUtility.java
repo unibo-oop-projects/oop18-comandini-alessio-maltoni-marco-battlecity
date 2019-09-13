@@ -4,8 +4,8 @@ import enums.SceneImage;
 import javafx.scene.image.Image;
 
 /**
- * Class utility for load the fonts. The class uses the Singleton Pattern.
- * Implemented in JavaFx.
+ * Class utility for load the Scene Images. The class uses the Singleton
+ * Pattern.
  */
 public final class SceneImageUtility {
 
@@ -22,18 +22,18 @@ public final class SceneImageUtility {
         return SINGLETON;
     }
 
-    /**
+    /*
      * Empty constructor of the class that load the images.
      */
     private SceneImageUtility() {
     }
 
     /**
-     * Method that return the requested image. Given a Image Enum, it open the
-     * specified file and return it back.
+     * Method that return the requested scene image. Given a Image enumeration, it
+     * open the specified file and return it back.
      * 
-     * @param sceneImageEnum the enumeration of the requested image.
-     * @return the requested image.
+     * @param sceneImageEnum the enumeration of the requested scene image.
+     * @return the requested scene image.
      */
     public Image getSceneImage(final SceneImage sceneImageEnum) {
         Image sceneImage = null;
