@@ -123,7 +123,7 @@ public final class GameSession {
             }
 
             @Override
-            public List<Map<Enemy,Counter>> getKilledTank() {
+            public List<Map<Enemy, Counter>> getKilledTank() {
                 return players.stream().map(Player::getKilledTank).collect(Collectors.toList());
             }
 
