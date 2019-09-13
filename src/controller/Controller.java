@@ -44,6 +44,13 @@ public interface Controller {
     GameStatus getGameStatus();
 
     /**
+     * Getter method for the input controllers of the players.
+     * 
+     * @return the input controllers of the players.
+     */
+    List<InputController> getInputControllers();
+
+    /**
      * Getter method for the maximum stage possible to play.
      * 
      * @return the maximum stage possible to play.
@@ -110,13 +117,6 @@ public interface Controller {
      * @param gameStatus the current game status.
      */
     void setGameStatus(GameStatus gameStatus);
-
-    /**
-     * Method that sets the input controllers of the players.
-     * 
-     * @param inputControllers the controllers of the players.
-     */
-    void setInputControllers(List<InputController> inputControllers);
 
     /**
      * Set the next stage if exist.

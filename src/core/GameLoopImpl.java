@@ -7,10 +7,8 @@ import java.util.Queue;
 
 import controller.Controller;
 import controller.input.InputController;
-import controller.input.KeyboardInputController;
 import enums.GameMode;
 import enums.GameScene;
-import enums.KeyInput;
 import model.World;
 import model.command.Command;
 import model.command.FireCommand;
@@ -43,28 +41,16 @@ public final class GameLoopImpl implements GameLoop, Runnable {
         this.controller = controller;
         this.world = new World();
         this.playersCommands = new ArrayList<Queue<Command>>();
-        this.inputControllers = new ArrayList<InputController>();
+        this.inputControllers = controller.getInputControllers();
         final Queue<Level> levels = new LinkedList<>();
         levels.add(LevelFactoryUtils.getLevel(controller.getCurrentStage()));
-        if (controller.getGameMode().equals(GameMode.ONE_PLAYER)) {
-            playersCommands.add(new LinkedList<Command>());
-            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE, KeyInput.DOWN_PLAYER_ONE,
-                    KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
-        } else if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
-            playersCommands.add(new LinkedList<Command>());
-            playersCommands.add(new LinkedList<Command>());
-            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE, KeyInput.DOWN_PLAYER_ONE,
-                    KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
-            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_TWO, KeyInput.DOWN_PLAYER_TWO,
-                    KeyInput.LEFT_PLAYER_TWO, KeyInput.RIGHT_PLAYER_TWO, KeyInput.FIRE_PLAYER_TWO));
-        }
+        this.setPlayersCommands();
         this.session = new GameSession(this.world, levels, this.playersCommands);
     }
 
     @Override
     public void setup() {
         controller.setGameScene(GameScene.GAME_GUI);
-        controller.setInputControllers(inputControllers);
         controller.setGameStatus(session.getGameStatus());
         this.session.nextLevelSetup();
     }
@@ -153,6 +139,18 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     @Override
     public void render() {
         controller.renderScene(world.getWorldEntity());
+    }
+
+    /*
+     * Method that initialize the players commands queues.
+     */
+    private void setPlayersCommands() {
+        if (controller.getGameMode().equals(GameMode.ONE_PLAYER)) {
+            playersCommands.add(new LinkedList<Command>());
+        } else if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            playersCommands.add(new LinkedList<Command>());
+            playersCommands.add(new LinkedList<Command>());
+        }
     }
 
 }

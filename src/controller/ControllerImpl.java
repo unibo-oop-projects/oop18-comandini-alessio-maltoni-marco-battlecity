@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import controller.file.utilities.ResourceManager;
@@ -87,6 +88,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void startGame() {
+        setInputControllers();
         gameRunning = true;
         engine = new GameLoopImpl(this);
         engine.setup();
@@ -106,8 +108,9 @@ public final class ControllerImpl implements Controller {
         if (gameThread != null && gameThread.isAlive()) {
             gameThread.interrupt();
             gameThread = null;
-            engine = null;
         }
+        engine = null;
+        inputControllers = null;
     }
 
     @Override
@@ -175,9 +178,25 @@ public final class ControllerImpl implements Controller {
         }
     }
 
+    /*
+     * Method that sets the input controllers of the players.
+     */
+    private void setInputControllers() {
+        this.inputControllers = new ArrayList<InputController>();
+        if (this.mode.equals(GameMode.ONE_PLAYER)) {
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE, KeyInput.DOWN_PLAYER_ONE,
+                    KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
+        } else if (this.mode.equals(GameMode.TWO_PLAYER)) {
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_ONE, KeyInput.DOWN_PLAYER_ONE,
+                    KeyInput.LEFT_PLAYER_ONE, KeyInput.RIGHT_PLAYER_ONE, KeyInput.FIRE_PLAYER_ONE));
+            inputControllers.add(new KeyboardInputController(KeyInput.UP_PLAYER_TWO, KeyInput.DOWN_PLAYER_TWO,
+                    KeyInput.LEFT_PLAYER_TWO, KeyInput.RIGHT_PLAYER_TWO, KeyInput.FIRE_PLAYER_TWO));
+        }
+    }
+
     @Override
-    public void setInputControllers(final List<InputController> inputControllers) {
-        this.inputControllers = inputControllers;
+    public List<InputController> getInputControllers() {
+        return this.inputControllers;
     }
 
     @Override
