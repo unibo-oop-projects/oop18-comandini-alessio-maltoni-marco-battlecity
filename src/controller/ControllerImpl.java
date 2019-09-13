@@ -7,6 +7,7 @@ import controller.input.InputController;
 import controller.input.KeyboardInputController;
 import core.GameLoop;
 import core.GameLoopImpl;
+import core.GameStatus;
 import enums.GameMode;
 import enums.GameScene;
 import enums.KeyInput;
@@ -28,6 +29,7 @@ public final class ControllerImpl implements Controller {
     private Thread gameThread;
     private boolean gameRunning;
     private List<InputController> inputControllers;
+    private GameStatus gameStatus;
 
     /**
      * Constructor method for the Controller.
@@ -61,6 +63,7 @@ public final class ControllerImpl implements Controller {
         gameThread = null;
         gameRunning = false;
         inputControllers = null;
+        gameStatus = null;
         currentStage = this.getMinStage();
         view.initWindow();
         this.setGameScene(GameScene.MAIN_MENU_NEW);
@@ -175,6 +178,16 @@ public final class ControllerImpl implements Controller {
     @Override
     public void setInputControllers(final List<InputController> inputControllers) {
         this.inputControllers = inputControllers;
+    }
+
+    @Override
+    public GameStatus getGameStatus() {
+        return gameStatus;
+    }
+
+    @Override
+    public void setGameStatus(final GameStatus gameStatus) {
+        this.gameStatus = gameStatus;
     }
 
 }

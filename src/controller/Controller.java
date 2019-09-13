@@ -3,6 +3,7 @@ package controller;
 import java.util.List;
 
 import controller.input.InputController;
+import core.GameStatus;
 import enums.GameMode;
 import enums.GameScene;
 import enums.KeyInput;
@@ -34,6 +35,13 @@ public interface Controller {
      * @return the integer of the current stage of the game.
      */
     int getCurrentStageNumber();
+
+    /**
+     * Getter method for the game current status.
+     * 
+     * @return the current game status.
+     */
+    GameStatus getGameStatus();
 
     /**
      * Getter method for the maximum stage possible to play.
@@ -95,6 +103,13 @@ public interface Controller {
      * @param scene the scene of the game to be set.
      */
     void setGameScene(GameScene scene);
+
+    /**
+     * Setter method for the game current status.
+     * 
+     * @param gameStatus the current game status.
+     */
+    void setGameStatus(GameStatus gameStatus);
 
     /**
      * Method that sets the input controllers of the players.

@@ -124,7 +124,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
 
     @Override
     public void render(final List<GameEntity> gameEntities) {
-        enemyIcons.drawIcons(N_ENEMY_ICONS);
+        enemyIcons.drawIcons(controller.getGameStatus().getResidueTank());
         lifePanel1.drawNLives(P1_LIVES);
         if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
             lifePanel2.drawNLives(P2_LIVES);

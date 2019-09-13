@@ -30,7 +30,7 @@ public class PointsRecapPanel extends BorderPane {
     private static final double PANEL_PREF_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double PANEL_PREF_HEIGHT = JavaFXView.STAGE_DIMESNION;
     private static final double BAR_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 2.85;
-    private static final double BAR_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.38;
+    private static final double BAR_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.36;
     private static final int DURATION_ANIMATIONS_MS = 100;
     private static final String POINTS = "PTS";
 

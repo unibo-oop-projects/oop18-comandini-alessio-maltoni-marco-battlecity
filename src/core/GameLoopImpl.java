@@ -65,6 +65,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
     public void setup() {
         controller.setGameScene(GameScene.GAME_GUI);
         controller.setInputControllers(inputControllers);
+        controller.setGameStatus(session.getGameStatus());
         this.session.nextLevelSetup();
     }
 
