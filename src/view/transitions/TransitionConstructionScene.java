@@ -3,7 +3,6 @@ package view.transitions;
 import java.util.List;
 
 import controller.Controller;
-import enums.GameMode;
 import enums.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -12,8 +11,8 @@ import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
- * Scene class for the transition between Main Menu and Construction Mode.
- * The class extends JavaFX's class Scene.
+ * Scene class for the transition between Main Menu and Construction Mode. The
+ * class extends JavaFX's class Scene.
  */
 public final class TransitionConstructionScene extends Scene implements GameSceneInterface {
 
@@ -26,6 +25,7 @@ public final class TransitionConstructionScene extends Scene implements GameScen
 
     /**
      * Constructor method.
+     * 
      * @param controller the controller of the game.
      */
     public TransitionConstructionScene(final Controller controller) {
@@ -48,7 +48,6 @@ public final class TransitionConstructionScene extends Scene implements GameScen
         setOnKeyPressed(event -> {
             // Event for the Enter Key pressed.
             if (event.getCode() == KeyCode.ENTER) {
-                controller.setGameMode(GameMode.INDEFINITE);
                 controller.setGameScene(GameScene.MAIN_MENU_OLD);
             }
         });

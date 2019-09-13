@@ -79,6 +79,10 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void setGameScene(final GameScene scene) {
+        if (scene.equals(GameScene.MAIN_MENU_NEW) || scene.equals(GameScene.MAIN_MENU_OLD)) {
+            this.setGameMode(GameMode.INDEFINITE);
+            this.setStage(enums.Stage.LEVEL_01);
+        }
         view.loadScene(scene);
     }
 
@@ -213,8 +217,6 @@ public final class ControllerImpl implements Controller {
     @Override
     public void notifyLose() {
         this.stopGame();
-        this.setStage(enums.Stage.LEVEL_01);
-        this.setGameMode(GameMode.INDEFINITE);
         if (!Platform.isFxApplicationThread()) {
             Platform.runLater(() -> this.setGameScene(GameScene.GAME_OVER));
         }
@@ -223,7 +225,6 @@ public final class ControllerImpl implements Controller {
     @Override
     public void notifyWin() {
         this.stopGame();
-        this.setStage(enums.Stage.LEVEL_01);
         if (!Platform.isFxApplicationThread()) {
             Platform.runLater(() -> this.setGameScene(GameScene.POINTS_RECAP));
         }

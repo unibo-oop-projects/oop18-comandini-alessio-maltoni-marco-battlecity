@@ -136,7 +136,8 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         setOnKeyPressed(event -> {
 
             /* COMMANDS FOR PLAYER ONE */
-            if (controller.getGameMode().equals(GameMode.ONE_PLAYER) || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            if (controller.getGameMode().equals(GameMode.ONE_PLAYER)
+                    || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
                 // Up Arrow Key.
                 if (event.getCode() == KeyCode.UP) {
                     controller.notifyKeyPressedEvent(KeyInput.UP_PLAYER_ONE);
@@ -200,7 +201,8 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         setOnKeyReleased(event -> {
 
             /* COMMANDS FOR PLAYER ONE */
-            if (controller.getGameMode().equals(GameMode.ONE_PLAYER) || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
+            if (controller.getGameMode().equals(GameMode.ONE_PLAYER)
+                    || controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
                 // Up Arrow Key.
                 if (event.getCode() == KeyCode.UP) {
                     controller.notifyKeyReleasedEvent(KeyInput.UP_PLAYER_ONE);

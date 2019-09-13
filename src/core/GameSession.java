@@ -1,9 +1,7 @@
 package core;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Queue;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import model.Pair;
@@ -12,10 +10,10 @@ import model.PlayerFactory;
 import model.World;
 import model.command.Command;
 import model.enemy.AiMAnagerImpl;
+import model.enemy.AiManager;
 import model.enemy.DummyCommmandGenerator;
 import model.enemy.Enemy;
 import model.enemy.EnemyFactory;
-import model.enemy.AiManager;
 import model.entities.Tank;
 import model.entities.tankcomponents.InputComponent;
 
