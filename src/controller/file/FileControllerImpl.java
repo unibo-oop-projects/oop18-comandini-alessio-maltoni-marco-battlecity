@@ -1,5 +1,7 @@
 package controller.file;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
@@ -37,12 +39,12 @@ public final class FileControllerImpl implements FileController {
 
     @Override
     public List<Block> getStageMap(final StageMap stageMap) {
-        return ResourceManager.getInstance().getStageMap(stageMap);
+        return new ArrayList<Block>(ResourceManager.getInstance().getStageMap(stageMap));
     }
 
     @Override
     public Queue<Enemy> getStageEnemies(final StageEnemies stageEnemies) {
-        return ResourceManager.getInstance().getStageEnemies(stageEnemies);
+        return new LinkedList<Enemy>(ResourceManager.getInstance().getStageEnemies(stageEnemies));
     }
 
 }
