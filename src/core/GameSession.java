@@ -10,6 +10,7 @@ import model.World;
 import model.command.Command;
 import model.enemy.AiMAnagerImpl;
 import model.enemy.DummyCommmandGenerator;
+import model.enemy.Enemy;
 import model.enemy.EnemyFactory;
 import model.enemy.AiManager;
 import model.entities.Tank;
@@ -18,7 +19,7 @@ import model.entities.tankcomponents.InputComponent;
 /**
  * Game session manage current session of game, his player, levels.
  */
-public class GameSession {
+public final class GameSession {
 
     private static final int DEFAUL_SIMULTANEOUS_TANK = 3;
     private final World world;
@@ -26,6 +27,7 @@ public class GameSession {
     private final List<Player> players;
     private Level currentLevel;
     private final AiManager aiManager;
+    private final State state;
 
     /**
      * 
@@ -39,6 +41,7 @@ public class GameSession {
         this.levels = levels;
         this.players = PlayerFactory.generate(playersCommands);
         this.aiManager = new AiMAnagerImpl();
+        this.state = State.RUN;
     }
 
     /**
@@ -66,7 +69,7 @@ public class GameSession {
      * 
      * @return true if the level is finished
      */
-    public final boolean isLevelFinished() {
+    public boolean isLevelFinished() {
         return this.currentLevel.getEnemy().isEmpty() || this.world.getEnemy().isEmpty();
     }
 
@@ -74,7 +77,7 @@ public class GameSession {
      * Method that populate the world of enemy if the current level have other enemy
      * and tank in the world aren't so much.
      */
-    public final void populateOfEnemy() {
+    public void populateOfEnemy() {
         if (this.world.getEnemy().size() < DEFAUL_SIMULTANEOUS_TANK && !this.currentLevel.getEnemy().isEmpty()) {
             final Tank temp = EnemyFactory.getEnemy(currentLevel.getEnemy().poll());
             temp.attach(
@@ -86,8 +89,46 @@ public class GameSession {
     /**
      * A method that update the current state of the game Artificial Intelligences.
      */
-    public final void updateAI() {
+    public void updateAI() {
         this.aiManager.generateAiCommands();
+    }
+/**
+ * 
+ * @return a new game status object make as inner class.
+ */
+    public GameStatus getGameStatus() {
+        return new GameStatus() {
+
+            @Override
+            public int getResidueTank() {
+                return currentLevel.getEnemy().size();
+            }
+
+            @Override
+            public List<Integer> getPlayerPoints() {
+                return players.stream().map(Player::getPoints).collect(Collectors.toList());
+            }
+
+            @Override
+            public List<Integer> getPlayerLife() {
+                return players.stream().map(Player::getLife).collect(Collectors.toList());
+            }
+
+            @Override
+            public int getLevel() {
+                return currentLevel.getStage().getStageNumber();
+            }
+
+            @Override
+            public List<List<Enemy>> getKilledTank() {
+                return players.stream().map(Player::getKilledTank).collect(Collectors.toList());
+            }
+
+            @Override
+            public State getGameState() {
+                return state;
+            }
+        };
     }
 
 }

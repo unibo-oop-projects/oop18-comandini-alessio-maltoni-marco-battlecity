@@ -1,5 +1,8 @@
 package model;
 
+import java.util.List;
+
+import model.enemy.Enemy;
 import model.entities.Tank;
 
 public interface Player {
@@ -11,5 +14,7 @@ public interface Player {
     int getLife();
 
     void initializeTankPosition();
+
+    List<Enemy> getKilledTank();
 
 }
