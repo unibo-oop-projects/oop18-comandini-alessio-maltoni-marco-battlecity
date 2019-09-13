@@ -15,6 +15,6 @@ public interface Player {
 
     void initializeTankPosition();
 
-    List<Enemy> getKilledTank();
+    List<Pair<Enemy, Integer>> getKilledTank();
 
 }

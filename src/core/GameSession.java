@@ -1,9 +1,12 @@
 package core;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
+import model.Pair;
 import model.Player;
 import model.PlayerFactory;
 import model.World;
@@ -48,7 +51,7 @@ public final class GameSession {
      * Setup next level setting up players in start position.
      */
     public void nextLevelSetup() {
-        if (hasOtherLevel()) {
+        if (this.hasOtherLevel()) {
             currentLevel = levels.poll();
             this.players.stream().forEach(p -> p.initializeTankPosition()); // Initialize tank Player position
             this.world.setup(players.stream().map(Player::getTank).collect(Collectors.toList()), currentLevel.getMap());
@@ -92,10 +95,11 @@ public final class GameSession {
     public void updateAI() {
         this.aiManager.generateAiCommands();
     }
-/**
- * 
- * @return a new game status object make as inner class.
- */
+
+    /**
+     * 
+     * @return a new game status object make as inner class.
+     */
     public GameStatus getGameStatus() {
         return new GameStatus() {
 
@@ -120,7 +124,7 @@ public final class GameSession {
             }
 
             @Override
-            public List<List<Enemy>> getKilledTank() {
+            public List<List<Pair<Enemy, Integer>>> getKilledTank() {
                 return players.stream().map(Player::getKilledTank).collect(Collectors.toList());
             }
 

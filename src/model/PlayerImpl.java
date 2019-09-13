@@ -2,23 +2,18 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Queue;
 
-import enums.Sprite;
-import model.command.Command;
 import model.common.Position;
 import model.common.PositionImpl;
 import model.enemy.Enemy;
 import model.entities.Tank;
-import model.entities.TankImpl;
-import model.entities.tankcomponents.InputComponent;
 
 public final class PlayerImpl implements Player {
     private final Position initialPosition;
     private int points;
     private int life;
     private final Tank playerTank;
-    private List<Enemy> currentKilledTank;
+    private final List<Pair<Enemy, Integer>> currentKilledTank;
 
     public PlayerImpl(final int life, final Tank playerTank) {
         this.playerTank = playerTank;
@@ -26,6 +21,11 @@ public final class PlayerImpl implements Player {
         this.points = 0;
         this.life = life;
         this.currentKilledTank = new ArrayList<>();
+        // Initialize the list with default value
+        this.currentKilledTank.add(new Pair<>(Enemy.NORMAL, 0));
+        this.currentKilledTank.add(new Pair<>(Enemy.FAST, 0));
+        this.currentKilledTank.add(new Pair<>(Enemy.POWER, 0));
+        this.currentKilledTank.add(new Pair<>(Enemy.ARMORED, 0));
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public List<Enemy> getKilledTank() {
+    public List<Pair<Enemy, Integer>> getKilledTank() {
         return this.currentKilledTank;
     }
 
