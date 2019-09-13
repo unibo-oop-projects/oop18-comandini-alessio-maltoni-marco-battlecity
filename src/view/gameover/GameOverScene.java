@@ -3,9 +3,7 @@ package view.gameover;
 import java.util.List;
 
 import controller.Controller;
-import enums.GameMode;
 import enums.GameScene;
-import enums.Stage;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import model.entities.GameEntity;
@@ -49,8 +47,6 @@ public final class GameOverScene extends Scene implements GameSceneInterface {
         setOnKeyPressed(event -> {
             // Enter Key.
             if (event.getCode() == KeyCode.ENTER) {
-                controller.setStage(Stage.LEVEL_01);
-                controller.setGameMode(GameMode.INDEFINITE);
                 controller.setGameScene(GameScene.MAIN_MENU_NEW);
             }
         });

@@ -12,6 +12,7 @@ import core.GameStatus;
 import enums.GameMode;
 import enums.GameScene;
 import enums.KeyInput;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 import model.entities.GameEntity;
 import view.JavaFXView;
@@ -207,6 +208,25 @@ public final class ControllerImpl implements Controller {
     @Override
     public void setGameStatus(final GameStatus gameStatus) {
         this.gameStatus = gameStatus;
+    }
+
+    @Override
+    public void notifyLose() {
+        this.stopGame();
+        this.setStage(enums.Stage.LEVEL_01);
+        this.setGameMode(GameMode.INDEFINITE);
+        if (!Platform.isFxApplicationThread()) {
+            Platform.runLater(() -> this.setGameScene(GameScene.GAME_OVER));
+        }
+    }
+
+    @Override
+    public void notifyWin() {
+        this.stopGame();
+        this.setStage(enums.Stage.LEVEL_01);
+        if (!Platform.isFxApplicationThread()) {
+            Platform.runLater(() -> this.setGameScene(GameScene.POINTS_RECAP));
+        }
     }
 
 }
