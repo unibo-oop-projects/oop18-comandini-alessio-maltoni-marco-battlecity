@@ -37,9 +37,6 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     private static final double LIFE_PANEL_P2_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.57;
     private static final double STAGE_PANEL_LAYOUT_X = JavaFXView.STAGE_DIMESNION / 1.09;
     private static final double STAGE_PANEL_LAYOUT_Y = JavaFXView.STAGE_DIMESNION / 1.30;
-    private static final int N_ENEMY_ICONS = 20;
-    private static final int P1_LIVES = 2;
-    private static final int P2_LIVES = 2;
 
     // The controller of the game.
     private final Controller controller;
@@ -125,9 +122,9 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
     @Override
     public void render(final List<GameEntity> gameEntities) {
         enemyIcons.drawIcons(controller.getGameStatus().getResidueTank());
-        lifePanel1.drawNLives(P1_LIVES);
+        lifePanel1.drawNLives(controller.getGameStatus().getPlayerLife().get(0));
         if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
-            lifePanel2.drawNLives(P2_LIVES);
+            lifePanel2.drawNLives(controller.getGameStatus().getPlayerLife().get(1));
         }
         gameSubScene.render(gameEntities);
     }
