@@ -1,14 +1,15 @@
 package core;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 import java.util.stream.Collectors;
 
-import model.Pair;
 import model.Player;
 import model.PlayerFactory;
 import model.World;
 import model.command.Command;
+import model.common.Counter;
 import model.enemy.AiMAnagerImpl;
 import model.enemy.AiManager;
 import model.enemy.DummyCommmandGenerator;
@@ -122,7 +123,7 @@ public final class GameSession {
             }
 
             @Override
-            public List<List<Pair<Enemy, Integer>>> getKilledTank() {
+            public List<Map<Enemy,Counter>> getKilledTank() {
                 return players.stream().map(Player::getKilledTank).collect(Collectors.toList());
             }
 

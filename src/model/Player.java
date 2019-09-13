@@ -1,7 +1,9 @@
 package model;
 
 import java.util.List;
+import java.util.Map;
 
+import model.common.Counter;
 import model.enemy.Enemy;
 import model.entities.Tank;
 
@@ -15,6 +17,6 @@ public interface Player {
 
     void initializeTankPosition();
 
-    List<Pair<Enemy, Integer>> getKilledTank();
+    Map<Enemy, Counter> getKilledTank();
 
 }

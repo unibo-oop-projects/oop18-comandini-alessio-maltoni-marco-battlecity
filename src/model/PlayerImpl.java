@@ -1,8 +1,9 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
+import model.common.Counter;
 import model.common.Position;
 import model.common.PositionImpl;
 import model.enemy.Enemy;
@@ -13,19 +14,19 @@ public final class PlayerImpl implements Player {
     private int points;
     private int life;
     private final Tank playerTank;
-    private final List<Pair<Enemy, Integer>> currentKilledTank;
+    private final Map<Enemy, Counter> currentKilledTank;
 
     public PlayerImpl(final int life, final Tank playerTank) {
         this.playerTank = playerTank;
         this.initialPosition = new PositionImpl(playerTank.getActualPosition());
         this.points = 0;
         this.life = life;
-        this.currentKilledTank = new ArrayList<>();
+        this.currentKilledTank = new HashMap<>();
         // Initialize the list with default value
-        this.currentKilledTank.add(new Pair<>(Enemy.NORMAL, 0));
-        this.currentKilledTank.add(new Pair<>(Enemy.FAST, 0));
-        this.currentKilledTank.add(new Pair<>(Enemy.POWER, 0));
-        this.currentKilledTank.add(new Pair<>(Enemy.ARMORED, 0));
+        this.currentKilledTank.put(Enemy.NORMAL, new Counter());
+        this.currentKilledTank.put(Enemy.FAST, new Counter());
+        this.currentKilledTank.put(Enemy.POWER, new Counter());
+        this.currentKilledTank.put(Enemy.ARMORED, new Counter());
     }
 
     @Override
@@ -49,7 +50,7 @@ public final class PlayerImpl implements Player {
     }
 
     @Override
-    public List<Pair<Enemy, Integer>> getKilledTank() {
+    public Map<Enemy, Counter> getKilledTank() {
         return this.currentKilledTank;
     }
 

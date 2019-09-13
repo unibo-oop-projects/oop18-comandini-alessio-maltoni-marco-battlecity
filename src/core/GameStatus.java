@@ -1,8 +1,9 @@
 package core;
 
 import java.util.List;
+import java.util.Map;
 
-import model.Pair;
+import model.common.Counter;
 import model.enemy.Enemy;
 
 /**
@@ -41,7 +42,7 @@ public interface GameStatus {
      *         is the first element in principal list
      */
 
-    List<List<Pair<Enemy, Integer>>> getKilledTank();
+    List<Map<Enemy, Counter>> getKilledTank();
 
     /**
      * 
