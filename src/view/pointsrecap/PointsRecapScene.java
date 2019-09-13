@@ -3,6 +3,7 @@ package view.pointsrecap;
 import java.util.List;
 
 import controller.Controller;
+import enums.GameMode;
 import enums.GameScene;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -52,7 +53,8 @@ public final class PointsRecapScene extends Scene implements GameSceneInterface 
             // Event for the Enter Key pressed.
             if (event.getCode() == KeyCode.ENTER) {
                 if (myRoot.isAnimationcompleted()) {
-                    controller.setGameScene(GameScene.GAME_OVER);
+                    controller.setGameMode(GameMode.INDEFINITE);
+                    controller.setGameScene(GameScene.MAIN_MENU_NEW);
                 } else {
                     myRoot.completeAnimation();
                 }

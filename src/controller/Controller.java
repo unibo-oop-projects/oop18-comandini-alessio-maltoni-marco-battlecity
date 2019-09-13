@@ -91,6 +91,16 @@ public interface Controller {
     void notifyKeyReleasedEvent(KeyInput keyReleased);
 
     /**
+     * Method that notifies to the controller a defeat in the game.
+     */
+    void notifyLose();
+
+    /**
+     * Method that notifies to the controller a win in the game.
+     */
+    void notifyWin();
+
+    /**
      * Method that render the current scene.
      * 
      * @param gameEntities list of game entities to render.
