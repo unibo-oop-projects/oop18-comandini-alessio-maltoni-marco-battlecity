@@ -3,6 +3,7 @@ package view.mainmenu;
 import java.util.ArrayList;
 import java.util.List;
 
+import controller.Controller;
 import controller.file.FileController;
 import controller.file.FileControllerImpl;
 import enums.GameFont;
@@ -35,6 +36,13 @@ public final class MainMenuPanel extends BorderPane {
     private static final double TOP_INSET_BOTTOM = JavaFXView.STAGE_DIMESNION / 17.0;
     private static final double TOP_INSET_LEFT = JavaFXView.STAGE_DIMESNION / 10.0;
     private static final double TOP_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
+    private static final double STRING_LENGTH_ONE = 1;
+    private static final double STRING_LENGTH_TWO = 2;
+    private static final double STRING_LENGTH_THREE = 3;
+    private static final double STRING_LENGTH_FOUR = 4;
+    private static final double STRING_LENGTH_FIVE = 5;
+    private static final double STRING_LENGTH_SIX = 6;
+
     // Center Magic Numbers.
     private static final double CENTER_SPACING = JavaFXView.STAGE_DIMESNION / 60.0;
     private static final double CENTER_INSET_TOP = JavaFXView.STAGE_DIMESNION / 20.0;
@@ -58,11 +66,16 @@ public final class MainMenuPanel extends BorderPane {
     private List<MainMenuItem> items;
     // The file controller.
     private final FileController fc;
+    // The controller of the game.
+    private final Controller controller;
 
     /**
      * Constructor for the main menu panel.
+     * 
+     * @param controller the controller of the game.
      */
-    public MainMenuPanel() {
+    public MainMenuPanel(final Controller controller) {
+        this.controller = controller;
         fc = new FileControllerImpl();
         init();
     }
@@ -98,7 +111,25 @@ public final class MainMenuPanel extends BorderPane {
         vBox.setPadding(new Insets(TOP_INSET_TOP, TOP_INSET_RIGHT, TOP_INSET_BOTTOM, TOP_INSET_LEFT));
 
         // Set the text.
-        final Text score = new Text("I-     00 " + " HI- 20000");
+        String myHiScore = Integer.toString(controller.getMyHiScore());
+        if (controller.getMyHiScore() == 0) {
+            myHiScore = "I-     00 ";
+        } else if (myHiScore.length() == STRING_LENGTH_ONE) {
+            myHiScore = "I-     0" + myHiScore + " ";
+        } else if (myHiScore.length() == STRING_LENGTH_TWO) {
+            myHiScore = "I-     " + myHiScore + " ";
+        } else if (myHiScore.length() == STRING_LENGTH_THREE) {
+            myHiScore = "I-    " + myHiScore + " ";
+        } else if (myHiScore.length() == STRING_LENGTH_FOUR) {
+            myHiScore = "I-   " + myHiScore + " ";
+        } else if (myHiScore.length() == STRING_LENGTH_FIVE) {
+            myHiScore = "I-  " + myHiScore + " ";
+        } else if (myHiScore.length() == STRING_LENGTH_SIX) {
+            myHiScore = "I- " + myHiScore + " ";
+        }
+        String hiScore = Integer.toString(controller.getHiScore());
+        hiScore = " HI- " + hiScore;
+        final Text score = new Text(myHiScore + hiScore);
         score.setFill(Color.WHITE);
         score.setFont(fc.getFont(GameFont.PRESS_START));
         score.setStyle("-fx-font-size: " + Double.toString(TOP_FONT_SIZE));
@@ -116,7 +147,8 @@ public final class MainMenuPanel extends BorderPane {
         vBoxCenter.setAlignment(Pos.CENTER);
         final VBox vBoxMenuItem = new VBox(MENU_ITEM_SPACING);
         vBoxMenuItem.setAlignment(Pos.CENTER);
-        vBoxMenuItem.setPadding(new Insets(CENTER_INSET_TOP, CENTER_INSET_RIGHT, CENTER_INSET_BOTTOM, CENTER_INSET_LEFT));
+        vBoxMenuItem
+                .setPadding(new Insets(CENTER_INSET_TOP, CENTER_INSET_RIGHT, CENTER_INSET_BOTTOM, CENTER_INSET_LEFT));
 
         // Set the main image.
         final ImageView ivMainTitle = new ImageView(fc.getSceneImage(SceneImage.MAIN_TITLE));

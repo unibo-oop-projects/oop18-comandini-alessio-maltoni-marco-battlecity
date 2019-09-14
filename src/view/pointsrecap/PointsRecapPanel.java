@@ -70,7 +70,6 @@ public class PointsRecapPanel extends BorderPane {
     private static final double LEFT_HEIGHT = JavaFXView.STAGE_DIMESNION - TOP_HEIGHT - BOTTOM_HEIGHT;
     private static final double SPACING_LEFT = JavaFXView.STAGE_DIMESNION / 20.0;
     private static final double LEFT_POINTS_SPACING = JavaFXView.STAGE_DIMESNION / 30.0;
-    private static final int HI_SCORE = 20000;
 
     // The controller of the game.
     private final Controller controller;
@@ -253,7 +252,7 @@ public class PointsRecapPanel extends BorderPane {
      * recapitulation.
      */
     private void setValues() {
-        this.hiScore = HI_SCORE;
+        this.hiScore = controller.getHiScore();
         final List<Map<Enemy, Counter>> destroyedTanks = controller.getGameStatus().getKilledTank();
 
         /* SET DELTAS */
@@ -277,6 +276,9 @@ public class PointsRecapPanel extends BorderPane {
             destroyedTotalP1 = destroyedNormalTankP1 + destroyedFastTankP1 + destroyedPowerTankP1
                     + destroyedArmorTankP1;
             totalPointsP1 = pointsNormalP1 + pointsFastP1 + pointsPowerP1 + pointsArmorP1;
+         // Try to set highest score.
+            controller.setMyHiScore(totalPointsP1);
+            controller.setHiScore(totalPointsP1);
         }
         /* CALCULATES VALUES FOR PLAYER TWO */
         if (controller.getGameMode().equals(GameMode.TWO_PLAYER)) {
@@ -292,6 +294,9 @@ public class PointsRecapPanel extends BorderPane {
             destroyedTotalP2 = destroyedNormalTankP2 + destroyedFastTankP2 + destroyedPowerTankP2
                     + destroyedArmorTankP2;
             totalPointsP2 = pointsNormalP2 + pointsFastP2 + pointsPowerP2 + pointsArmorP2;
+            // Try to set highest score.
+            controller.setMyHiScore(totalPointsP2);
+            controller.setHiScore(totalPointsP2);
         }
     }
 

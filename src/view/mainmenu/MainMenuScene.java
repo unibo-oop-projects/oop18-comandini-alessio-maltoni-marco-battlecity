@@ -43,7 +43,7 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
      * @param currentItem the current item selected in the menu
      */
     public MainMenuScene(final Controller controller, final boolean animation, final int currentItem) {
-        super(new MainMenuPanel(), SCENE_WIDTH, SCENE_HEIGHT);
+        super(new MainMenuPanel(controller), SCENE_WIDTH, SCENE_HEIGHT);
         this.controller = controller;
         this.animation = animation;
         this.currentItem = currentItem;

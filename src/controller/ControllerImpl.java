@@ -23,6 +23,8 @@ import view.View;
  */
 public final class ControllerImpl implements Controller {
 
+    private static final int INITIAL_HI_SCORE = 20000;
+
     private enums.Stage currentStage;
     private GameLoop engine;
     private GameMode mode;
@@ -32,6 +34,8 @@ public final class ControllerImpl implements Controller {
     private boolean gameRunning;
     private List<InputController> inputControllers;
     private GameStatus gameStatus;
+    private int myHiScore;
+    private int hiScore;
 
     /**
      * Constructor method for the Controller.
@@ -67,6 +71,8 @@ public final class ControllerImpl implements Controller {
         inputControllers = null;
         gameStatus = null;
         currentStage = this.getMinStage();
+        myHiScore = 0;
+        hiScore = INITIAL_HI_SCORE;
         view.initWindow();
         this.setGameScene(GameScene.MAIN_MENU_NEW);
         view.showWindow();
@@ -227,6 +233,30 @@ public final class ControllerImpl implements Controller {
         this.stopGame();
         if (!Platform.isFxApplicationThread()) {
             Platform.runLater(() -> this.setGameScene(GameScene.POINTS_RECAP));
+        }
+    }
+
+    @Override
+    public int getMyHiScore() {
+        return this.myHiScore;
+    }
+
+    @Override
+    public int getHiScore() {
+        return this.hiScore;
+    }
+
+    @Override
+    public void setMyHiScore(final int myHiScore) {
+        if (this.myHiScore < myHiScore) {
+            this.myHiScore = myHiScore;
+        }
+    }
+
+    @Override
+    public void setHiScore(final int hiScore) {
+        if (this.hiScore < hiScore) {
+            this.hiScore = hiScore;
         }
     }
 

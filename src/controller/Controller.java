@@ -16,6 +16,20 @@ import model.entities.GameEntity;
 public interface Controller {
 
     /**
+     * Getter method for my highest score.
+     * 
+     * @return the integer for my highest score.
+     */
+    int getMyHiScore();
+
+    /**
+     * Getter method for the highest score of the game.
+     * 
+     * @return the highest score of the game.
+     */
+    int getHiScore();
+
+    /**
      * Getter method for the selected mode of the game.
      * 
      * @return the selected mode of the game.
@@ -106,6 +120,20 @@ public interface Controller {
      * @param gameEntities list of game entities to render.
      */
     void renderScene(List<GameEntity> gameEntities);
+
+    /**
+     * Setter method for my highest score.
+     * 
+     * @param myHiScore the integer for my highest score.
+     */
+    void setMyHiScore(int myHiScore);
+
+    /**
+     * Setter method for the highest score of the game.
+     * 
+     * @param hiScore the highest score of the game.
+     */
+    void setHiScore(int hiScore);
 
     /**
      * Setter method for the mode of the game.
