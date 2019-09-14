@@ -56,11 +56,11 @@ public final class PointsRecapPanel extends BorderPane {
     // Center Magic Numbers.
     private static final double CENTER_WIDTH = JavaFXView.STAGE_DIMESNION / 3.0;
     private static final double CENTER_HEIGHT = JavaFXView.STAGE_DIMESNION - TOP_HEIGHT - BOTTOM_HEIGHT;
-    private static final double SPACING_CENTER = JavaFXView.STAGE_DIMESNION / 28.0;
+    private static final double SPACING_CENTER = JavaFXView.STAGE_DIMESNION / 27.0;
     private static final double CENTER_BOX_SPACING = JavaFXView.STAGE_DIMESNION / 60.0;
     private static final double CENTER_INSET_TOP = 0.0;
     private static final double CENTER_INSET_RIGHT = 0.0;
-    private static final double CENTER_INSET_BOTTOM = JavaFXView.STAGE_DIMESNION / 15;
+    private static final double CENTER_INSET_BOTTOM = JavaFXView.STAGE_DIMESNION / 13.0;
     private static final double CENTER_INSET_LEFT = 0.0;
 
     // Left Magic Numbers.
