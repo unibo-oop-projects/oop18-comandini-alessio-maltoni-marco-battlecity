@@ -13,8 +13,8 @@ import javafx.scene.paint.Color;
 import view.JavaFXView;
 
 /**
- * Class that drawn the icons of the enemies to be spawned.
- * Extends the JavaFX's class GridPane.
+ * Class that drawn the icons of the enemies to be spawned. Extends the JavaFX's
+ * class GridPane.
  */
 public final class EnemyIconsPanel extends GridPane {
 
@@ -35,7 +35,7 @@ public final class EnemyIconsPanel extends GridPane {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the panel.
      */
     private void init() {
@@ -44,7 +44,7 @@ public final class EnemyIconsPanel extends GridPane {
         setVgap(PANEL_V_GAP);
     }
 
-    /**
+    /*
      * This method set the background.
      */
     private void createBackground() {

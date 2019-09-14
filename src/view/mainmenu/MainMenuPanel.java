@@ -29,6 +29,7 @@ public final class MainMenuPanel extends BorderPane {
     // Panel Magic Numbers.
     private static final double PANEL_PREF_WIDTH = JavaFXView.STAGE_DIMESNION;
     private static final double PANEL_PREF_HEIGHT = JavaFXView.STAGE_DIMESNION;
+
     // Top Magic Numbers.
     private static final double TOP_SPACING = JavaFXView.STAGE_DIMESNION / 60.0;
     private static final double TOP_INSET_TOP = JavaFXView.STAGE_DIMESNION / 15.0;
@@ -80,7 +81,7 @@ public final class MainMenuPanel extends BorderPane {
         init();
     }
 
-    /**
+    /*
      * Method that create the Main Menu from steps.
      */
     private void init() {
@@ -92,7 +93,7 @@ public final class MainMenuPanel extends BorderPane {
         createBottom();
     }
 
-    /**
+    /*
      * Method that creates the background of the Main Menu.
      */
     private void createBackground() {
@@ -101,7 +102,7 @@ public final class MainMenuPanel extends BorderPane {
         setBackground(background);
     }
 
-    /**
+    /*
      * Method that creates the top of the Main Menu.
      */
     private void createTop() {
@@ -138,7 +139,7 @@ public final class MainMenuPanel extends BorderPane {
         setTop(vBox);
     }
 
-    /**
+    /*
      * Method that creates the center of the Main Menu.
      */
     private void createCenter() {
@@ -168,7 +169,7 @@ public final class MainMenuPanel extends BorderPane {
         setCenter(vBoxCenter);
     }
 
-    /**
+    /*
      * Method that creates the bottom of the Main Menu.
      */
     private void createBottom() {

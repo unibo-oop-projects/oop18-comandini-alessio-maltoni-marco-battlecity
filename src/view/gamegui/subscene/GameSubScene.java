@@ -22,9 +22,8 @@ import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
- * Class implemented in JavaFX that make the sub-scene of the game where the tank moves.
- * The class extends the JavaFX's class SubScene.
- *
+ * Class implemented in JavaFX that make the sub-scene of the game where the
+ * tank moves. The class extends the JavaFX's class SubScene.
  */
 public final class GameSubScene extends SubScene implements GameSceneInterface {
 
@@ -58,7 +57,7 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
         init();
     }
 
-    /**
+    /*
      * Initialize the sub-scene.
      */
     private void init() {
@@ -66,7 +65,7 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
         setRootBackground();
     }
 
-    /**
+    /*
      * This method set the root background.
      */
     private void setRootBackground() {
@@ -93,11 +92,20 @@ public final class GameSubScene extends SubScene implements GameSceneInterface {
                     sprite = rotateSprite(sprite, ROTATE_LEFT);
                 }
             }
-             gc.drawImage(sprite, e.getActualPosition().getX() * UNITY_WIDTH,
-                     e.getActualPosition().getY() * UNITY_HEIGHT, eWidth, eHeight);
+            gc.drawImage(sprite, e.getActualPosition().getX() * UNITY_WIDTH,
+                    e.getActualPosition().getY() * UNITY_HEIGHT, eWidth, eHeight);
         });
     }
 
+    /*
+     * The method that rotates the sprite according to the rotation grades.
+     * 
+     * @param sprite the sprite to rotate.
+     * 
+     * @param rotation the rotation in grades.
+     * 
+     * @return the sprite rotate.
+     */
     private Image rotateSprite(final Image sprite, final double rotation) {
         final ImageView iv = new ImageView(sprite);
         iv.setRotate(rotation);

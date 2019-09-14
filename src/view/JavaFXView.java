@@ -27,8 +27,8 @@ import view.transitions.TransitionConstructionScene;
 public final class JavaFXView implements View {
 
     /**
-     * Window dimensions. WIDTH = HEIGHT.
-     * All the game dimensions depends on this value.
+     * Window dimensions. WIDTH = HEIGHT. All the game dimensions depends on this
+     * value.
      */
     public static final double STAGE_DIMESNION = 900.0;
 
@@ -38,23 +38,19 @@ public final class JavaFXView implements View {
 
     // Title of the window.
     private static final String TITLE = "Battle City";
-
     // The main stage.
     private final Stage myStage;
-
     // The current scene.
     private GameSceneInterface currentScene;
-
     // The controller of the game.
     private final Controller controller;
-
     // The file controller.
     private final FileController fc;
 
     /**
      * The constructor method of the view.
      * 
-     * @param myStage main window.
+     * @param myStage    main window.
      * @param controller the controller of the game.
      */
     public JavaFXView(final Stage myStage, final Controller controller) {

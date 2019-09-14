@@ -14,8 +14,8 @@ import javafx.scene.paint.Color;
 import view.JavaFXView;
 
 /**
- * This class create a Panel that display the message of the Game Over.
- * The class extends the JavaFX's class VBox.
+ * This class create a Panel that display the message of the Game Over. The
+ * class extends the JavaFX's class VBox.
  */
 public final class GameOverPanel extends VBox {
 
@@ -36,9 +36,8 @@ public final class GameOverPanel extends VBox {
         init();
     }
 
-    /**
-     * Method that initialize the Menu Transition with size, alignment, background
-     * color and the text shown.
+    /*
+     * Method that initialize the Game over panel.
      */
     private void init() {
         setPrefSize(PANEL_PREF_WIDTH, PANEL_PREF_HEIGHT);
@@ -47,7 +46,7 @@ public final class GameOverPanel extends VBox {
         setImage();
     }
 
-    /**
+    /*
      * Method that set the background of the Game Over Scene.
      */
     private void createBackground() {
@@ -56,6 +55,9 @@ public final class GameOverPanel extends VBox {
         setBackground(background);
     }
 
+    /*
+     * Method that sets the image of the text "Game Over" in the panel.
+     */
     private void setImage() {
         final ImageView iv = new ImageView(fc.getSceneImage(SceneImage.GAME_OVER));
         iv.setFitWidth(GAME_OVER_IMAGE_WIDTH);

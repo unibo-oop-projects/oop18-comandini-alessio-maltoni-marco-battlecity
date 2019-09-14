@@ -11,7 +11,7 @@ import model.entities.GameEntity;
 public interface View {
 
     /**
-     * Method that initialize the stage.
+     * Method that initialize the JavFx's Stage.
      */
     void initWindow();
 

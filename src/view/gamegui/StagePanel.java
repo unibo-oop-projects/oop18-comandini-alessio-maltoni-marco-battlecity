@@ -15,9 +15,8 @@ import javafx.scene.text.Text;
 import view.JavaFXView;
 
 /**
- * This class model with JavaFX the number of the stage in
- * the Game GUI Scene with the flag icon.
- * Extends the JavaFX's class AnchorPane.
+ * This class model with JavaFX the number of the stage in the Game GUI Scene
+ * with the flag icon. Extends the JavaFX's class AnchorPane.
  */
 public final class StagePanel extends AnchorPane {
 
@@ -46,7 +45,7 @@ public final class StagePanel extends AnchorPane {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the panel.
      */
     private void init() {
@@ -55,7 +54,7 @@ public final class StagePanel extends AnchorPane {
         createNumberOfStage();
     }
 
-    /**
+    /*
      * This method set the background.
      */
     private void createBackground() {
@@ -64,7 +63,7 @@ public final class StagePanel extends AnchorPane {
         setBackground(background);
     }
 
-    /**
+    /*
      * Method that create the flag icon in the panel.
      */
     private void createFlagIcon() {
@@ -76,7 +75,7 @@ public final class StagePanel extends AnchorPane {
         this.getChildren().add(iv);
     }
 
-    /**
+    /*
      * Method that create the number of the stage.
      */
     private void createNumberOfStage() {

@@ -11,7 +11,8 @@ import view.GameSceneInterface;
 import view.JavaFXView;
 
 /**
- * 
+ * Scene that display the text "Game Over". Implemented in JavaFX. The class
+ * extends the JavaFX's class Scene.
  */
 public final class GameOverScene extends Scene implements GameSceneInterface {
 
@@ -33,8 +34,8 @@ public final class GameOverScene extends Scene implements GameSceneInterface {
         init();
     }
 
-    /**
-     * Method that initialize the transition scene.
+    /*
+     * Method that initialize the game over scene.
      */
     private void init() {
         setKeyPressed();

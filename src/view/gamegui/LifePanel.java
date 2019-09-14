@@ -44,7 +44,7 @@ public final class LifePanel extends GridPane {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the panel.
      */
     private void init() {
@@ -57,7 +57,7 @@ public final class LifePanel extends GridPane {
         setNLives();
     }
 
-    /**
+    /*
      * This method set the background.
      */
     private void createBackground() {
@@ -66,7 +66,7 @@ public final class LifePanel extends GridPane {
         setBackground(background);
     }
 
-    /**
+    /*
      * Method that sets the number of the player in the panel.
      */
     private void setPlayerNumber() {
@@ -86,7 +86,7 @@ public final class LifePanel extends GridPane {
         add(p, 1, 0);
     }
 
-    /**
+    /*
      * Method that set the image of the lives icon.
      */
     private void setLifeIconImage() {
@@ -96,7 +96,7 @@ public final class LifePanel extends GridPane {
         add(iv, 0, 1);
     }
 
-    /**
+    /*
      * Method that sets for the first time the number of remaining lives for the
      * player. By default 2.
      */

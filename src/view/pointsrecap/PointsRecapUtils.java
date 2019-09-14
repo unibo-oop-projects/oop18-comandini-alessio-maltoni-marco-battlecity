@@ -37,8 +37,9 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the text formatted for the PointsRecap View.
+     * 
      * @param string the string to format.
-     * @param color the color of the string.
+     * @param color  the color of the string.
      * @return the string formatted.
      */
     public static Text createText(final String string, final Color color) {
@@ -51,6 +52,7 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the arrow image view with left direction.
+     * 
      * @return the arrow image view with left direction.
      */
     public static ImageView getLeftArrowImageView() {
@@ -63,6 +65,7 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the arrow image view with right direction.
+     * 
      * @return the arrow image view with right direction.
      */
     public static ImageView getRightArrowImageView() {
@@ -76,6 +79,7 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the normal tank image view with up direction.
+     * 
      * @return the normal tank image view with up direction.
      */
     public static ImageView getNormalTankImageView() {
@@ -87,6 +91,7 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the fast tank image view with up direction.
+     * 
      * @return the fast tank image view with up direction.
      */
     public static ImageView getFastTankImageView() {
@@ -98,6 +103,7 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the power tank image view with up direction.
+     * 
      * @return the power tank image view with up direction.
      */
     public static ImageView getPowerTankImageView() {
@@ -109,6 +115,7 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the armor tank image view with up direction.
+     * 
      * @return the armor tank image view with up direction.
      */
     public static ImageView getArmorTankImageView() {
@@ -120,6 +127,7 @@ public final class PointsRecapUtils {
 
     /**
      * Method that returns the white bar for the total.
+     * 
      * @return the white bar for the total.
      */
     public static ImageView getWhitebar() {

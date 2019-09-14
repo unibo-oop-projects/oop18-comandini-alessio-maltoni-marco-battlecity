@@ -6,8 +6,6 @@ import enums.GameFont;
 import enums.SceneImage;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -22,7 +20,6 @@ import view.JavaFXView;
  */
 public final class MainMenuItem extends HBox {
 
-
     // Item Magic Numbers.
     private static final double ITEM_SPACING = JavaFXView.STAGE_DIMESNION / 40.0;
     private static final double ITEM_IMAGE_ROTATE = 90.0;
@@ -31,7 +28,7 @@ public final class MainMenuItem extends HBox {
     private static final double ITEM_TEXT_FONT_SIZE = JavaFXView.STAGE_DIMESNION / 30.0;
     private static final int DURATION_ANIMATIONS_MS = 70;
 
-    // The ImageView for the tank image.
+    // The ImageView for the tank icon image.
     private ImageView iv;
     // The string of the text to be displayed.
     private final String string;
@@ -53,10 +50,10 @@ public final class MainMenuItem extends HBox {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the menu item.
      */
-    public void init() {
+    private void init() {
         setAlignment(Pos.CENTER_LEFT);
         // Set the image.
         iv = new ImageView(fc.getSceneImage(SceneImage.PLAYER_ICON));
@@ -76,22 +73,21 @@ public final class MainMenuItem extends HBox {
         setAnimation();
     }
 
+    /*
+     * Method that sets the animation of the tank incon.
+     */
     private void setAnimation() {
         movingTank = new Timeline();
         movingTank.setCycleCount(Timeline.INDEFINITE);
-        movingTank.getKeyFrames().add(
-                new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS),
-                  new EventHandler<ActionEvent>() {
-                    public void handle(final ActionEvent event) {
-                        if (!flag) {
-                            iv.setImage(fc.getSceneImage(SceneImage.PLAYER_ICON_2));
-                            flag = true;
-                        } else {
-                            iv.setImage(fc.getSceneImage(SceneImage.PLAYER_ICON));
-                            flag = false;
-                        }
-                      }
-                }));
+        movingTank.getKeyFrames().add(new KeyFrame(Duration.millis(DURATION_ANIMATIONS_MS), event -> {
+            if (!flag) {
+                iv.setImage(fc.getSceneImage(SceneImage.PLAYER_ICON_2));
+                flag = true;
+            } else {
+                iv.setImage(fc.getSceneImage(SceneImage.PLAYER_ICON));
+                flag = false;
+            }
+        }));
     }
 
     /**

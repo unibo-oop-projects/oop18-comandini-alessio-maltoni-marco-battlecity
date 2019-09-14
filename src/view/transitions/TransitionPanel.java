@@ -39,13 +39,15 @@ public final class TransitionPanel extends VBox {
     private String[] text;
     // The file controller.
     private final FileController fc;
+    // Booleans for display the left/right arrow.
     private boolean left;
     private boolean right;
 
     /**
      * Constructor method.
-     * @param left boolean for display the left arrow.
-     * @param right boolean for display the right arrow.
+     * 
+     * @param left    boolean for display the left arrow.
+     * @param right   boolean for display the right arrow.
      * @param strings the text to display at the center of the Scene. Line per line.
      */
     public TransitionPanel(final boolean left, final boolean right, final String... strings) {
@@ -62,7 +64,7 @@ public final class TransitionPanel extends VBox {
     private void init() {
         if (text.length == 3) {
             this.setSpacing(TRANSITION_SPACING);
-        } 
+        }
         setPrefSize(TRANSITION_PREF_WIDTH, TRANSITION_PREF_HEIGHT);
         setAlignment(Pos.CENTER);
         createBackground();
@@ -81,8 +83,9 @@ public final class TransitionPanel extends VBox {
     /**
      * Method that set the text shown at the center of the menu transition. The text
      * is shown line by line.
-     * @param left boolean for display the left arrow.
-     * @param right boolean for display the right arrow.
+     * 
+     * @param left    boolean for display the left arrow.
+     * @param right   boolean for display the right arrow.
      * @param strings the text to display in the Scene. Line per line.
      */
     public void setText(final boolean left, final boolean right, final String... strings) {
@@ -110,6 +113,15 @@ public final class TransitionPanel extends VBox {
         }
     }
 
+    /*
+     * Method for create a formatted text for the panel.
+     * 
+     * @param string the string to format.
+     * 
+     * @param color the color of the text.
+     * 
+     * @return the text formatted.
+     */
     private Text createText(final String string, final Color color) {
         final Text text = new Text(string);
         text.setFill(color);
@@ -118,6 +130,13 @@ public final class TransitionPanel extends VBox {
         return text;
     }
 
+    /*
+     * Method for create an image rotated of a black arrow.
+     * 
+     * @param rotate how much rotate the arrow.
+     * 
+     * @return the image view of the black arrow rotated.
+     */
     private ImageView createArrow(final double rotate) {
         final ImageView ivArrow = new ImageView(fc.getSceneImage(SceneImage.ARROW_BLACK));
         ivArrow.setRotate(rotate);

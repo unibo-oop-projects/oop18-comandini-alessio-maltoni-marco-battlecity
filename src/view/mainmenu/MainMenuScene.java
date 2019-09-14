@@ -28,6 +28,7 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
 
     // Field that store the current item selected in the menu.
     private int currentItem;
+    // Animation of the scene.
     private TranslateTransition translate;
     // The controller of the game.
     private final Controller controller;
@@ -38,8 +39,8 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
     /**
      * Constructor of the class.
      * 
-     * @param controller the controller of the game.
-     * @param animation parameter for do or not the animation
+     * @param controller  the controller of the game.
+     * @param animation   parameter for do or not the animation
      * @param currentItem the current item selected in the menu
      */
     public MainMenuScene(final Controller controller, final boolean animation, final int currentItem) {
@@ -52,7 +53,7 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the scene.
      */
     private void init() {
@@ -66,6 +67,9 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
         setKeyPressed();
     }
 
+    /*
+     * Method that animate the root.
+     */
     private void animateRoot() {
         isOnAnimation = true;
         translate.setToY(-SCENE_HEIGHT);
@@ -76,7 +80,7 @@ public final class MainMenuScene extends Scene implements GameSceneInterface {
         });
     }
 
-    /**
+    /*
      * Set the behavior of the menu when a key is pressed.
      */
     private void setKeyPressed() {

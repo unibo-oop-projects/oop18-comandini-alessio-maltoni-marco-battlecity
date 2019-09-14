@@ -72,7 +72,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         init();
     }
 
-    /**
+    /*
      * Method that initialize the scene.
      */
     private void init() {
@@ -110,7 +110,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         setKeyReleased();
     }
 
-    /**
+    /*
      * This method set the root background.
      */
     private void setRootBackground() {
@@ -129,7 +129,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         gameSubScene.render(gameEntities);
     }
 
-    /**
+    /*
      * Set the behavior of the menu when a key is pressed.
      */
     private void setKeyPressed() {
@@ -194,7 +194,7 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
         });
     }
 
-    /**
+    /*
      * Set the behavior of the menu when a key is released.
      */
     private void setKeyReleased() {
