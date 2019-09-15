@@ -34,10 +34,9 @@ public final class PositionImpl implements Position {
         this.sum(movement.getXMovement(), movement.getYMovement());
     }
 
-    private void sum(final double xMovement, final double yMovement) {
-        this.xPosition = this.xPosition + xMovement;
-        this.yPosition = this.yPosition + yMovement;
-
+    private void sum(final double deltaX, final double deltaY) {
+        this.xPosition = this.xPosition + deltaX;
+        this.yPosition = this.yPosition + deltaY;
     }
 
     @Override
@@ -66,6 +65,11 @@ public final class PositionImpl implements Position {
         if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition))
             return false;
         return true;
+    }
+
+    @Override
+    public Position getSumPosition(final double x, final double y) {
+        return new PositionImpl(this.xPosition + x, this.yPosition + y);
     }
 
 }

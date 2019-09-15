@@ -3,9 +3,12 @@ package model.entities;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.command.Direction;
 import model.common.MovementImpl;
 import model.common.Position;
 import model.common.PositionImpl;
+import model.entities.tankcomponents.ArmorComponent;
+import model.entities.tankcomponents.ShooterComponent;
 import model.entities.tankcomponents.TankComponent;
 import enums.Sprite;
 
@@ -25,8 +28,8 @@ public final class TankImpl extends AbstractGameEntity implements Tank {
 
     @Override
     public void shoot() {
-        // TODO implement when buttet engine is ready
-
+        this.componentList.stream().filter(c -> c instanceof ShooterComponent)
+                .forEach(e -> ((ShooterComponent) e).shoot());
     }
 
     @Override

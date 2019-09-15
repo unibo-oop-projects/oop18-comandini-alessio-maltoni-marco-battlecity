@@ -8,4 +8,6 @@ public interface Position {
 
     void update(Movement movement);
 
+    Position getSumPosition(double x, double y);
+
 }

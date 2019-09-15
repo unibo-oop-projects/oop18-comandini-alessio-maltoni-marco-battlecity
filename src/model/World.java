@@ -2,11 +2,11 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import enums.Sprite;
 import model.common.Position;
 import model.common.PositionImpl;
 import model.entities.Block;
@@ -14,6 +14,8 @@ import model.entities.BlockImpl;
 import model.entities.Bullet;
 import model.entities.GameEntity;
 import model.entities.Tank;
+import model.entities.tankcomponents.ShooterComponent;
+import enums.Sprite;
 
 /**
  * The world of the game. It contains all entities, boundaries and phisics
@@ -35,34 +37,21 @@ public class World {
     private final List<Bullet> bullets;
     private final Block base;
     private final Iterator<Position> enemyPositions;
+    private final List<Event> events;
+    private final BulletEngine bulletEngine;
 
     /**
-     * Default constuctor.
+     * Default constructor.
      */
     public World() {
         this.base = new BlockImpl(Sprite.BASE, DEF_BASE_POSITION, Block.Type.BASE);
+        this.events = new LinkedList<>();
         this.playersTank = new ArrayList<>();
         this.blocks = new ArrayList<>();
         this.enemyTank = new ArrayList<>();
         this.bullets = new ArrayList<>();
-        enemyPositions = new Iterator<Position>() {
-            private List<Position> enemySpawn = Stream.of(ENEMY_FIRST_SPAWN, ENEMY_SECOND_SPAWN, ENEMY_THIRD_SPAWN)
-                    .collect(Collectors.toList());
-            private Iterator<Position> iterator = enemySpawn.iterator();
-
-            @Override
-            public boolean hasNext() {
-                return true;
-            }
-
-            @Override
-            public Position next() {
-                if (!iterator.hasNext()) {
-                    iterator = enemySpawn.iterator();
-                }
-                return iterator.next();
-            }
-        };
+        this.enemyPositions = getEnemySpawnIterator();
+        this.bulletEngine = new BulletEngine(this);
     }
 
     /**
@@ -71,6 +60,7 @@ public class World {
      * @param playersTank a list of tank controlled by the players
      */
     public void setup(final List<Tank> playersTank, final List<Block> map) {
+        playersTank.forEach(t -> t.attach(new ShooterComponent(bulletEngine, t)));
         this.playersTank = playersTank;
         this.blocks = map;
     }
@@ -108,7 +98,57 @@ public class World {
      */
     public void addEnemy(final Tank enemyTank) {
         enemyTank.setPosition(enemyPositions.next());
+        enemyTank.attach(new ShooterComponent(bulletEngine, enemyTank));
         this.enemyTank.add(enemyTank);
+
+    }
+
+    /**
+     * Notify word of a given event.
+     * 
+     * @param event an event to handel by the world
+     */
+    public void notifyEvent(final Event event) {
+        this.events.add(event);
+    }
+
+    /**
+     * Process every event in the queue.
+     */
+    public void processEvents() {
+        this.events.forEach(e -> {
+        });// TODO implements working code
+        events.clear();
+    }
+
+    /**
+     * method that return a iterator of default enemy positions.
+     * 
+     * @return a default enemy position to spawn enemy.
+     */
+    private Iterator<Position> getEnemySpawnIterator() {
+        return new Iterator<Position>() {
+            private List<Position> enemySpawn = Stream.of(ENEMY_FIRST_SPAWN, ENEMY_SECOND_SPAWN, ENEMY_THIRD_SPAWN)
+                    .collect(Collectors.toList());
+            private Iterator<Position> iterator = enemySpawn.iterator();
+
+            @Override
+            public boolean hasNext() {
+                return true;
+            }
+
+            @Override
+            public Position next() {
+                if (!iterator.hasNext()) {
+                    iterator = enemySpawn.iterator();
+                }
+                return iterator.next();
+            }
+        };
+    }
+
+    public final void addBullet(final Bullet bullet) {
+        this.bullets.add(bullet);
 
     }
 

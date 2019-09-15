@@ -8,6 +8,7 @@ import model.common.Dimension;
 import model.common.Movement;
 import model.common.MovementImpl;
 import model.common.Position;
+import model.common.PositionImpl;
 
 public abstract class AbstractGameEntity implements GameEntity {
     private Position position;
@@ -33,7 +34,7 @@ public abstract class AbstractGameEntity implements GameEntity {
 
     @Override
     public final Position getActualPosition() {
-        return this.position;
+        return new PositionImpl(this.position);
     }
 
     @Override
