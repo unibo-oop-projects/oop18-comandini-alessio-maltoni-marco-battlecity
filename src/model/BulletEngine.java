@@ -16,17 +16,18 @@ import model.entities.Tank;
 import model.entities.tankcomponents.BulletComponent;
 
 public class BulletEngine {
-    private static final double DEFAULT_BULLET_DELTA = 0.2;
+    private static final double DEFAULT_TANK_TO_BULLET_OFFSET = 2.6;
+    private static final double DEFAULT_BULLET_DELTA_MOVEMENT = 0.2;
     private final Map<Tank, List<Bullet>> currentBullets;
     private final World world;
 
-    public BulletEngine(World attachedWorld) {
+    public BulletEngine(final World attachedWorld) {
         super();
         this.currentBullets = new HashMap<Tank, List<Bullet>>();
         this.world = attachedWorld;
     }
 
-    public void addBullet(Tank attacchedTank) {
+    public void addBullet(final Tank attacchedTank) {
         if (!currentBullets.containsKey(attacchedTank)) {
             this.currentBullets.put(attacchedTank, new ArrayList<>());
         }
@@ -36,7 +37,7 @@ public class BulletEngine {
         }
     }
 
-    public void removeBullet(Bullet bullet) {
+    public void removeBullet(final Bullet bullet) {
         if (currentBullets.containsKey(bullet.getAttachedTank())) {
             currentBullets.get(bullet.getAttachedTank()).remove(bullet);
         }
@@ -44,8 +45,7 @@ public class BulletEngine {
     }
 
     private Bullet getBullet(final Tank attacchedTank) {
-        final Position position = attacchedTank.getActualPosition().getSumPosition(
-                attacchedTank.getDimension().getHeight() / 2, attacchedTank.getDimension().getHeight() / 2);
+        final Position position = this.getBulletPosition(attacchedTank);
         final Movement movement = this.getBulletMovement(attacchedTank.getDirection());
         final Bullet bullet = new BulletImpl(position, movement, Bullet.Power.NORMAL, attacchedTank);
         if (attacchedTank.getDirection().isPresent()) {
@@ -60,21 +60,51 @@ public class BulletEngine {
         if (direction.isPresent()) {
             switch (direction.get()) {
             case UP:
-                return new MovementImpl(0, -DEFAULT_BULLET_DELTA);
+                return new MovementImpl(0, -DEFAULT_BULLET_DELTA_MOVEMENT);
             case DOWN:
-                return new MovementImpl(0, DEFAULT_BULLET_DELTA);
+                return new MovementImpl(0, DEFAULT_BULLET_DELTA_MOVEMENT);
 
             case LEFT:
-                return new MovementImpl(-DEFAULT_BULLET_DELTA, 0);
+                return new MovementImpl(-DEFAULT_BULLET_DELTA_MOVEMENT, 0);
             case RIGHT:
-                return new MovementImpl(DEFAULT_BULLET_DELTA, 0);
+                return new MovementImpl(DEFAULT_BULLET_DELTA_MOVEMENT, 0);
 
             default:
 
             }
         }
-        return new MovementImpl(0, -DEFAULT_BULLET_DELTA);
+        return new MovementImpl(0, -DEFAULT_BULLET_DELTA_MOVEMENT);
 
+    }
+
+    private Position getBulletPosition(final Tank attacchedTank) {
+        final Position bulletPosition = attacchedTank.getActualPosition();
+        double deltaX = 0;
+        double deltaY = 0;
+        if (attacchedTank.getDirection().isPresent()) {
+            switch (attacchedTank.getDirection().get()) {
+            case UP:
+                deltaX = attacchedTank.getDimension().getWidth() / DEFAULT_TANK_TO_BULLET_OFFSET;
+                break;
+            case DOWN:
+                deltaX = attacchedTank.getDimension().getWidth() / DEFAULT_TANK_TO_BULLET_OFFSET;
+                deltaY = attacchedTank.getDimension().getHeight();
+                break;
+            case LEFT:
+                deltaY = attacchedTank.getDimension().getHeight() / DEFAULT_TANK_TO_BULLET_OFFSET;
+                break;
+            case RIGHT:
+                deltaX = attacchedTank.getDimension().getWidth();
+                deltaY = attacchedTank.getDimension().getHeight() / DEFAULT_TANK_TO_BULLET_OFFSET;
+                break;
+            default:
+                break;
+            }
+        } else {
+            deltaX = attacchedTank.getDimension().getHeight() / DEFAULT_TANK_TO_BULLET_OFFSET;
+        }
+
+        return bulletPosition.getSumPosition(deltaX, deltaY);
     }
 
 }
