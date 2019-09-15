@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 
 import model.common.Position;
 import model.common.PositionImpl;
+import model.enemy.EnemySpawnIterator;
 import model.entities.Block;
 import model.entities.BlockImpl;
 import model.entities.Bullet;
@@ -27,16 +28,13 @@ public class World {
     private static final double HEIGHT_BORDER = 26;
     private static final double WEIGHT_BORDER = 26;
     private static final Position DEF_BASE_POSITION = new PositionImpl(12.0, 24.0);
-    private static final Position ENEMY_FIRST_SPAWN = new PositionImpl(0.0, 0.0);
-    private static final Position ENEMY_SECOND_SPAWN = new PositionImpl(12.1, 0.0);
-    private static final Position ENEMY_THIRD_SPAWN = new PositionImpl(24.3, 0.0);
 
     private List<Tank> playersTank;
     private List<Block> blocks;
     private final List<Tank> enemyTank;
     private final List<Bullet> bullets;
     private final Block base;
-    private final Iterator<Position> enemyPositions;
+    private Iterator<Position> enemyPositions;
     private final List<Event> events;
     private final BulletEngine bulletEngine;
 
@@ -50,7 +48,7 @@ public class World {
         this.blocks = new ArrayList<>();
         this.enemyTank = new ArrayList<>();
         this.bullets = new ArrayList<>();
-        this.enemyPositions = getEnemySpawnIterator();
+        this.enemyPositions = new EnemySpawnIterator();
         this.bulletEngine = new BulletEngine(this);
     }
 
@@ -63,6 +61,7 @@ public class World {
         playersTank.forEach(t -> t.attach(new ShooterComponent(bulletEngine, t)));
         this.playersTank = playersTank;
         this.blocks = map;
+        this.enemyPositions = new EnemySpawnIterator();
     }
 
     /**
@@ -117,36 +116,16 @@ public class World {
      */
     public void processEvents() {
         this.events.forEach(e -> {
-        });// TODO implements working code
+        });
+        // TODO implements working code
         events.clear();
     }
 
     /**
-     * method that return a iterator of default enemy positions.
+     * ad a bullet to the list of the current bullets in the world.
      * 
-     * @return a default enemy position to spawn enemy.
+     * @param bullet the bullet to add
      */
-    private Iterator<Position> getEnemySpawnIterator() {
-        return new Iterator<Position>() {
-            private List<Position> enemySpawn = Stream.of(ENEMY_FIRST_SPAWN, ENEMY_SECOND_SPAWN, ENEMY_THIRD_SPAWN)
-                    .collect(Collectors.toList());
-            private Iterator<Position> iterator = enemySpawn.iterator();
-
-            @Override
-            public boolean hasNext() {
-                return true;
-            }
-
-            @Override
-            public Position next() {
-                if (!iterator.hasNext()) {
-                    iterator = enemySpawn.iterator();
-                }
-                return iterator.next();
-            }
-        };
-    }
-
     public final void addBullet(final Bullet bullet) {
         this.bullets.add(bullet);
     }
