@@ -24,7 +24,7 @@ public class ShooterComponent implements TankComponent {
         this.shoot = false;
     }
 
-    public void shoot() {
+    public void isShooting() {
         this.shoot = true;
     }
 

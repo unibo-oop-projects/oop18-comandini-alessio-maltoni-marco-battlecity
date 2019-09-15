@@ -149,7 +149,6 @@ public class World {
 
     public final void addBullet(final Bullet bullet) {
         this.bullets.add(bullet);
-
     }
 
 }

@@ -4,7 +4,7 @@ import enums.Sprite;
 import model.entities.Tank;
 import model.entities.TankImpl;
 import model.entities.tankcomponents.ArmorComponent;
-import model.entities.tankcomponents.FastBulletComponent;
+import model.entities.tankcomponents.BulletComponent;
 import model.entities.tankcomponents.SpeedComponent;
 /**
  * A factory that create new enemy tank by a given type. 
@@ -46,7 +46,7 @@ public final class EnemyFactory {
     }
 
     private static void initializePower(final Tank tank) {
-        tank.attach(new FastBulletComponent());
+        tank.attach(new BulletComponent());
         tank.setSprite(Sprite.ENEMY_POWER_TANK);
 
     }

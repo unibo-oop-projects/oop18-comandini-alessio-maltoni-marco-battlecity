@@ -13,6 +13,7 @@ import model.common.Position;
 import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.Tank;
+import model.entities.tankcomponents.BulletComponent;
 
 public class BulletEngine {
     private static final double DEFAULT_BULLET_DELTA = 0.2;
@@ -29,16 +30,30 @@ public class BulletEngine {
         if (!currentBullets.containsKey(attacchedTank)) {
             this.currentBullets.put(attacchedTank, new ArrayList<>());
         }
+        if (this.currentBullets.get(attacchedTank).size() < attacchedTank.getComponents().stream()
+                .filter(e -> e instanceof BulletComponent).count()) {
+            this.world.addBullet(this.getBullet(attacchedTank));
+        }
+    }
+
+    public void removeBullet(Bullet bullet) {
+        if (currentBullets.containsKey(bullet.getAttachedTank())) {
+            currentBullets.get(bullet.getAttachedTank()).remove(bullet);
+        }
+
+    }
+
+    private Bullet getBullet(final Tank attacchedTank) {
         final Position position = attacchedTank.getActualPosition().getSumPosition(
                 attacchedTank.getDimension().getHeight() / 2, attacchedTank.getDimension().getHeight() / 2);
         final Movement movement = this.getBulletMovement(attacchedTank.getDirection());
-        final Bullet bullet = new BulletImpl(position, movement, Bullet.Power.NORMAL);
+        final Bullet bullet = new BulletImpl(position, movement, Bullet.Power.NORMAL, attacchedTank);
         if (attacchedTank.getDirection().isPresent()) {
             bullet.setDirection(attacchedTank.getDirection().get());
         }
-        this.currentBullets.get(attacchedTank).add(bullet);
-        this.world.addBullet(bullet);
 
+        this.currentBullets.get(attacchedTank).add(bullet);
+        return bullet;
     }
 
     private Movement getBulletMovement(final Optional<Direction> direction) {

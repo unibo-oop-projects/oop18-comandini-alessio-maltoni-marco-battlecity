@@ -6,7 +6,6 @@ import enums.Sprite;
 import model.command.Direction;
 import model.common.Dimension;
 import model.common.Movement;
-import model.common.MovementImpl;
 import model.common.Position;
 import model.common.PositionImpl;
 
@@ -29,7 +28,6 @@ public abstract class AbstractGameEntity implements GameEntity {
     @Override
     public void updateState() {
         this.position.update(movement);
-        this.movement = new MovementImpl();
     }
 
     @Override
@@ -68,10 +66,12 @@ public abstract class AbstractGameEntity implements GameEntity {
 
     }
 
+    @Override
     public final Optional<Direction> getDirection() {
         return this.direction;
     }
 
+    @Override
     public final void setDirection(final Direction direction) {
         this.direction = Optional.ofNullable(direction);
     }

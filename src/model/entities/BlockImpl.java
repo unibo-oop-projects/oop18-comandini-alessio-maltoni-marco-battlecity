@@ -1,7 +1,6 @@
 package model.entities;
 
 import enums.Sprite;
-import model.common.Movement;
 import model.common.MovementImpl;
 import model.common.Position;
 

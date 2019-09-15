@@ -9,6 +9,7 @@ import model.common.Position;
 import model.common.PositionImpl;
 import model.entities.Tank;
 import model.entities.TankImpl;
+import model.entities.tankcomponents.BulletComponent;
 import model.entities.tankcomponents.InputComponent;
 import model.entities.tankcomponents.SpeedComponent;
 
@@ -21,6 +22,7 @@ public final class PlayerFactory {
     private static final int DEFAULT_LIFE = 2;
     private static final Position DEFAULT_FIRST_PLAYER_POSITION = new PositionImpl(8.0, 24.4);
     private static final Position DEFAULT_SECOND_PLAYER_POSITION = new PositionImpl(16.0, 24.4);
+    private static final double DEFAULT_PLAYER_SPEED = 0.6;
 
     private PlayerFactory() {
     }
@@ -46,13 +48,13 @@ public final class PlayerFactory {
 
     private static Player generateFirstPlayer(final Queue<Command> playerCommand) {
         final Tank tank = new TankImpl(Players.FIRST.getSprite(), Players.FIRST.getPosition());
-        tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, 0.5));
+        tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED)).attach(new BulletComponent());
         return new PlayerImpl(DEFAULT_LIFE, tank);
     }
 
     private static Player generateSecondPlayer(final Queue<Command> playerCommand) {
         final Tank tank = new TankImpl(Players.SECOND.getSprite(), Players.SECOND.getPosition());
-        tank.attach(new InputComponent(playerCommand, tank));
+        tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED)).attach(new BulletComponent());
         return new PlayerImpl(DEFAULT_LIFE, tank);
     }
 

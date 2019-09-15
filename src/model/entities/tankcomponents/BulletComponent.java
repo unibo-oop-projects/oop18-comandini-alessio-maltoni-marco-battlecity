@@ -1,6 +1,6 @@
 package model.entities.tankcomponents;
 
-public class FastBulletComponent implements TankComponent {
+public class BulletComponent implements TankComponent {
 
     @Override
     public void useComponent() {
