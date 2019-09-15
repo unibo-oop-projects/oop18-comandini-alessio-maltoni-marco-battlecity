@@ -28,6 +28,8 @@ public class BulletEngine {
     }
 
     public void addBullet(final Tank attacchedTank) {
+        //TODO manage different bullet speed
+        //TODO manage different bullet power
         if (!currentBullets.containsKey(attacchedTank)) {
             this.currentBullets.put(attacchedTank, new ArrayList<>());
         }
