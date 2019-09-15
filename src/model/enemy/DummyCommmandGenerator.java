@@ -15,7 +15,7 @@ import model.command.MoveUpCommand;
 public class DummyCommmandGenerator implements AiCommandGenerator {
     private final Random random;
 /**
- * Default constructor that istantiate a new random.
+ * Default constructor that instantiate a new random.
  */
     public DummyCommmandGenerator() {
         this.random = new Random();
@@ -23,7 +23,7 @@ public class DummyCommmandGenerator implements AiCommandGenerator {
 
     @Override
     public final Command generateNextCommand() {
-        switch (random.nextInt(4)) { //Very ugly method.
+        switch (random.nextInt(5)) { //Very ugly method.
         case 0:
             return new MoveUpCommand();
         case 1:
