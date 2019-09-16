@@ -1,5 +1,6 @@
 package core;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
@@ -10,6 +11,7 @@ import model.PlayerFactory;
 import model.World;
 import model.command.Command;
 import model.common.Counter;
+import model.common.PositionImpl;
 import model.enemy.AiMAnagerImpl;
 import model.enemy.AiManager;
 import model.enemy.DummyCommmandGenerator;
@@ -17,6 +19,10 @@ import model.enemy.Enemy;
 import model.enemy.EnemyFactory;
 import model.entities.Tank;
 import model.entities.tankcomponents.InputComponent;
+import model.event.session.EnemyDestroyedEvent;
+import model.event.session.KilledBaseEvent;
+import model.event.session.KilledPlayerEvent;
+import model.event.session.SessionEvent;
 
 /**
  * Game session manage current session of game, his player, levels.
@@ -24,12 +30,14 @@ import model.entities.tankcomponents.InputComponent;
 public final class GameSession {
 
     private static final int DEFAUL_SIMULTANEOUS_TANK = 3;
+    private static final double OUT_OF_BOUND_POSITION = -5;
     private final World world;
     private final Queue<Level> levels;
     private final List<Player> players;
     private Level currentLevel;
     private final AiManager aiManager;
     private State state;
+    private final List<SessionEvent> events;
 
     /**
      * 
@@ -42,6 +50,7 @@ public final class GameSession {
         this.world = world;
         this.levels = levels;
         this.players = PlayerFactory.generate(playersCommands);
+        this.events = new ArrayList<>();
         this.aiManager = new AiMAnagerImpl();
         this.state = State.RUN;
     }
@@ -53,7 +62,8 @@ public final class GameSession {
         if (this.hasOtherLevel()) {
             currentLevel = levels.poll();
             this.players.stream().forEach(p -> p.initializeTankPosition()); // Initialize tank Player position
-            this.world.setup(players.stream().map(Player::getTank).collect(Collectors.toList()), currentLevel.getMap());
+            this.world.setup(players.stream().map(Player::getTank).collect(Collectors.toList()), currentLevel.getMap(),
+                    this.events);
             this.aiManager.resetAll();
         }
     }
@@ -64,6 +74,40 @@ public final class GameSession {
      */
     public boolean hasOtherLevel() {
         return !levels.isEmpty();
+    }
+
+    /**
+     * Process all the events in the event list.
+     */
+    public void processEvents() {
+        this.events.forEach(e -> {
+            if (e instanceof KilledBaseEvent) {
+                this.state = State.LOSE;
+            }
+            if (e instanceof KilledPlayerEvent) {
+                this.players.stream().filter(p -> p.getTank().equals(((KilledPlayerEvent) e).getKilledTank()))
+                        .findFirst().ifPresent(player -> {
+                            if (player.getLife() > 0) {
+                                player.decrementLife();
+                                player.initializeTankPosition();
+                            } else {
+                                player.getTank()
+                                        .setPosition(new PositionImpl(OUT_OF_BOUND_POSITION, OUT_OF_BOUND_POSITION));
+                            }
+
+                            if (this.players.stream().allMatch(pl -> pl.getLife() <= 0)) {
+                                this.state = State.LOSE;
+                            }
+                        });
+            }
+            if (e instanceof EnemyDestroyedEvent) {
+                this.players.stream().filter(p -> p.getTank().equals(((EnemyDestroyedEvent) e).getKillerTank()))
+                        .findFirst().ifPresent(player -> player.getKilledTank()
+                                .get(((EnemyDestroyedEvent) e).getDestroyedType().get()).increment());
+
+            }
+        });
+        this.events.clear();
     }
 
     /**

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import enums.Sprite;
 import model.common.Position;
 import model.common.PositionImpl;
 import model.enemy.EnemySpawnIterator;
@@ -17,10 +18,14 @@ import model.entities.GameEntity;
 import model.entities.Tank;
 import model.entities.tankcomponents.CollisionComponent;
 import model.entities.tankcomponents.ShooterComponent;
-import model.world.event.BlockDestroyEvent;
-import model.world.event.BulletDestroyEvent;
-import model.world.event.TankDestroyEvent;
-import enums.Sprite;
+import model.event.session.EnemyDestroyedEvent;
+import model.event.session.KilledBaseEvent;
+import model.event.session.KilledPlayerEvent;
+import model.event.session.SessionEvent;
+import model.event.world.BlockDestroyEvent;
+import model.event.world.BulletDestroyEvent;
+import model.event.world.TankDestroyEvent;
+import model.event.world.WorldEvent;
 
 /**
  * The world of the game. It contains all entities, boundaries and physics
@@ -39,8 +44,9 @@ public class World {
     private final List<Bullet> bullets;
     private final Block base;
     private Iterator<Position> enemyPositions;
-    private final List<Event> events;
+    private final List<WorldEvent> events;
     private final BulletEngine bulletEngine;
+    private List<SessionEvent> sessionEvents;
 
     /**
      * Default constructor.
@@ -58,14 +64,16 @@ public class World {
 
     /**
      * 
-     * @param map         a list of blocks that define the map in the world
-     * @param playersTank a list of tank controlled by the players
+     * @param map           a list of blocks that define the map in the world
+     * @param playersTank   a list of tank controlled by the players
+     * @param sessionEvents a list of event to notify to the game session
      */
-    public void setup(final List<Tank> playersTank, final List<Block> map) {
+    public void setup(final List<Tank> playersTank, final List<Block> map, final List<SessionEvent> sessionEvents) {
         playersTank
                 .forEach(t -> t.attach(new ShooterComponent(bulletEngine, t)).attach(new CollisionComponent(t, this)));
         this.playersTank = playersTank;
         this.blocks = map;
+        this.sessionEvents = sessionEvents;
         this.enemyPositions = new EnemySpawnIterator();
     }
 
@@ -110,9 +118,9 @@ public class World {
     /**
      * Notify word of a given event.
      * 
-     * @param event an event to handel by the world
+     * @param event an event to handle by the world
      */
-    public void notifyEvent(final Event event) {
+    public void notifyEvent(final WorldEvent event) {
         this.events.add(event);
     }
 
@@ -128,10 +136,13 @@ public class World {
 
             if (e instanceof TankDestroyEvent) {
                 if (this.playersTank.contains(((TankDestroyEvent) e).getTank())) {
-                    // TODO notifica l'eliminazione del player e della perdita della vita;
+                    this.sessionEvents.add(new KilledPlayerEvent(((TankDestroyEvent) e).getTank()));
                 }
                 if (this.enemyTank.contains(((TankDestroyEvent) e).getTank())) {
                     if (!enemyTank.contains(((TankDestroyEvent) e).getSourceBullet().getAttachedTank())) {
+                        this.sessionEvents
+                                .add(new EnemyDestroyedEvent(((TankDestroyEvent) e).getSourceBullet().getAttachedTank(),
+                                        ((TankDestroyEvent) e).getTank().getType()));
                         enemyTank.remove(((TankDestroyEvent) e).getTank());
                     }
                 }
@@ -140,7 +151,7 @@ public class World {
                 if (!((BlockDestroyEvent) e).getBlock().getType().equals(Block.Type.BASE)) {
                     this.blocks.remove(((BlockDestroyEvent) e).getBlock());
                 } else {
-                    // TODO implements gameover
+                    this.sessionEvents.add(new KilledBaseEvent()); // Setto il game over
                 }
             }
         });

@@ -128,6 +128,7 @@ public final class GameLoopImpl implements GameLoop, Runnable {
         this.world.processEvents();
         this.session.populateOfEnemy();
         this.session.updateAI();
+        this.session.processEvents();
         // }
         if (this.session.getGameStatus().getGameState().equals(State.LOSE)) {
             controller.notifyLose();
