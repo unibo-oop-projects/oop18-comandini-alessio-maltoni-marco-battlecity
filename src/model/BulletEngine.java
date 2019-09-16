@@ -14,10 +14,13 @@ import model.entities.Bullet;
 import model.entities.BulletImpl;
 import model.entities.Tank;
 import model.entities.tankcomponents.BulletComponent;
+import model.entities.tankcomponents.PowerBulletComponent;
+import model.entities.tankcomponents.SpeedBulletComponent;
 
 public class BulletEngine {
     private static final double DEFAULT_TANK_TO_BULLET_OFFSET = 2.6;
     private static final double DEFAULT_BULLET_DELTA_MOVEMENT = 0.2;
+    private static final double DEFAULT_SPEED_BULLET_MOLTIPLICATOR = 2;
     private final Map<Tank, List<Bullet>> currentBullets;
     private final World world;
 
@@ -28,8 +31,7 @@ public class BulletEngine {
     }
 
     public void addBullet(final Tank attacchedTank) {
-        //TODO manage different bullet speed
-        //TODO manage different bullet power
+        // TODO manage different bullet speed
         if (!currentBullets.containsKey(attacchedTank)) {
             this.currentBullets.put(attacchedTank, new ArrayList<>());
         }
@@ -49,7 +51,14 @@ public class BulletEngine {
     private Bullet getBullet(final Tank attacchedTank) {
         final Position position = this.getBulletPosition(attacchedTank);
         final Movement movement = this.getBulletMovement(attacchedTank.getDirection());
-        final Bullet bullet = new BulletImpl(position, movement, Bullet.Power.NORMAL, attacchedTank);
+        if (attacchedTank.getComponents().stream().filter(e -> e instanceof SpeedBulletComponent).count() > 0) {
+            movement.mul(DEFAULT_SPEED_BULLET_MOLTIPLICATOR);
+        }
+        final Bullet bullet = new BulletImpl(position, movement,
+                attacchedTank.getComponents().stream().filter(e -> e instanceof PowerBulletComponent).count() > 0
+                        ? Bullet.Power.ARMOR_PIERCING
+                        : Bullet.Power.NORMAL,
+                attacchedTank, world);
         if (attacchedTank.getDirection().isPresent()) {
             bullet.setDirection(attacchedTank.getDirection().get());
         }

@@ -11,6 +11,8 @@ import model.entities.Tank;
 import model.entities.TankImpl;
 import model.entities.tankcomponents.BulletComponent;
 import model.entities.tankcomponents.InputComponent;
+import model.entities.tankcomponents.PowerBulletComponent;
+import model.entities.tankcomponents.SpeedBulletComponent;
 import model.entities.tankcomponents.SpeedComponent;
 
 /**
@@ -48,13 +50,18 @@ public final class PlayerFactory {
 
     private static Player generateFirstPlayer(final Queue<Command> playerCommand) {
         final Tank tank = new TankImpl(Players.FIRST.getSprite(), Players.FIRST.getPosition());
-        tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED)).attach(new BulletComponent());
+        tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED))
+                .attach(new BulletComponent());
         return new PlayerImpl(DEFAULT_LIFE, tank);
     }
 
-    private static Player generateSecondPlayer(final Queue<Command> playerCommand) {
+    private static Player generateSecondPlayer(final Queue<Command> playerCommand) { // Very pumped second player tank
         final Tank tank = new TankImpl(Players.SECOND.getSprite(), Players.SECOND.getPosition());
-        tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED)).attach(new BulletComponent());
+        tank.attach(new InputComponent(playerCommand, tank))
+                .attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED * 1.5))// This magic number is only for
+                                                                             // demonstration purpose
+                .attach(new BulletComponent()).attach(new SpeedBulletComponent()).attach(new PowerBulletComponent())
+                .attach(new BulletComponent());
         return new PlayerImpl(DEFAULT_LIFE, tank);
     }
 
