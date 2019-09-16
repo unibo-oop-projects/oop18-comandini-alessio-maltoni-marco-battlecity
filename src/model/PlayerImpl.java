@@ -11,14 +11,15 @@ import model.entities.Tank;
 
 public final class PlayerImpl implements Player {
     private final Position initialPosition;
-    private int points;
+    private final int points;
     private int life;
     private final Tank playerTank;
     private final Map<Enemy, Counter> currentKilledTank;
 
     public PlayerImpl(final int life, final Tank playerTank) {
         this.playerTank = playerTank;
-        this.initialPosition = new PositionImpl(playerTank.getActualPosition());
+        this.initialPosition = new PositionImpl(playerTank.getActualPosition().getX(),
+                playerTank.getActualPosition().getY());
         this.points = 0;
         this.life = life;
         this.currentKilledTank = new HashMap<>();
@@ -46,12 +47,18 @@ public final class PlayerImpl implements Player {
 
     @Override
     public void initializeTankPosition() {
-        this.playerTank.setPosition(initialPosition);
+        this.playerTank.setPosition(new PositionImpl(initialPosition));
     }
 
     @Override
     public Map<Enemy, Counter> getKilledTank() {
         return this.currentKilledTank;
+    }
+
+    @Override
+    public void decrementLife() {
+        this.life--;
+
     }
 
 }

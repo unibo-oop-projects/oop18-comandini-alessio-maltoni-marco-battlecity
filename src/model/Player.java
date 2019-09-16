@@ -18,4 +18,6 @@ public interface Player {
 
     Map<Enemy, Counter> getKilledTank();
 
+    void decrementLife();
+
 }
