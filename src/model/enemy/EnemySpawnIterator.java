@@ -31,6 +31,6 @@ public final class EnemySpawnIterator implements Iterator<Position> {
         if (!iterator.hasNext()) {
             iterator = enemySpawn.iterator();
         }
-        return iterator.next();
+        return new PositionImpl(iterator.next());
     }
 }
