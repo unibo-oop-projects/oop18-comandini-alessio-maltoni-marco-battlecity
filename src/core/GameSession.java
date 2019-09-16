@@ -29,7 +29,7 @@ public final class GameSession {
     private final List<Player> players;
     private Level currentLevel;
     private final AiManager aiManager;
-    private final State state;
+    private State state;
 
     /**
      * 
@@ -72,7 +72,7 @@ public final class GameSession {
      * @return true if the level is finished
      */
     public boolean isLevelFinished() {
-        return this.currentLevel.getEnemy().isEmpty() || this.world.getEnemy().isEmpty();
+        return this.currentLevel.getEnemy().isEmpty() && this.world.getEnemy().isEmpty();
     }
 
     /**
@@ -85,6 +85,9 @@ public final class GameSession {
             temp.attach(
                     new InputComponent(aiManager.getNewEnemyAI(new DummyCommmandGenerator()).getCommandQueue(), temp));
             this.world.addEnemy(temp);
+        }
+        if (this.isLevelFinished()) {
+            this.state = State.WIN;
         }
     }
 
