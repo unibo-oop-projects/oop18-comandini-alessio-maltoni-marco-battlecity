@@ -2,7 +2,6 @@ package model.entities.tankcomponents;
 
 import model.World;
 import model.collision.CollisionUtils;
-import model.common.Movement;
 import model.common.MovementImpl;
 import model.entities.Block;
 import model.entities.Tank;
