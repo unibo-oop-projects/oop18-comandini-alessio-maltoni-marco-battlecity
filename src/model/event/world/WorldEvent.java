@@ -1,5 +1,5 @@
-package model;
+package model.event.world;
 
-public class Event {
+public class WorldEvent {
 
 }

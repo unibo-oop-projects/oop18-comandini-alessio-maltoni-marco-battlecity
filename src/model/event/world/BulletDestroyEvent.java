@@ -1,9 +1,8 @@
-package model.world.event;
+package model.event.world;
 
-import model.Event;
 import model.entities.Bullet;
 
-public class BulletDestroyEvent extends Event {
+public class BulletDestroyEvent extends WorldEvent {
 
     private final Bullet bullet;
 

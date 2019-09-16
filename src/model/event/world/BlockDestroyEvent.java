@@ -1,9 +1,8 @@
-package model.world.event;
+package model.event.world;
 
-import model.Event;
 import model.entities.Block;
 
-public class BlockDestroyEvent extends Event {
+public class BlockDestroyEvent extends WorldEvent {
 
     private final Block block;
 

@@ -1,10 +1,9 @@
-package model.world.event;
+package model.event.world;
 
-import model.Event;
 import model.entities.Bullet;
 import model.entities.Tank;
 
-public final class TankDestroyEvent extends Event {
+public final class TankDestroyEvent extends WorldEvent {
 
     private final Tank tank;
     private final Bullet bullet;
