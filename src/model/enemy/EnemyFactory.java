@@ -7,8 +7,9 @@ import model.entities.tankcomponents.ArmorComponent;
 import model.entities.tankcomponents.BulletComponent;
 import model.entities.tankcomponents.SpeedBulletComponent;
 import model.entities.tankcomponents.SpeedComponent;
+
 /**
- * A factory that create new enemy tank by a given type. 
+ * A factory that create new enemy tank by a given type.
  *
  */
 public final class EnemyFactory {
@@ -26,6 +27,7 @@ public final class EnemyFactory {
      */
     public static Tank getEnemy(final Enemy enemyType) {
         final Tank tank = new TankImpl(Sprite.ENEMY_NORMAL_TANK);
+        tank.setType(Enemy.NORMAL);
         switch (enemyType) {
         case ARMORED:
             initializeArmored(tank);
@@ -49,17 +51,20 @@ public final class EnemyFactory {
     private static void initializePower(final Tank tank) {
         tank.attach(new SpeedBulletComponent());
         tank.setSprite(Sprite.ENEMY_POWER_TANK);
+        tank.setType(Enemy.POWER);
 
     }
 
     private static void initializeFast(final Tank tank) {
         tank.attach(new SpeedComponent(tank));
         tank.setSprite(Sprite.ENEMY_FAST_TANK);
+        tank.setType(Enemy.FAST);
     }
 
     private static void initializeArmored(final Tank tank) {
         tank.attach(new ArmorComponent()).attach(new ArmorComponent()).attach(new ArmorComponent());
         tank.setSprite(Sprite.ENEMY_ARMOR_TANK);
+        tank.setType(Enemy.ARMORED);
     }
 
 }
