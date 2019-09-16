@@ -2,21 +2,25 @@ package model.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import enums.Sprite;
 import model.common.MovementImpl;
 import model.common.Position;
 import model.common.PositionImpl;
+import model.enemy.Enemy;
 import model.entities.tankcomponents.ShooterComponent;
 import model.entities.tankcomponents.TankComponent;
 
 public final class TankImpl extends AbstractGameEntity implements Tank {
 
     private final List<TankComponent> componentList;
+    private Optional<Enemy> type;
 
     public TankImpl(final Sprite sprite, final Position position) {
         super(sprite, position, new MovementImpl(), DEFAULT_TANK_DIMENSION);
         componentList = new ArrayList<>();
+        this.type = Optional.empty();
 
     }
 
@@ -46,6 +50,17 @@ public final class TankImpl extends AbstractGameEntity implements Tank {
     public Tank attach(final TankComponent component) {
         this.componentList.add(component);
         return this;
+    }
+
+    @Override
+    public Optional<Enemy> getType() {
+        return this.type;
+    }
+
+    @Override
+    public void setType(final Enemy power) {
+        this.type = Optional.of(power);
+
     }
 
 }
