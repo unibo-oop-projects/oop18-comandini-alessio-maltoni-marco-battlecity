@@ -17,6 +17,9 @@ import model.entities.GameEntity;
 import model.entities.Tank;
 import model.entities.tankcomponents.CollisionComponent;
 import model.entities.tankcomponents.ShooterComponent;
+import model.world.event.BlockDestroyEvent;
+import model.world.event.BulletDestroyEvent;
+import model.world.event.TankDestroyEvent;
 import enums.Sprite;
 
 /**
@@ -118,8 +121,29 @@ public class World {
      */
     public void processEvents() {
         this.events.forEach(e -> {
+            if (e instanceof BulletDestroyEvent) {
+                this.bulletEngine.removeBullet(((BulletDestroyEvent) e).getBullet());
+                this.bullets.remove(((BulletDestroyEvent) e).getBullet());
+            }
+
+            if (e instanceof TankDestroyEvent) {
+                if (this.playersTank.contains(((TankDestroyEvent) e).getTank())) {
+                    // TODO notifica l'eliminazione del player e della perdita della vita;
+                }
+                if (this.enemyTank.contains(((TankDestroyEvent) e).getTank())) {
+                    if (!enemyTank.contains(((TankDestroyEvent) e).getSourceBullet().getAttachedTank())) {
+                        enemyTank.remove(((TankDestroyEvent) e).getTank());
+                    }
+                }
+            }
+            if (e instanceof BlockDestroyEvent) {
+                if (!((BlockDestroyEvent) e).getBlock().getType().equals(Block.Type.BASE)) {
+                    this.blocks.remove(((BlockDestroyEvent) e).getBlock());
+                } else {
+                    // TODO implements gameover
+                }
+            }
         });
-        // TODO implements working code
         events.clear();
     }
 
