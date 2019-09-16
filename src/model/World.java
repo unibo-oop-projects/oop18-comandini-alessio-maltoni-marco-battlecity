@@ -15,18 +15,19 @@ import model.entities.BlockImpl;
 import model.entities.Bullet;
 import model.entities.GameEntity;
 import model.entities.Tank;
+import model.entities.tankcomponents.CollisionComponent;
 import model.entities.tankcomponents.ShooterComponent;
 import enums.Sprite;
 
 /**
- * The world of the game. It contains all entities, boundaries and phisics
+ * The world of the game. It contains all entities, boundaries and physics
  * mechanism.
  *
  */
 public class World {
 
-    private static final double HEIGHT_BORDER = 26;
-    private static final double WEIGHT_BORDER = 26;
+    public static final double HEIGHT_BORDER = 26;
+    public static final double WEIGHT_BORDER = 26;
     private static final Position DEF_BASE_POSITION = new PositionImpl(12.0, 24.0);
 
     private List<Tank> playersTank;
@@ -58,7 +59,8 @@ public class World {
      * @param playersTank a list of tank controlled by the players
      */
     public void setup(final List<Tank> playersTank, final List<Block> map) {
-        playersTank.forEach(t -> t.attach(new ShooterComponent(bulletEngine, t)));
+        playersTank
+                .forEach(t -> t.attach(new ShooterComponent(bulletEngine, t)).attach(new CollisionComponent(t, this)));
         this.playersTank = playersTank;
         this.blocks = map;
         this.enemyPositions = new EnemySpawnIterator();
@@ -97,7 +99,7 @@ public class World {
      */
     public void addEnemy(final Tank enemyTank) {
         enemyTank.setPosition(enemyPositions.next());
-        enemyTank.attach(new ShooterComponent(bulletEngine, enemyTank));
+        enemyTank.attach(new ShooterComponent(bulletEngine, enemyTank)).attach(new CollisionComponent(enemyTank, this));
         this.enemyTank.add(enemyTank);
 
     }
