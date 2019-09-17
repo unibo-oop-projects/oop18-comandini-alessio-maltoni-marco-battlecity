@@ -1,17 +1,29 @@
 package model.common;
 
+/**
+ * 
+ * Implementation of the {@link Movement} interface.
+ */
 public final class MovementImpl implements Movement {
 
     private static final double DEFAULT_POSITION = 0;
     private double xMovement;
     private double yMovement;
 
+    /**
+     * 
+     * @param xMovement the x offset of the movement
+     * @param yMovement the y offset of the movement
+     */
     public MovementImpl(final double xMovement, final double yMovement) {
         super();
         this.xMovement = xMovement;
         this.yMovement = yMovement;
     }
 
+    /**
+     * Initialize default position (0,0).
+     */
     public MovementImpl() {
         this(DEFAULT_POSITION, DEFAULT_POSITION);
     }

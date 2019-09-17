@@ -28,7 +28,7 @@ class TestWorld {
                 Stream.generate(() -> new BlockImpl(Sprite.BLOCK_BRICK, new PositionImpl(), Block.Type.WALL))
                         .limit(BLOCKS).collect(Collectors.toList()),
                 eventList);
-        assertEquals(BLOCKS + 1, world.getWorldEntity().size());
+        assertEquals(BLOCKS + 2, world.getWorldEntity().size());
     }
 
     @Test
@@ -39,7 +39,7 @@ class TestWorld {
                 Stream.generate(() -> new BlockImpl(Sprite.BLOCK_BRICK, new PositionImpl(), Block.Type.WALL))
                         .limit(BLOCKS).collect(Collectors.toList()),
                 eventList);
-        assertEquals(BLOCKS + 2, world.getWorldEntity().size());
+        assertEquals(BLOCKS + 3, world.getWorldEntity().size());
     }
 
     @Test
