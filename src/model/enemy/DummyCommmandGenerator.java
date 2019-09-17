@@ -13,6 +13,7 @@ import model.command.MoveUpCommand;
  * A very dummy command generator that generate random command.
  */
 public class DummyCommmandGenerator implements AiCommandGenerator {
+    private static final int COMMAND_NUMBER = 5;
     private final Random random;
 /**
  * Default constructor that instantiate a new random.
@@ -23,7 +24,7 @@ public class DummyCommmandGenerator implements AiCommandGenerator {
 
     @Override
     public final Command generateNextCommand() {
-        switch (random.nextInt(5)) { //Very ugly method.
+        switch (random.nextInt(COMMAND_NUMBER)) { //Very ugly method.
         case 0:
             return new MoveUpCommand();
         case 1:

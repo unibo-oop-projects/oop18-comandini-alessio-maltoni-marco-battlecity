@@ -12,11 +12,21 @@ import model.enemy.Enemy;
 import model.entities.tankcomponents.ShooterComponent;
 import model.entities.tankcomponents.TankComponent;
 
+/**
+ * {@link Tank} Implementation.
+ *
+ */
 public final class TankImpl extends AbstractGameEntity implements Tank {
 
     private final List<TankComponent> componentList;
     private Optional<Enemy> type;
 
+    /**
+     * Constructor that setup a new tank without type to a given position.
+     * 
+     * @param sprite   the sprite to setup.
+     * @param position the position to setup.
+     */
     public TankImpl(final Sprite sprite, final Position position) {
         super(sprite, position, new MovementImpl(), DEFAULT_TANK_DIMENSION);
         componentList = new ArrayList<>();
@@ -24,6 +34,11 @@ public final class TankImpl extends AbstractGameEntity implements Tank {
 
     }
 
+    /**
+     * Constructor that implements a new tank in the (0,0) position.
+     * 
+     * @param sprite the sprite to setup.
+     */
     public TankImpl(final Sprite sprite) {
         this(sprite, new PositionImpl());
     }

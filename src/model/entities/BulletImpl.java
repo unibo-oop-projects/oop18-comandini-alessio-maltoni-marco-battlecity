@@ -11,13 +11,28 @@ import model.event.world.BlockDestroyEvent;
 import model.event.world.BulletDestroyEvent;
 import model.event.world.TankDestroyEvent;
 
-public class BulletImpl extends AbstractGameEntity implements Bullet {
+/**
+ * Implementation of the {@link Bullet}.
+ *
+ */
+public final class BulletImpl extends AbstractGameEntity implements Bullet {
 
     private static final Dimension DEFAULT_BULLET_DIMENSION = new DimensionImpl(0.4, 0.4);
     private final Power power;
     private final Tank attachedTank;
     private final World world;
 
+    /**
+     * Create a new bullet with given parameter. i now that give to an object the
+     * conception of the world is so ugly and unsafe but is fast to implement. the
+     * project delivery is to near to refactor.
+     * 
+     * @param position      the position of the bullet
+     * @param movement      the movement of the bullet
+     * @param power         the power of the bullet
+     * @param attacchedTank the tank who shoot the bullet.
+     * @param world         the world to get all the world object.
+     */
     public BulletImpl(final Position position, final Movement movement, final Power power, final Tank attacchedTank,
             final World world) {
         super(Sprite.BULLET, position, movement, DEFAULT_BULLET_DIMENSION);
@@ -26,6 +41,12 @@ public class BulletImpl extends AbstractGameEntity implements Bullet {
         this.world = world;
     }
 
+    /**
+     * That ugly method implements mechanics of the collision with the entities in
+     * the world. I now is very ugly but the project delivery is to near. All
+     * collision management system is to refactor.
+     * 
+     */
     @Override
     public void updateState() {
         world.getWorldEntity().stream().forEach(e -> {
