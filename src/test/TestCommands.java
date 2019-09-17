@@ -7,13 +7,13 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import enums.Sprite;
 import model.command.Command;
 import model.command.MoveDownCommand;
 import model.command.MoveLeftCommand;
 import model.command.MoveRightCommand;
 import model.command.MoveUpCommand;
 import model.common.PositionImpl;
-import enums.Sprite;
 import model.entities.Tank;
 import model.entities.TankImpl;
 

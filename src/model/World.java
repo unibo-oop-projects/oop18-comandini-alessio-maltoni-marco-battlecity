@@ -140,18 +140,18 @@ public class World {
             }
 
             if (e instanceof TankDestroyEvent) {
-                if (this.playersTank.contains(((TankDestroyEvent) e).getTank())) { // Se è un tank player notifico la
+                if (this.playersTank.contains(((TankDestroyEvent) e).getHitTank())) { // Se è un tank player notifico la
                                                                                    // session
-                    this.sessionEvents.add(new KilledPlayerEvent(((TankDestroyEvent) e).getTank()));
+                    this.sessionEvents.add(new KilledPlayerEvent(((TankDestroyEvent) e).getHitTank()));
                 }
-                if (this.enemyTank.contains(((TankDestroyEvent) e).getTank())
+                if (this.enemyTank.contains(((TankDestroyEvent) e).getHitTank())
                         && !enemyTank.contains(((TankDestroyEvent) e).getSourceBullet().getAttachedTank())) {
                     // Se è un nemico e non è un altro nemico che ha sparato il proiettile (ossia
                     // chi ha sparato è un player) elimino il nemico
                     this.sessionEvents
                             .add(new EnemyDestroyedEvent(((TankDestroyEvent) e).getSourceBullet().getAttachedTank(),
-                                    ((TankDestroyEvent) e).getTank().getType()));
-                    enemyTank.remove(((TankDestroyEvent) e).getTank());
+                                    ((TankDestroyEvent) e).getHitTank().getType()));
+                    enemyTank.remove(((TankDestroyEvent) e).getHitTank());
 
                 }
             }

@@ -9,6 +9,7 @@ import model.common.MovementImpl;
 import model.common.Position;
 import model.common.PositionImpl;
 import model.enemy.Enemy;
+import model.entities.tankcomponents.ActiveTankComponent;
 import model.entities.tankcomponents.ShooterComponent;
 import model.entities.tankcomponents.TankComponent;
 
@@ -56,7 +57,8 @@ public final class TankImpl extends AbstractGameEntity implements Tank {
 
     @Override
     public void updateState() {
-        this.componentList.stream().forEach(TankComponent::useComponent);
+        this.componentList.stream().filter(e -> e instanceof ActiveTankComponent)
+                .forEach(c -> ((ActiveTankComponent) c).useComponent());
         super.updateState();
         this.setMovement(new MovementImpl());
     }

@@ -1,7 +1,6 @@
 package test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.Test;
 
@@ -25,16 +24,6 @@ class TestGameEntities {
         tank = new TankImpl(Sprite.PLAYER_TANK_YELLOW);
         assertEquals(new PositionImpl(0, 0), tank.getActualPosition());
         assertEquals(new MovementImpl(0, 0), tank.getActualMovement());
-    }
-
-    @Test
-    void testBlock() {
-        fail("Not yet implemented");
-    }
-
-    @Test
-    void testBullet() {
-        fail("Not yet implemented");
     }
 
 }
