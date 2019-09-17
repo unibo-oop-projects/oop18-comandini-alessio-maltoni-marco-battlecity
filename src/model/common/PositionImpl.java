@@ -1,20 +1,32 @@
 package model.common;
-
+/**
+ *A class that implement position that rappresent the position in the game. 
+ *
+ */
 public final class PositionImpl implements Position {
 
     private double xPosition;
     private double yPosition;
-
+    /**
+     * Default constructor that set actual position at (0,0).
+     */
     public PositionImpl() {
         xPosition = 0;
         yPosition = 0;
     }
-
+    /**
+     * Set the position  to a given coordinate.
+     * @param x x coordiante
+     * @param y y coordinate
+     */
     public PositionImpl(final double x, final double y) {
         xPosition = x;
         yPosition = y;
     }
-
+    /**
+     * Set the position from an other position.
+     * @param position a position to setup.
+     */
     public PositionImpl(final Position position) {
         this(position.getX(), position.getY());
     }
@@ -53,17 +65,22 @@ public final class PositionImpl implements Position {
 
     @Override
     public boolean equals(final Object obj) {
-        if (this == obj)
+        if (this == obj) {
             return true;
-        if (obj == null)
+        }
+        if (obj == null) {
             return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
             return false;
+        }
         final PositionImpl other = (PositionImpl) obj;
-        if (Double.doubleToLongBits(xPosition) != Double.doubleToLongBits(other.xPosition))
+        if (Double.doubleToLongBits(xPosition) != Double.doubleToLongBits(other.xPosition)) {
             return false;
-        if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition))
+        }
+        if (Double.doubleToLongBits(yPosition) != Double.doubleToLongBits(other.yPosition)) {
             return false;
+        }
         return true;
     }
 

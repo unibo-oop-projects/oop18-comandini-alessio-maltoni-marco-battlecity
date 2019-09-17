@@ -53,17 +53,22 @@ public final class MovementImpl implements Movement {
 
     @Override
     public boolean equals(final Object obj) {
-        if (this == obj)
+        if (this == obj) {
             return true;
-        if (obj == null)
+        }
+        if (obj == null) {
             return false;
-        if (getClass() != obj.getClass())
+        }
+        if (getClass() != obj.getClass()) {
             return false;
+        }
         final MovementImpl other = (MovementImpl) obj;
-        if (Double.doubleToLongBits(xMovement) != Double.doubleToLongBits(other.xMovement))
+        if (Double.doubleToLongBits(xMovement) != Double.doubleToLongBits(other.xMovement)) {
             return false;
-        if (Double.doubleToLongBits(yMovement) != Double.doubleToLongBits(other.yMovement))
+        }
+        if (Double.doubleToLongBits(yMovement) != Double.doubleToLongBits(other.yMovement)) {
             return false;
+        }
         return true;
     }
 
