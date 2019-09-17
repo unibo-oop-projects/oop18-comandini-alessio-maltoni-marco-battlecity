@@ -100,7 +100,7 @@ public final class MainMenuItem extends HBox {
         if (active) {
             movingTank.play();
         } else {
-            movingTank.play();
+            movingTank.stop();
         }
         iv.setVisible(active);
     }

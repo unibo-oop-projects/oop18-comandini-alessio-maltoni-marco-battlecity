@@ -4,7 +4,6 @@ import java.util.List;
 
 import controller.Controller;
 import enums.GameMode;
-import enums.GameScene;
 import enums.KeyInput;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -184,13 +183,6 @@ public final class GameGuiScene extends Scene implements GameSceneInterface {
                 }
             }
 
-            /* OTHER COMMANDS */
-
-            // Enter Key.
-            if (event.getCode() == KeyCode.ENTER) {
-                controller.stopGame();
-                controller.setGameScene(GameScene.POINTS_RECAP);
-            }
         });
     }
 
