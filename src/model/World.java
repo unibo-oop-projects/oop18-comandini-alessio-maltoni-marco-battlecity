@@ -33,8 +33,13 @@ import model.event.world.WorldEvent;
  *
  */
 public class World {
-
+    /**
+     * Max height limit that game entity can reach.
+     */
     public static final double HEIGHT_BORDER = 26;
+    /**
+     * Max weight limit that game entity can reach.
+     */
     public static final double WEIGHT_BORDER = 26;
     private static final Position DEF_BASE_POSITION = new PositionImpl(12.0, 24.0);
 
@@ -135,23 +140,29 @@ public class World {
             }
 
             if (e instanceof TankDestroyEvent) {
-                if (this.playersTank.contains(((TankDestroyEvent) e).getTank())) {
+                if (this.playersTank.contains(((TankDestroyEvent) e).getTank())) { // Se è un tank player notifico la
+                                                                                   // session
                     this.sessionEvents.add(new KilledPlayerEvent(((TankDestroyEvent) e).getTank()));
                 }
-                if (this.enemyTank.contains(((TankDestroyEvent) e).getTank())) {
-                    if (!enemyTank.contains(((TankDestroyEvent) e).getSourceBullet().getAttachedTank())) {
-                        this.sessionEvents
-                                .add(new EnemyDestroyedEvent(((TankDestroyEvent) e).getSourceBullet().getAttachedTank(),
-                                        ((TankDestroyEvent) e).getTank().getType()));
-                        enemyTank.remove(((TankDestroyEvent) e).getTank());
-                    }
+                if (this.enemyTank.contains(((TankDestroyEvent) e).getTank())
+                        && !enemyTank.contains(((TankDestroyEvent) e).getSourceBullet().getAttachedTank())) {
+                    // Se è un nemico e non è un altro nemico che ha sparato il proiettile (ossia
+                    // chi ha sparato è un player) elimino il nemico
+                    this.sessionEvents
+                            .add(new EnemyDestroyedEvent(((TankDestroyEvent) e).getSourceBullet().getAttachedTank(),
+                                    ((TankDestroyEvent) e).getTank().getType()));
+                    enemyTank.remove(((TankDestroyEvent) e).getTank());
+
                 }
             }
-            if (e instanceof BlockDestroyEvent) {
+            if (e instanceof BlockDestroyEvent) { // Se è un blocco lo elimino a meno che non sia la base
                 if (!((BlockDestroyEvent) e).getBlock().getType().equals(Block.Type.BASE)) {
                     this.blocks.remove(((BlockDestroyEvent) e).getBlock());
                 } else {
-                    this.sessionEvents.add(new KilledBaseEvent()); // Setto il game over
+                    ((BlockDestroyEvent) e).getBlock().setSprite(Sprite.BASE_DESTROYED); // Imposto lo sprite della base
+                                                                                         // rotta
+                    this.sessionEvents.add(new KilledBaseEvent()); // Invio un evento di eliminazione della base al game
+                                                                   // session che imposterà il gameover;
                 }
             }
         });

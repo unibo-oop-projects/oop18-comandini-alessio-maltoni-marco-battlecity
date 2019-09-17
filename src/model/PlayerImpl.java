@@ -9,6 +9,10 @@ import model.common.PositionImpl;
 import model.enemy.Enemy;
 import model.entities.Tank;
 
+/**
+ * Implementation of the player.
+ *
+ */
 public final class PlayerImpl implements Player {
     private final Position initialPosition;
     private final int points;
@@ -16,6 +20,12 @@ public final class PlayerImpl implements Player {
     private final Tank playerTank;
     private final Map<Enemy, Counter> currentKilledTank;
 
+    /**
+     * Default constructor of the player.
+     * 
+     * @param life       the number of player life
+     * @param playerTank the tank to attach at the player.
+     */
     public PlayerImpl(final int life, final Tank playerTank) {
         this.playerTank = playerTank;
         this.initialPosition = new PositionImpl(playerTank.getActualPosition().getX(),

@@ -1,21 +1,48 @@
 package model.command;
 
+/**
+ * Concept of direction used in commands to setup the movement and in game
+ * entities to manage rendering direction.
+ */
 public enum Direction {
-    UP(0, -0.3), DOWN(0, 0.3), LEFT(-0.3, 0), RIGHT(0.3, 0);
+    /**
+     * Up movement-state.
+     */
+    UP(0, -0.3),
+    /**
+     * Down movement-state.
+     */
+    DOWN(0, 0.3),
+    /**
+     * Left movement-state.
+     */
+    LEFT(-0.3, 0),
+    /**
+     * Right movement-state.
+     */
+    RIGHT(0.3, 0);
 
-    private double x;
-    private double y;
+    private double xDirection;
+    private double yDirection;
 
-    Direction(final double x, final double y) {
-        this.x = x;
-        this.y = y;
+    Direction(final double xDirection, final double yDirection) {
+        this.xDirection = xDirection;
+        this.yDirection = yDirection;
     }
 
-    public double getX() {
-        return this.x;
+    /**
+     * 
+     * @return the x offset used to setup the movement.
+     */
+    public double getXDirection() {
+        return this.xDirection;
     }
 
-    public double getY() {
-        return this.y;
+    /**
+     * 
+     * @return the x offset used to setup the movement.
+     */
+    public double getYDirection() {
+        return this.yDirection;
     }
 }

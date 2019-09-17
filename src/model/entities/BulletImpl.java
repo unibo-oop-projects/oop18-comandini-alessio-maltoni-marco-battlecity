@@ -58,7 +58,7 @@ public class BulletImpl extends AbstractGameEntity implements Bullet {
 
             }
         });
-        if (CollisionUtils.collideWithBorder(this, World.HEIGHT_BORDER, World.WEIGHT_BORDER)) {
+        if (CollisionUtils.collideWithBorder(this)) {
             this.world.notifyEvent(new BulletDestroyEvent(this));
         }
         super.updateState();

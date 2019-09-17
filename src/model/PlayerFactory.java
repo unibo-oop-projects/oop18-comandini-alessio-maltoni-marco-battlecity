@@ -47,18 +47,28 @@ public final class PlayerFactory {
         }
         return players;
     }
-
+    /**
+     * Method that initialize standard first player.
+     * @param playerCommand the queue of command to attach at the tank.
+     * @return the first player
+     */
     private static Player generateFirstPlayer(final Queue<Command> playerCommand) {
         final Tank tank = new TankImpl(Players.FIRST.getSprite(), Players.FIRST.getPosition());
         tank.attach(new InputComponent(playerCommand, tank)).attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED))
                 .attach(new BulletComponent());
         return new PlayerImpl(DEFAULT_LIFE, tank);
     }
-
+    /**
+     * Method that initialize  second player.
+     * This player is VERY POWERFULL
+     * Every "PowerUp" is attached to it.
+     * @param playerCommand the queue of command to attach at the tank.
+     * @return the second player
+     */
     private static Player generateSecondPlayer(final Queue<Command> playerCommand) { // Very pumped second player tank
         final Tank tank = new TankImpl(Players.SECOND.getSprite(), Players.SECOND.getPosition());
         tank.attach(new InputComponent(playerCommand, tank))
-                .attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED * 1.5))// This magic number is only for
+                .attach(new SpeedComponent(tank, DEFAULT_PLAYER_SPEED * 1.5))//TODO This magic number is wanted only for
                                                                              // demonstration purpose
                 .attach(new BulletComponent()).attach(new SpeedBulletComponent()).attach(new PowerBulletComponent())
                 .attach(new BulletComponent());

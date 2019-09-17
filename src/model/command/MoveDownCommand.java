@@ -1,7 +1,11 @@
 package model.command;
-
-public class MoveDownCommand extends AbstractMovementCommand implements Command {
-
+/**
+ * Command that move the tank down.
+ */
+public final class MoveDownCommand extends AbstractMovementCommand implements Command {
+    /**
+     * Default constructor that setup the right direction.
+     */
     public MoveDownCommand() {
         super(Direction.DOWN);
 

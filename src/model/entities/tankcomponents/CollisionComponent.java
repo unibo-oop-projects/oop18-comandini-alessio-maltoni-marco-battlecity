@@ -27,7 +27,7 @@ public final class CollisionComponent implements TankComponent {
             }
         });
 
-        if (CollisionUtils.collideWithBorder(this.attachedTank, World.HEIGHT_BORDER, World.WEIGHT_BORDER)) {
+        if (CollisionUtils.collideWithBorder(this.attachedTank)) {
             this.attachedTank.setMovement(new MovementImpl());
         }
 
